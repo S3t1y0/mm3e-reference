@@ -66,6 +66,39 @@ window.ICONS = {
     "reroll": `<i class="fa-solid fa-dice-d20"></i>`,
     "power-stunt": `<i class="fa-solid fa-wand-magic-sparkles"></i>`,
 
+    // Additional Actions & Maneuvers
+    "aim": `<i class="fa-solid fa-crosshairs"></i>`,
+    "recover": `<i class="fa-solid fa-kit-medical"></i>`,
+    "command": `<i class="fa-solid fa-bullhorn"></i>`,
+    "demoralize": `<i class="fa-solid fa-face-frown"></i>`,
+    "feint": `<i class="fa-solid fa-masks-theater"></i>`,
+    "finishing-attack": `<i class="fa-solid fa-skull-crossbones"></i>`,
+
+    // Additional Conditions
+    "stunned": `<i class="fa-solid fa-bolt"></i>`,
+    "dying": `<i class="fa-solid fa-heart-crack"></i>`,
+    "fatigued": `<i class="fa-solid fa-battery-quarter"></i>`,
+    "exhausted": `<i class="fa-solid fa-battery-empty"></i>`,
+    "surprised": `<i class="fa-solid fa-triangle-exclamation"></i>`,
+    "restrained": `<i class="fa-solid fa-link"></i>`,
+    "entranced": `<i class="fa-solid fa-eye"></i>`,
+    "deaf": `<i class="fa-solid fa-ear-deaf"></i>`,
+    "asleep": `<i class="fa-solid fa-bed"></i>`,
+    "transformed": `<i class="fa-solid fa-frog"></i>`,
+    "unaware": `<i class="fa-solid fa-eye-slash"></i>`,
+    "weakened": `<i class="fa-solid fa-arrow-trend-down"></i>`,
+
+    // Tactical Modifiers & Hazards
+    "cover": `<i class="fa-solid fa-shield"></i>`,
+    "concealment": `<i class="fa-solid fa-smog"></i>`,
+    "minions": `<i class="fa-solid fa-users-slash"></i>`,
+    "range-bands": `<i class="fa-solid fa-arrows-left-right-to-line"></i>`,
+    "delay": `<i class="fa-solid fa-clock-rotate-left"></i>`,
+    "suffocation": `<i class="fa-solid fa-wind"></i>`,
+    "falling": `<i class="fa-solid fa-person-falling-burst"></i>`,
+    "extreme-temp": `<i class="fa-solid fa-temperature-high"></i>`,
+    "material-toughness": `<i class="fa-solid fa-cubes"></i>`,
+
     // Fallback
     "default": `<i class="fa-solid fa-circle-question"></i>`
 };

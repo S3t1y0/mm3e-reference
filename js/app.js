@@ -1,8 +1,8 @@
-/**
- * Mutants & Masterminds 3e Quick Reference Application
- * Core rendering, modal interactions, calibrated styling, and instant search.
- * Engineered to taste-skills specifications.
- */
+let currentUnit = "metric";
+try {
+    const saved = localStorage.getItem("mm3e_unit_system");
+    if (saved === "metric" || saved === "imperial") currentUnit = saved;
+} catch (e) {}
 
 document.addEventListener("DOMContentLoaded", () => {
     initApp();
@@ -17,6 +17,9 @@ function initApp() {
     const modal = document.getElementById("modal");
     const modalBackdrop = document.getElementById("modal-backdrop");
     const modalCloseBtn = document.getElementById("modal-close-btn");
+
+    // 0. Initialize unit toggle button events
+    initUnitToggle();
 
     // 1. Render all sections & items
     renderSections(mainContainer);
@@ -73,6 +76,80 @@ function initApp() {
     if (modalCloseBtn) modalCloseBtn.addEventListener("click", closeModal);
 }
 
+function initUnitToggle() {
+    const unitToggle = document.getElementById("unit-toggle");
+    if (unitToggle) {
+        const buttons = unitToggle.querySelectorAll(".unit-btn");
+        buttons.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const unit = btn.dataset.unit;
+                if (unit && unit !== currentUnit) {
+                    setUnitSystem(unit);
+                }
+            });
+        });
+    }
+    updateUnitButtonsUI(currentUnit);
+}
+
+function updateUnitButtonsUI(unit) {
+    document.querySelectorAll(".unit-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.unit === unit);
+    });
+}
+
+function setUnitSystem(unit) {
+    currentUnit = unit;
+    try {
+        localStorage.setItem("mm3e_unit_system", unit);
+    } catch (e) {}
+
+    updateUnitButtonsUI(unit);
+
+    // Update Ranks Section Subtitle and Table
+    const ranksSec = SECTIONS_DATA ? SECTIONS_DATA.find((s) => s.id === "ranks") : null;
+    if (ranksSec) {
+        const subEl = document.getElementById("subtitle-ranks");
+        if (subEl) {
+            subEl.textContent = (ranksSec.subtitles && ranksSec.subtitles[unit]) || ranksSec.subtitle;
+        }
+
+        const tbody = document.querySelector("#section-ranks .ranks-table tbody");
+        if (tbody) {
+            const rows = (ranksSec.tables && ranksSec.tables[unit]) || ranksSec.table;
+            renderRanksTableBody(tbody, rows);
+        }
+    }
+
+    // Reapply search filter if user currently has active query
+    const searchInput = document.getElementById("search-input");
+    if (searchInput && searchInput.value.trim()) {
+        filterItems(searchInput.value.trim().toLowerCase());
+    }
+}
+
+function renderRanksTableBody(tbody, rows) {
+    if (!tbody || !rows) return;
+    tbody.innerHTML = "";
+    rows.forEach((row) => {
+        const tr = document.createElement("tr");
+        const isBenchmark = row.rank === "0";
+        if (isBenchmark) tr.className = "benchmark-row";
+        tr.dataset.search = `${row.rank} ${row.time} ${row.distance} ${row.mass} ${row.volume}`.toLowerCase();
+
+        tr.innerHTML = `
+            <td>
+                <span class="rank-badge ${isBenchmark ? 'benchmark' : ''}">${row.rank}</span>
+            </td>
+            <td>${row.time}</td>
+            <td>${row.distance}</td>
+            <td>${row.mass}</td>
+            <td>${row.volume}</td>
+        `;
+        tbody.appendChild(tr);
+    });
+}
+
 function renderSections(container) {
     if (!container || !SECTIONS_DATA) return;
     container.innerHTML = "";
@@ -100,14 +177,16 @@ function renderSections(container) {
         contentBox.className = "section-content";
 
         // Subtitle
-        if (sec.subtitle) {
+        const initialSubtitle = (sec.subtitles && sec.subtitles[currentUnit]) || sec.subtitle;
+        if (initialSubtitle) {
             const sub = document.createElement("div");
             sub.className = "section-subtitle";
-            sub.textContent = sec.subtitle;
+            sub.id = `subtitle-${sec.id}`;
+            sub.textContent = initialSubtitle;
             contentBox.appendChild(sub);
         }
 
-        if (sec.type === "table" && sec.table) {
+        if (sec.type === "table" && (sec.tables || sec.table)) {
             sectionEl.dataset.type = "table";
 
             // Formulas chips
@@ -146,23 +225,8 @@ function renderSections(container) {
             `;
 
             const tbody = table.querySelector("tbody");
-            sec.table.forEach((row) => {
-                const tr = document.createElement("tr");
-                const isBenchmark = row.rank === "0";
-                if (isBenchmark) tr.className = "benchmark-row";
-                tr.dataset.search = `${row.rank} ${row.time} ${row.distance} ${row.mass} ${row.volume}`.toLowerCase();
-
-                tr.innerHTML = `
-                    <td>
-                        <span class="rank-badge ${isBenchmark ? 'benchmark' : ''}">${row.rank}</span>
-                    </td>
-                    <td>${row.time}</td>
-                    <td>${row.distance}</td>
-                    <td>${row.mass}</td>
-                    <td>${row.volume}</td>
-                `;
-                tbody.appendChild(tr);
-            });
+            const initialRows = (sec.tables && sec.tables[currentUnit]) || sec.table;
+            renderRanksTableBody(tbody, initialRows);
 
             tableWrapper.appendChild(table);
             contentBox.appendChild(tableWrapper);
@@ -191,15 +255,21 @@ function createItemElement(item, section) {
     itemEl.dataset.title = item.title.toLowerCase();
     itemEl.dataset.desc = (item.subtitle || "").toLowerCase();
     itemEl.dataset.keywords = (item.bullets || []).join(" ").toLowerCase();
+    if (item.requirement) {
+        itemEl.dataset.req = item.requirement.toLowerCase();
+    }
 
     const iconSvg = typeof get_icon_svg === "function" ? get_icon_svg(item.icon) : "";
+    const reqBadge = item.requirement
+        ? `<span class="item-req-tag"><i class="fa-solid fa-triangle-exclamation"></i> Req</span>`
+        : "";
 
     itemEl.innerHTML = `
         <div class="item-icon" style="background-color: ${section.color}15; border-color: ${section.color}35; color: ${section.color};">
             ${iconSvg}
         </div>
         <div class="item-text-container">
-            <div class="item-title">${item.title}</div>
+            <div class="item-title">${item.title} ${reqBadge}</div>
             <div class="item-desc">${item.subtitle || ""}</div>
         </div>
     `;
@@ -293,8 +363,9 @@ function filterItems(query) {
             const title = item.dataset.title || "";
             const desc = item.dataset.desc || "";
             const keywords = item.dataset.keywords || "";
+            const req = item.dataset.req || "";
 
-            if (!query || title.includes(query) || desc.includes(query) || keywords.includes(query)) {
+            if (!query || title.includes(query) || desc.includes(query) || keywords.includes(query) || req.includes(query)) {
                 item.style.display = "flex";
                 visibleCount++;
             } else {
@@ -326,6 +397,8 @@ function openModal(item, section) {
     const modalTitle = document.getElementById("modal-title");
     const modalType = document.getElementById("modal-type");
     const modalSubtitle = document.getElementById("modal-subtitle");
+    const modalRequirementBox = document.getElementById("modal-requirement-box");
+    const modalRequirementText = document.getElementById("modal-requirement-text");
     const modalBullets = document.getElementById("modal-bullets");
     const modalReference = document.getElementById("modal-reference");
 
@@ -352,6 +425,17 @@ function openModal(item, section) {
 
     if (modalSubtitle) {
         modalSubtitle.textContent = item.subtitle || "";
+    }
+
+    // Requirement Box
+    if (modalRequirementBox && modalRequirementText) {
+        if (item.requirement) {
+            modalRequirementText.innerHTML = item.requirement;
+            modalRequirementBox.style.display = "block";
+        } else {
+            modalRequirementBox.style.display = "none";
+            modalRequirementText.textContent = "";
+        }
     }
 
     // Bullet points formatted cleanly

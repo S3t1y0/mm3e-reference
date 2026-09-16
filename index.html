@@ -26,15 +26,27 @@
                 <span class="brand-text">Mutants &amp; Masterminds 3e</span>
                 <span class="badge">Quick Ref</span>
             </div>
-            <div class="search-box">
-                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="11" cy="11" r="8"></circle>
-                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                </svg>
-                <input type="text" id="search-input" class="search-input" placeholder="Search rules, actions, conditions, DC... (Press '/' to focus)" autocomplete="off" />
-                <button type="button" id="search-clear" class="search-clear" aria-label="Clear search">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
+            <div class="nav-controls">
+                <div class="unit-toggle" id="unit-toggle" role="group" aria-label="Unit System">
+                    <button type="button" class="unit-btn active" data-unit="metric" title="Switch to Metric (meters, kg)">
+                        <i class="fa-solid fa-ruler"></i>
+                        <span>Metric</span>
+                    </button>
+                    <button type="button" class="unit-btn" data-unit="imperial" title="Switch to Imperial (feet, lbs)">
+                        <i class="fa-solid fa-ruler-combined"></i>
+                        <span>Imperial</span>
+                    </button>
+                </div>
+                <div class="search-box">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="text" id="search-input" class="search-input" placeholder="Search rules, actions, conditions, DC... (Press '/' to focus)" autocomplete="off" />
+                    <button type="button" id="search-clear" class="search-clear" aria-label="Clear search">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
             </div>
         </div>
         <nav class="filter-pills" id="filter-pills" aria-label="Categories">
@@ -79,6 +91,13 @@
                 </div>
                 <div class="modal-body">
                     <div class="modal-subtitle" id="modal-subtitle">Short description / trigger</div>
+                    <div class="modal-requirement-box" id="modal-requirement-box" style="display: none;">
+                        <div class="modal-requirement-header">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                            <span>Requirement</span>
+                        </div>
+                        <div class="modal-requirement-text" id="modal-requirement-text"></div>
+                    </div>
                     <div class="modal-bullets" id="modal-bullets">
                         <!-- Rule details dynamically populated -->
                     </div>
