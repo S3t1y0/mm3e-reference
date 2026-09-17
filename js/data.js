@@ -594,14 +594,26 @@ const SECTIONS_DATA = [
         color: "#f43f5e", // Rose / Alert Coral
         items: [
             {
-                title: "Compelled / Controlled",
-                subtitle: "Action dictated by outside force",
-                icon: "brain",
+                title: "Compelled",
+                subtitle: "Limited action chosen by controller",
+                icon: "compelled",
                 type: "Basic",
                 reference: "Hero's Handbook, p. 257",
                 bullets: [
-                    "Compelled: Limited to free actions and a single standard action per turn, chosen by the controller.",
-                    "Controlled: Controller has complete command of all actions, movements, and powers; character has no free will.",
+                    "Compelled characters are directed by an outside force, but may take limited actions.",
+                    "Limited to free actions and a single standard action per turn, chosen by the controller.",
+                    "Controlled supersedes Compelled."
+                ]
+            },
+            {
+                title: "Controlled",
+                subtitle: "No free will; all actions dictated by controller",
+                icon: "controlled",
+                type: "Basic",
+                reference: "Hero's Handbook, p. 257",
+                bullets: [
+                    "A controlled character has no free will.",
+                    "Controller dictates all of your actions, movements, and powers as if you were an extension of their will.",
                     "Controlled supersedes Compelled."
                 ]
             },
@@ -618,6 +630,21 @@ const SECTIONS_DATA = [
                 ]
             },
             {
+                title: "Debilitated",
+                subtitle: "One or more ability ranks reduced below -5",
+                icon: "debilitated",
+                type: "Basic",
+                reference: "Hero's Handbook, p. 257",
+                bullets: [
+                    "One or more of your ability ranks is reduced below -5.",
+                    "Debilitated Strength: Incapable of moving limbs or applying physical force.",
+                    "Debilitated Stamina: You are Dying.",
+                    "Debilitated Agility or Fighting: You become Immobile and Defenseless.",
+                    "Debilitated Intellect, Awareness, or Presence: You become Unaware, catatonic, or in a vegetative state.",
+                    "Debilitated supersedes Weakened and Disabled."
+                ]
+            },
+            {
                 title: "Defenseless",
                 subtitle: "Active defense = 0; vulnerable to Crits",
                 icon: "defenseless",
@@ -627,6 +654,18 @@ const SECTIONS_DATA = [
                     "Your active defense bonuses (Dodge and Parry) are 0.",
                     "Attackers can make attack checks against you as routine checks (automatic hit with attack bonus +0 or more).",
                     "Attacks against a defenseless target can be automatic Critical Hits (+5 to effect DC) or Coup de Grace."
+                ]
+            },
+            {
+                title: "Disabled",
+                subtitle: "-5 penalty on all checks",
+                icon: "disabled",
+                type: "Basic",
+                reference: "Hero's Handbook, p. 257",
+                bullets: [
+                    "You suffer a -5 circumstance penalty on all checks (attack checks, defense checks, and skill checks).",
+                    "Common 2nd-degree Affliction result.",
+                    "Disabled supersedes Impaired. Debilitated supersedes Disabled."
                 ]
             },
             {
@@ -642,27 +681,39 @@ const SECTIONS_DATA = [
                 ]
             },
             {
-                title: "Hindered / Immobile",
-                subtitle: "Speed halved (or Speed = 0)",
+                title: "Hindered",
+                subtitle: "Speed halved (-1 speed rank)",
                 icon: "hindered",
                 type: "Basic",
                 reference: "Hero's Handbook, p. 257",
                 bullets: [
-                    "Hindered: Your movement speed rank is reduced by 1 (halves distance).",
-                    "Immobile: Your movement speed rank is 0, and you cannot move from your current space (though you can still take actions).",
+                    "Your movement speed rank is reduced by 1 (halves distance moved).",
+                    "If your base speed rank is 0 or less, you can move only half distance using a standard action.",
                     "Immobile supersedes Hindered."
                 ]
             },
             {
-                title: "Impaired / Disabled",
-                subtitle: "-2 penalty (-5 if Disabled)",
+                title: "Immobile",
+                subtitle: "Speed rank 0; cannot move from current spot",
+                icon: "immobile",
+                type: "Basic",
+                reference: "Hero's Handbook, p. 257",
+                bullets: [
+                    "Your movement speed rank is 0, and you cannot move from your current space.",
+                    "You can still take actions that do not require physical movement from your space.",
+                    "Immobile supersedes Hindered."
+                ]
+            },
+            {
+                title: "Impaired",
+                subtitle: "-2 penalty on all checks",
                 icon: "impaired",
                 type: "Basic",
                 reference: "Hero's Handbook, p. 257",
                 bullets: [
-                    "Impaired: -2 circumstance penalty on all checks (attack checks, defense checks, and skill checks).",
-                    "Disabled: -5 circumstance penalty on all checks.",
-                    "Disabled supersedes Impaired. Debilitated supersedes Disabled."
+                    "You suffer a -2 circumstance penalty on all checks (attack checks, defense checks, and skill checks).",
+                    "Common 1st-degree Affliction result.",
+                    "Disabled supersedes Impaired."
                 ]
             },
             {
@@ -714,14 +765,14 @@ const SECTIONS_DATA = [
                 ]
             },
             {
-                title: "Weakened / Debilitated",
-                subtitle: "Lost trait ranks; Debilitated if below -5",
+                title: "Weakened",
+                subtitle: "Lost trait ranks or power points",
                 icon: "weakened",
                 type: "Basic",
                 reference: "Hero's Handbook, p. 258",
                 bullets: [
-                    "Weakened: Temporarily lost character points or ranks in a specific ability, defense, or power (recovers 1 point/turn).",
-                    "Debilitated: An ability rank is reduced below -5 (Debilitated Str = cannot move limbs; Sta = dying; Agl/Fgt = immobile/defenseless; Int/Awe/Pre = unaware or vegetative).",
+                    "You have temporarily lost character points or ranks in a specific ability, defense, or power.",
+                    "Ranks recover at a rate of 1 point per round (or per minute out of combat) until fully restored.",
                     "Debilitated supersedes Weakened."
                 ]
             }
