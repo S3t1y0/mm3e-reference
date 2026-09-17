@@ -6,19 +6,18 @@
     <title>Mutants & Masterminds 3e Quick Reference</title>
     <meta name="description" content="Fast, information-dense quick reference rules cheat sheet for Mutants & Masterminds 3rd Edition in sleek dark mode." />
     
-    <!-- Google Fonts: Outfit (Display & UI) + JetBrains Mono (Tabular & Technical) -->
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Open Source Icons (Font Awesome 6 Free CDN) -->
+    <!-- Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
-    <!-- CSS Stylesheet -->
+    <!-- Stylesheet -->
     <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-    <!-- Top Sticky Navigation / Search / Category Filter Bar -->
     <header class="top-nav">
         <div class="brand-row">
             <div class="brand-title">
@@ -38,10 +37,7 @@
                     </button>
                 </div>
                 <div class="search-box">
-                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="11" cy="11" r="8"></circle>
-                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                    </svg>
+                    <i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
                     <input type="text" id="search-input" class="search-input" placeholder="Search rules, actions, conditions, DC... (Press '/' to focus)" autocomplete="off" />
                     <button type="button" id="search-clear" class="search-clear" aria-label="Clear search">
                         <i class="fa-solid fa-xmark"></i>
@@ -54,12 +50,10 @@
         </nav>
     </header>
 
-    <!-- Main Content Sections Container -->
     <main class="page-container" id="sections-container">
         <!-- Rendered dynamically from js/data.js -->
     </main>
 
-    <!-- Dedicated Empty State Container -->
     <div class="empty-state" id="empty-state" style="display: none;">
         <div class="empty-state-icon">
             <i class="fa-solid fa-magnifying-glass"></i>
@@ -72,7 +66,7 @@
         </button>
     </div>
 
-    <!-- Modal Popup Dialog -->
+    <!-- Modal Dialog -->
     <div class="modal" id="modal" role="dialog" aria-modal="true" tabindex="-1">
         <div class="modal-backdrop" id="modal-backdrop"></div>
         <div class="modal-dialog">

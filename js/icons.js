@@ -103,10 +103,9 @@ window.ICONS = {
     "default": `<i class="fa-solid fa-circle-question"></i>`
 };
 
-window.get_icon_svg = function(iconName) {
-    return window.ICONS[iconName] || window.ICONS["default"];
-};
-
 window.get_icon_html = function(iconName) {
     return window.ICONS[iconName] || window.ICONS["default"];
 };
+
+window.get_icon = window.get_icon_html;
+

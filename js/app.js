@@ -18,16 +18,10 @@ function initApp() {
     const modalBackdrop = document.getElementById("modal-backdrop");
     const modalCloseBtn = document.getElementById("modal-close-btn");
 
-    // 0. Initialize unit toggle button events
     initUnitToggle();
-
-    // 1. Render all sections & items
     renderSections(mainContainer);
-
-    // 2. Render filter pills
     renderFilterPills(filterPillsContainer);
 
-    // 3. Search interactions
     if (searchInput) {
         searchInput.addEventListener("input", (e) => {
             const query = e.target.value.trim().toLowerCase();
@@ -71,7 +65,6 @@ function initApp() {
         }
     });
 
-    // 4. Modal listeners
     if (modalBackdrop) modalBackdrop.addEventListener("click", closeModal);
     if (modalCloseBtn) modalCloseBtn.addEventListener("click", closeModal);
 }
@@ -259,14 +252,14 @@ function createItemElement(item, section) {
         itemEl.dataset.req = item.requirement.toLowerCase();
     }
 
-    const iconSvg = typeof get_icon_svg === "function" ? get_icon_svg(item.icon) : "";
+    const iconHtml = typeof get_icon_html === "function" ? get_icon_html(item.icon) : "";
     const reqBadge = item.requirement
         ? `<span class="item-req-tag"><i class="fa-solid fa-triangle-exclamation"></i> Req</span>`
         : "";
 
     itemEl.innerHTML = `
         <div class="item-icon" style="background-color: ${section.color}15; border-color: ${section.color}35; color: ${section.color};">
-            ${iconSvg}
+            ${iconHtml}
         </div>
         <div class="item-text-container">
             <div class="item-title">${item.title} ${reqBadge}</div>
@@ -402,10 +395,8 @@ function openModal(item, section) {
     const modalBullets = document.getElementById("modal-bullets");
     const modalReference = document.getElementById("modal-reference");
 
-    // Modern subtle accent border & pip glow
     if (modalContainer) {
         modalContainer.style.borderColor = `${section.color}45`;
-        modalContainer.style.boxShadow = `0 25px 50px -12px rgba(0, 0, 0, 0.85), 0 0 24px ${section.color}18, inset 0 1px 0 rgba(255, 255, 255, 0.08)`;
     }
 
     if (modalCategoryPip) {
