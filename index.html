@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Mutants & Masterminds 3e Quick Reference</title>
-    <meta name="description" content="Fast, information-dense quick reference rules cheat sheet for Mutants & Masterminds 3rd Edition in sleek dark mode." />
+    <meta name="description" content="Fast, information-dense tabletop RPG quick reference rules cheat sheet for Mutants & Masterminds 3rd Edition." />
     
-    <!-- Fonts -->
+    <!-- Fonts: Barlow (Headings/Labels), Roboto (Body/UI), JetBrains Mono (Tables) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 
     <!-- Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
@@ -21,65 +21,91 @@
     <header class="top-nav">
         <div class="brand-row">
             <div class="brand-title">
-                <i class="fa-solid fa-bolt-lightning brand-icon" aria-hidden="true"></i>
-                <span class="brand-text">Mutants &amp; Masterminds 3e</span>
-                <span class="badge">Quick Ref</span>
+                <i class="fa-solid fa-dice-d20 brand-icon" aria-hidden="true"></i>
+                <span class="brand-text">Mutants &amp; Masterminds</span>
+                <span class="badge" title="Mutants & Masterminds 3rd Edition">3e Ref</span>
             </div>
             <div class="nav-controls">
-                <div class="unit-toggle" id="unit-toggle" role="group" aria-label="Unit System">
-                    <button type="button" class="unit-btn active" data-unit="metric" title="Switch to Metric (meters, kg)">
-                        <i class="fa-solid fa-ruler"></i>
+                <div class="theme-toggle" id="theme-toggle" role="group" aria-label="Color Theme">
+                    <button type="button" class="theme-btn active" data-theme="dark" title="Switch to Dark Theme" aria-pressed="true">
+                        <i class="fa-solid fa-moon" aria-hidden="true"></i>
+                        <span>Dark</span>
+                    </button>
+                    <button type="button" class="theme-btn" data-theme="light" title="Switch to Light Theme" aria-pressed="false">
+                        <i class="fa-solid fa-sun" aria-hidden="true"></i>
+                        <span>Light</span>
+                    </button>
+                </div>
+                <div class="unit-toggle" id="unit-toggle" role="group" aria-label="Measurement Units">
+                    <button type="button" class="unit-btn active" data-unit="metric" title="Switch to Metric (meters, kg)" aria-pressed="true">
+                        <i class="fa-solid fa-ruler" aria-hidden="true"></i>
                         <span>Metric</span>
                     </button>
-                    <button type="button" class="unit-btn" data-unit="imperial" title="Switch to Imperial (feet, lbs)">
-                        <i class="fa-solid fa-ruler-combined"></i>
+                    <button type="button" class="unit-btn" data-unit="imperial" title="Switch to Imperial (feet, lbs)" aria-pressed="false">
+                        <i class="fa-solid fa-ruler-combined" aria-hidden="true"></i>
                         <span>Imperial</span>
                     </button>
                 </div>
                 <div class="search-box">
                     <i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
-                    <input type="text" id="search-input" class="search-input" placeholder="Search rules, actions, conditions, DC... (Press '/' to focus)" autocomplete="off" />
-                    <button type="button" id="search-clear" class="search-clear" aria-label="Clear search">
-                        <i class="fa-solid fa-xmark"></i>
+                    <input type="text" id="search-input" class="search-input" placeholder="Search rules, actions, conditions, DC... (Press '/' to focus)" aria-label="Search rules, actions, conditions, or DC" autocomplete="off" />
+                    <button type="button" id="search-clear" class="search-clear" aria-label="Clear search query">
+                        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
                     </button>
                 </div>
             </div>
         </div>
-        <nav class="filter-pills" id="filter-pills" aria-label="Categories">
+        <nav class="filter-pills" id="filter-pills" role="tablist" aria-label="Rule Categories">
             <!-- Rendered dynamically by app.js -->
         </nav>
     </header>
 
-    <main class="page-container" id="sections-container">
-        <!-- Rendered dynamically from js/data.js -->
+    <main class="page-container" id="sections-container" role="main">
+        <div class="loading-state" id="loading-state" aria-live="polite">
+            <i class="fa-solid fa-circle-notch fa-spin" aria-hidden="true"></i>
+            <span>Loading rules reference...</span>
+        </div>
+        <!-- Sections rendered dynamically from js/data.js -->
     </main>
 
-    <div class="empty-state" id="empty-state" style="display: none;">
+    <div class="error-state" id="error-state" style="display: none;" role="alert">
+        <div class="error-state-icon">
+            <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+        </div>
+        <h3 class="error-state-title">Unable to load rules reference</h3>
+        <p class="error-state-desc" id="error-state-desc">There was an unexpected error initializing the rule database. Please reload the page.</p>
+        <button type="button" class="error-state-btn" onclick="window.location.reload()">
+            <i class="fa-solid fa-rotate-right" aria-hidden="true"></i>
+            <span>Reload Page</span>
+        </button>
+    </div>
+
+    <div class="empty-state" id="empty-state" style="display: none;" role="status">
         <div class="empty-state-icon">
-            <i class="fa-solid fa-magnifying-glass"></i>
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
         </div>
         <h3 class="empty-state-title">No rules or actions found</h3>
-        <p class="empty-state-desc" id="empty-state-desc">We couldn't find any results matching your search.</p>
+        <p class="empty-state-desc" id="error-state-desc-search">We could not find any results matching your search.</p>
         <button type="button" class="empty-state-btn" id="empty-state-clear-btn">
-            <i class="fa-solid fa-rotate-left"></i>
+            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
             <span>Reset Search</span>
         </button>
     </div>
 
     <!-- Modal Dialog -->
-    <div class="modal" id="modal" role="dialog" aria-modal="true" tabindex="-1">
+    <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
         <div class="modal-backdrop" id="modal-backdrop"></div>
         <div class="modal-dialog">
             <div class="modal-container" id="modal-container">
                 <div class="modal-header" id="modal-header">
                     <div class="modal-header-left">
-                        <span class="modal-category-pip" id="modal-category-pip"></span>
-                        <div id="modal-title">Rule Title</div>
+                        <span class="modal-category-pip" id="modal-category-pip" aria-hidden="true"></span>
+                        <h2 id="modal-title">Rule Title</h2>
                     </div>
                     <div class="modal-header-right">
                         <span id="modal-type" class="section-limit">Type</span>
-                        <button type="button" class="modal-close-btn" id="modal-close-btn" aria-label="Close">
-                            <i class="fa-solid fa-xmark"></i>
+                        <button type="button" class="modal-close-btn" id="modal-close-btn" aria-label="Close dialog">
+                            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
                         </button>
                     </div>
                 </div>
@@ -87,7 +113,7 @@
                     <div class="modal-subtitle" id="modal-subtitle">Short description / trigger</div>
                     <div class="modal-requirement-box" id="modal-requirement-box" style="display: none;">
                         <div class="modal-requirement-header">
-                            <i class="fa-solid fa-triangle-exclamation"></i>
+                            <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
                             <span>Requirement</span>
                         </div>
                         <div class="modal-requirement-text" id="modal-requirement-text"></div>

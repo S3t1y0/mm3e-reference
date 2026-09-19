@@ -11,7 +11,8 @@ window.ICONS = {
     "charge": `<i class="fa-solid fa-bolt-lightning"></i>`,
     "defend": `<i class="fa-solid fa-shield-halved"></i>`,
     "disarm": `<i class="fa-solid fa-hand"></i>`,
-    "grab": `<i class="fa-solid fa-handcuffs"></i>`,
+    "grab": `<i class="fa-solid fa-hand-back-fist"></i>`,
+    "bound": `<i class="fa-solid fa-handcuffs"></i>`,
     "smash": `<i class="fa-solid fa-hammer"></i>`,
     "trip": `<i class="fa-solid fa-person-falling"></i>`,
     "ready": `<i class="fa-solid fa-stopwatch"></i>`,
@@ -65,11 +66,25 @@ window.ICONS = {
     "bruised": `<i class="fa-solid fa-bandage"></i>`,
     "toughness": `<i class="fa-solid fa-shield-halved"></i>`,
 
-    // Hero Points & Extra Effort
+    // Hero Points
     "hero-point": `<i class="fa-solid fa-star"></i>`,
-    "extra-effort": `<i class="fa-solid fa-bolt"></i>`,
     "reroll": `<i class="fa-solid fa-dice-d20"></i>`,
+    "edit-scene": `<i class="fa-solid fa-clapperboard"></i>`,
+    "counter-fatigue": `<i class="fa-solid fa-battery-charging"></i>`,
+    "avoid-death": `<i class="fa-solid fa-heart-pulse"></i>`,
+    "inspiration": `<i class="fa-solid fa-lightbulb"></i>`,
+    "heroic-feat": `<i class="fa-solid fa-medal"></i>`,
+    "instant-recovery": `<i class="fa-solid fa-kit-medical"></i>`,
+
+    // Extra Effort
+    "extra-effort": `<i class="fa-solid fa-bolt"></i>`,
+    "extra-action": `<i class="fa-solid fa-forward-step"></i>`,
     "power-stunt": `<i class="fa-solid fa-wand-magic-sparkles"></i>`,
+    "power-surge": `<i class="fa-solid fa-bolt-lightning"></i>`,
+    "check-bonus": `<i class="fa-solid fa-plus"></i>`,
+    "resistance-degree": `<i class="fa-solid fa-shield"></i>`,
+    "speed-surge": `<i class="fa-solid fa-person-running"></i>`,
+    "retry": `<i class="fa-solid fa-rotate-right"></i>`,
 
     // Additional Actions & Maneuvers
     "aim": `<i class="fa-solid fa-crosshairs"></i>`,

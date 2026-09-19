@@ -1,8 +1,23 @@
+/**
+ * Mutants & Masterminds 3e Quick Reference Controller
+ * Implements Demiplane design specifications and accessibility standards.
+ */
+
 let currentUnit = "metric";
+let currentTheme = "dark";
+let lastFocusedElement = null;
+
 try {
-    const saved = localStorage.getItem("mm3e_unit_system");
-    if (saved === "metric" || saved === "imperial") currentUnit = saved;
-} catch (e) {}
+    const savedUnit = localStorage.getItem("mm3e_unit_system");
+    if (savedUnit === "metric" || savedUnit === "imperial") currentUnit = savedUnit;
+
+    const savedTheme = localStorage.getItem("mm3e_theme");
+    if (savedTheme === "light" || savedTheme === "dark") currentTheme = savedTheme;
+} catch (e) {
+    // Gracefully handle sandboxed local storage restrictions
+}
+
+document.documentElement.dataset.theme = currentTheme;
 
 document.addEventListener("DOMContentLoaded", () => {
     initApp();
@@ -17,16 +32,34 @@ function initApp() {
     const modal = document.getElementById("modal");
     const modalBackdrop = document.getElementById("modal-backdrop");
     const modalCloseBtn = document.getElementById("modal-close-btn");
+    const loadingState = document.getElementById("loading-state");
+    const errorState = document.getElementById("error-state");
 
+    initThemeToggle();
     initUnitToggle();
-    renderSections(mainContainer);
-    renderFilterPills(filterPillsContainer);
+
+    try {
+        if (typeof SECTIONS_DATA === "undefined" || !Array.isArray(SECTIONS_DATA)) {
+            throw new Error("SECTIONS_DATA is not defined");
+        }
+
+        renderSections(mainContainer);
+        renderFilterPills(filterPillsContainer);
+
+        if (loadingState) {
+            loadingState.style.display = "none";
+        }
+    } catch (err) {
+        if (loadingState) loadingState.style.display = "none";
+        if (errorState) errorState.style.display = "block";
+        return;
+    }
 
     if (searchInput) {
         searchInput.addEventListener("input", (e) => {
             const query = e.target.value.trim().toLowerCase();
             if (searchClear) {
-                searchClear.style.display = query.length > 0 ? "block" : "none";
+                searchClear.style.display = query.length > 0 ? "flex" : "none";
             }
             filterItems(query);
         });
@@ -55,7 +88,7 @@ function initApp() {
         filterItems("");
     }
 
-    // Keyboard shortcuts: '/' to focus search, 'Esc' to close modal
+    // Global keyboard shortcuts: '/' focuses search, 'Escape' closes modal dialog
     window.addEventListener("keydown", (e) => {
         if (e.key === "/" && document.activeElement !== searchInput) {
             e.preventDefault();
@@ -67,6 +100,40 @@ function initApp() {
 
     if (modalBackdrop) modalBackdrop.addEventListener("click", closeModal);
     if (modalCloseBtn) modalCloseBtn.addEventListener("click", closeModal);
+}
+
+function initThemeToggle() {
+    const themeToggle = document.getElementById("theme-toggle");
+    if (themeToggle) {
+        const buttons = themeToggle.querySelectorAll(".theme-btn");
+        buttons.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const theme = btn.dataset.theme;
+                if (theme && theme !== currentTheme) {
+                    setTheme(theme);
+                }
+            });
+        });
+    }
+    updateThemeButtonsUI(currentTheme);
+}
+
+function setTheme(theme) {
+    currentTheme = theme;
+    document.documentElement.dataset.theme = theme;
+    try {
+        localStorage.setItem("mm3e_theme", theme);
+    } catch (e) {}
+
+    updateThemeButtonsUI(theme);
+}
+
+function updateThemeButtonsUI(theme) {
+    document.querySelectorAll(".theme-btn").forEach((b) => {
+        const isActive = b.dataset.theme === theme;
+        b.classList.toggle("active", isActive);
+        b.setAttribute("aria-pressed", isActive ? "true" : "false");
+    });
 }
 
 function initUnitToggle() {
@@ -87,7 +154,9 @@ function initUnitToggle() {
 
 function updateUnitButtonsUI(unit) {
     document.querySelectorAll(".unit-btn").forEach((b) => {
-        b.classList.toggle("active", b.dataset.unit === unit);
+        const isActive = b.dataset.unit === unit;
+        b.classList.toggle("active", isActive);
+        b.setAttribute("aria-pressed", isActive ? "true" : "false");
     });
 }
 
@@ -99,7 +168,6 @@ function setUnitSystem(unit) {
 
     updateUnitButtonsUI(unit);
 
-    // Update Ranks Section Subtitle and Table
     const ranksSec = SECTIONS_DATA ? SECTIONS_DATA.find((s) => s.id === "ranks") : null;
     if (ranksSec) {
         const subEl = document.getElementById("subtitle-ranks");
@@ -114,7 +182,6 @@ function setUnitSystem(unit) {
         }
     }
 
-    // Reapply search filter if user currently has active query
     const searchInput = document.getElementById("search-input");
     if (searchInput && searchInput.value.trim()) {
         filterItems(searchInput.value.trim().toLowerCase());
@@ -148,31 +215,28 @@ function renderSections(container) {
     container.innerHTML = "";
 
     SECTIONS_DATA.forEach((sec) => {
-        const sectionEl = document.createElement("div");
+        const sectionEl = document.createElement("section");
         sectionEl.id = `section-${sec.id}`;
         sectionEl.className = "section-container";
         sectionEl.dataset.sectionId = sec.id;
-        sectionEl.style.borderTop = `2px solid ${sec.color}`;
+        sectionEl.style.borderTop = `3px solid ${sec.color}`;
 
-        // Sleek Section Title Bar
         const titleBar = document.createElement("div");
         titleBar.className = "section-title";
         titleBar.innerHTML = `
             <div class="section-title-left">
-                <span class="section-indicator-pip" style="background-color: ${sec.color}; color: ${sec.color};"></span>
-                <span class="section-title-text">${sec.title}</span>
+                <span class="section-indicator-pip" style="background-color: ${sec.color};" aria-hidden="true"></span>
+                <h2 class="section-title-text">${sec.title}</h2>
             </div>
-            <span class="section-limit" style="border-color: ${sec.color}35; color: ${sec.color};">${sec.limit || ""}</span>
+            <span class="section-limit" style="border-color: ${sec.color}40; color: var(--cat-${sec.id}-text, ${sec.color});">${sec.limit || ""}</span>
         `;
 
-        // Content Container
         const contentBox = document.createElement("div");
         contentBox.className = "section-content";
 
-        // Subtitle
         const initialSubtitle = (sec.subtitles && sec.subtitles[currentUnit]) || sec.subtitle;
         if (initialSubtitle) {
-            const sub = document.createElement("div");
+            const sub = document.createElement("p");
             sub.className = "section-subtitle";
             sub.id = `subtitle-${sec.id}`;
             sub.textContent = initialSubtitle;
@@ -182,7 +246,6 @@ function renderSections(container) {
         if (sec.type === "table" && (sec.tables || sec.table)) {
             sectionEl.dataset.type = "table";
 
-            // Formulas chips
             if (sec.formulas && sec.formulas.length > 0) {
                 const formulasBox = document.createElement("div");
                 formulasBox.className = "rank-formulas-container";
@@ -198,7 +261,6 @@ function renderSections(container) {
                 contentBox.appendChild(formulasBox);
             }
 
-            // Table wrapper
             const tableWrapper = document.createElement("div");
             tableWrapper.className = "ranks-table-wrapper";
 
@@ -224,7 +286,6 @@ function renderSections(container) {
             tableWrapper.appendChild(table);
             contentBox.appendChild(tableWrapper);
         } else if (sec.items) {
-            // Modern CSS Grid of items
             const grid = document.createElement("div");
             grid.className = "items-grid";
 
@@ -245,6 +306,9 @@ function renderSections(container) {
 function createItemElement(item, section) {
     const itemEl = document.createElement("div");
     itemEl.className = "item";
+    itemEl.tabIndex = 0;
+    itemEl.setAttribute("role", "button");
+    itemEl.setAttribute("aria-haspopup", "dialog");
     itemEl.dataset.title = item.title.toLowerCase();
     itemEl.dataset.desc = (item.subtitle || "").toLowerCase();
     itemEl.dataset.keywords = (item.bullets || []).join(" ").toLowerCase();
@@ -252,23 +316,39 @@ function createItemElement(item, section) {
         itemEl.dataset.req = item.requirement.toLowerCase();
     }
 
+    // Distinguish flagship combat actions for visual hierarchy
+    const isFlagship = ["attack-close", "attack-ranged", "defend", "damage", "reroll"].includes(item.icon);
+    if (isFlagship) {
+        itemEl.dataset.prominent = "true";
+    }
+
     const iconHtml = typeof get_icon_html === "function" ? get_icon_html(item.icon) : "";
     const reqBadge = item.requirement
-        ? `<span class="item-req-tag"><i class="fa-solid fa-triangle-exclamation"></i> Req</span>`
+        ? `<span class="item-req-tag"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Req</span>`
         : "";
 
     itemEl.innerHTML = `
-        <div class="item-icon" style="background-color: ${section.color}15; border-color: ${section.color}35; color: ${section.color};">
+        <div class="item-icon" style="border-color: ${section.color}35; color: ${section.color};">
             ${iconHtml}
         </div>
         <div class="item-text-container">
-            <div class="item-title">${item.title} ${reqBadge}</div>
+            <div class="item-title-row">
+                <span class="item-title">${item.title}</span>
+                ${reqBadge}
+            </div>
             <div class="item-desc">${item.subtitle || ""}</div>
         </div>
     `;
 
     itemEl.addEventListener("click", () => {
-        openModal(item, section);
+        openModal(item, section, itemEl);
+    });
+
+    itemEl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openModal(item, section, itemEl);
+        }
     });
 
     return itemEl;
@@ -278,29 +358,40 @@ function renderFilterPills(container) {
     if (!container || !SECTIONS_DATA) return;
     container.innerHTML = "";
 
-    // "All Categories" pill
-    const allPill = document.createElement("div");
+    const allPill = document.createElement("button");
+    allPill.type = "button";
     allPill.className = "filter-pill active";
+    allPill.setAttribute("role", "tab");
+    allPill.setAttribute("aria-selected", "true");
     allPill.textContent = "All Categories";
     allPill.addEventListener("click", () => {
-        document.querySelectorAll(".filter-pill").forEach((p) => p.classList.remove("active"));
-        allPill.classList.add("active");
+        setActivePill(allPill);
         showAllSections();
     });
     container.appendChild(allPill);
 
-    // Individual category pills
     SECTIONS_DATA.forEach((sec) => {
-        const pill = document.createElement("div");
+        const pill = document.createElement("button");
+        pill.type = "button";
         pill.className = "filter-pill";
+        pill.setAttribute("role", "tab");
+        pill.setAttribute("aria-selected", "false");
         pill.textContent = sec.title;
         pill.addEventListener("click", () => {
-            document.querySelectorAll(".filter-pill").forEach((p) => p.classList.remove("active"));
-            pill.classList.add("active");
+            setActivePill(pill);
             filterByCategory(sec.id);
         });
         container.appendChild(pill);
     });
+}
+
+function setActivePill(activePill) {
+    document.querySelectorAll(".filter-pill").forEach((p) => {
+        p.classList.remove("active");
+        p.setAttribute("aria-selected", "false");
+    });
+    activePill.classList.add("active");
+    activePill.setAttribute("aria-selected", "true");
 }
 
 function showAllSections() {
@@ -327,7 +418,7 @@ function filterByCategory(sectionId) {
 function filterItems(query) {
     const sections = document.querySelectorAll(".section-container");
     const emptyState = document.getElementById("empty-state");
-    const emptyStateDesc = document.getElementById("empty-state-desc");
+    const emptyStateDesc = document.getElementById("error-state-desc-search");
     let totalVisibleItems = 0;
 
     sections.forEach((sec) => {
@@ -370,7 +461,6 @@ function filterItems(query) {
         totalVisibleItems += visibleCount;
     });
 
-    // Handle Empty State
     if (emptyState) {
         if (totalVisibleItems === 0 && query.length > 0) {
             emptyState.style.display = "block";
@@ -383,7 +473,9 @@ function filterItems(query) {
     }
 }
 
-function openModal(item, section) {
+function openModal(item, section, triggerEl) {
+    lastFocusedElement = triggerEl || document.activeElement;
+
     const modal = document.getElementById("modal");
     const modalContainer = document.getElementById("modal-container");
     const modalCategoryPip = document.getElementById("modal-category-pip");
@@ -394,14 +486,14 @@ function openModal(item, section) {
     const modalRequirementText = document.getElementById("modal-requirement-text");
     const modalBullets = document.getElementById("modal-bullets");
     const modalReference = document.getElementById("modal-reference");
+    const modalCloseBtn = document.getElementById("modal-close-btn");
 
     if (modalContainer) {
-        modalContainer.style.borderColor = `${section.color}45`;
+        modalContainer.style.borderColor = `${section.color}50`;
     }
 
     if (modalCategoryPip) {
         modalCategoryPip.style.backgroundColor = section.color;
-        modalCategoryPip.style.color = section.color;
     }
 
     if (modalTitle) {
@@ -411,14 +503,13 @@ function openModal(item, section) {
     if (modalType) {
         modalType.textContent = item.type || "";
         modalType.style.borderColor = `${section.color}40`;
-        modalType.style.color = section.color;
+        modalType.style.color = `var(--cat-${section.id}-text, ${section.color})`;
     }
 
     if (modalSubtitle) {
         modalSubtitle.textContent = item.subtitle || "";
     }
 
-    // Requirement Box
     if (modalRequirementBox && modalRequirementText) {
         if (item.requirement) {
             modalRequirementText.innerHTML = item.requirement;
@@ -429,7 +520,6 @@ function openModal(item, section) {
         }
     }
 
-    // Bullet points formatted cleanly
     if (modalBullets) {
         if (item.bullets && item.bullets.length > 0) {
             modalBullets.innerHTML = item.bullets
@@ -447,6 +537,7 @@ function openModal(item, section) {
     if (modal) {
         modal.classList.add("modal-visible");
         document.body.classList.add("modal-open");
+        if (modalCloseBtn) modalCloseBtn.focus();
     }
 }
 
@@ -456,4 +547,9 @@ function closeModal() {
         modal.classList.remove("modal-visible");
     }
     document.body.classList.remove("modal-open");
+
+    if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+        lastFocusedElement.focus();
+        lastFocusedElement = null;
+    }
 }

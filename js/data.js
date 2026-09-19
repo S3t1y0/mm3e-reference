@@ -1045,83 +1045,192 @@ const SECTIONS_DATA = [
     },
     {
         id: "heropoints",
-        title: "Hero Points & Extra Effort",
-        limit: "Heroic Reserves",
-        subtitle: "Spend Hero Points or push beyond limits with Extra Effort for cinematic superhero moments.",
-        color: "#eab308", // Superhero Goldenrod
+        title: "Hero Points",
+        limit: "Finite Token Pool",
+        subtitle: "Spend Hero Points earned from Complications for guaranteed rerolls, scene edits, and inspiration without physical strain.",
+        color: "#eab308",
         items: [
             {
-                title: "Hero Point: Reroll",
+                title: "Reroll",
                 subtitle: "Reroll d20 (add +10 if result is 1-10)",
                 icon: "reroll",
                 type: "Hero Point",
-                requirement: "Consumes <strong>1 Hero Point</strong> from your character's available pool. Must be declared immediately after rolling the d20 before the GM announces the outcome.",
+                requirement: "Consumes <strong>1 Hero Point</strong> from your available pool. Must be declared immediately after rolling the d20 before the GM announces the outcome.",
                 reference: "Hero's Handbook, p. 20",
                 bullets: [
-                    "Reroll any d20 check you just made and take the better result.",
-                    "Heroic Guarantee: If the second roll is 1 through 10, add +10 to it (giving a range of 11 to 20)!"
+                    "Reroll any d20 check you just made and take the better of the two results.",
+                    "Heroic Guarantee: If the second roll is 1 through 10, add +10 to it (giving a result range of 11 to 20)!"
                 ]
             },
             {
-                title: "Hero Point: Edit Scene",
+                title: "Edit Scene",
                 subtitle: "Add convenient detail to narrative",
-                icon: "hero-point",
+                icon: "edit-scene",
                 type: "Hero Point",
-                requirement: "Consumes <strong>1 Hero Point</strong> from your character's available pool. Subject to GM approval and narrative plausibility.",
+                requirement: "Consumes <strong>1 Hero Point</strong>. Subject to GM approval and narrative plausibility.",
                 reference: "Hero's Handbook, p. 20",
                 bullets: [
-                    "Introduce a convenient narrative element or coincidental plot asset with GM approval.",
-                    "Examples: Finding a fire extinguisher nearby, having a spare keycard, or an ally arriving on scene."
+                    "Introduce a convenient narrative element, fortuitous coincidence, or plot asset with GM approval.",
+                    "Examples: Finding a fire extinguisher nearby, discovering an unlatched air vent, or having a spare passkey."
                 ]
             },
             {
-                title: "Hero Point: Counter Fatigue",
-                subtitle: "Remove Fatigued or Dazed condition",
-                icon: "hero-point",
+                title: "Counter Fatigue",
+                subtitle: "Instantly clear Fatigued from Extra Effort",
+                icon: "counter-fatigue",
                 type: "Hero Point",
-                requirement: "Consumes <strong>1 Hero Point</strong>. Eliminates Fatigued resulting from Extra Effort, or immediately recovers from Dazed/Stunned.",
+                requirement: "Consumes <strong>1 Hero Point</strong>. Eliminates Fatigued resulting from Extra Effort without needing rest.",
                 reference: "Hero's Handbook, p. 21",
                 bullets: [
-                    "Instantly eliminate the Fatigued condition resulting from Extra Effort.",
-                    "Or instantly recover from Dazed or Stunned conditions."
+                    "Instantly eliminate the Fatigued condition resulting from Extra Effort, allowing continuous exertion.",
+                    "Can also be spent to immediately recover from the Dazed or Stunned conditions."
                 ]
             },
             {
-                title: "Extra Effort: Extra Action",
+                title: "Avoid Death",
+                subtitle: "Automatically stabilize when dying",
+                icon: "avoid-death",
+                type: "Hero Point",
+                requirement: "Consumes <strong>1 Hero Point</strong>. Must be spent when your character has the Dying condition.",
+                reference: "Hero's Handbook, p. 21",
+                bullets: [
+                    "Spend a Hero Point to automatically stabilize your character when Dying, eliminating the risk of immediate death.",
+                    "Your character is still Incapacitated and may require medical treatment, but will not bleed out."
+                ]
+            },
+            {
+                title: "Inspiration",
+                subtitle: "Receive a clue or flash of insight",
+                icon: "inspiration",
+                type: "Hero Point",
+                requirement: "Consumes <strong>1 Hero Point</strong>. Used when stuck during investigations, mysteries, or complex encounters.",
+                reference: "Hero's Handbook, p. 21",
+                bullets: [
+                    "The GM provides a useful clue, hint, flash of insight, or direction when the heroes are stumped.",
+                    "Provides vital investigative breakthrough without spoiling narrative suspense."
+                ]
+            },
+            {
+                title: "Heroic Feat",
+                subtitle: "Gain temporary Advantage for 1 round",
+                icon: "heroic-feat",
+                type: "Hero Point",
+                requirement: "Consumes <strong>1 Hero Point</strong>. You must meet any prerequisites for the chosen Advantage.",
+                reference: "Hero's Handbook, p. 21",
+                bullets: [
+                    "Temporarily gain the benefits of any combat or skill Advantage your character does not normally have for 1 round.",
+                    "Examples: Power Attack, Accurate Attack, Ultimate Effort, or Takedown at a pivotal tactical moment."
+                ]
+            },
+            {
+                title: "Instant Recovery",
+                subtitle: "Recover highest damage degree or dazed",
+                icon: "instant-recovery",
+                type: "Hero Point",
+                requirement: "Consumes <strong>1 Hero Point</strong>. Can be spent at any time during your turn.",
+                reference: "Hero's Handbook, p. 21",
+                bullets: [
+                    "Immediately remove your highest degree of damage penalty (such as a -1 Toughness check penalty or Dazed).",
+                    "If Incapacitated, spend a Hero Point to recover to Dazed instead of being completely out of action."
+                ]
+            }
+        ]
+    },
+    {
+        id: "extra-effort",
+        title: "Extra Effort",
+        limit: "Costs 1 Fatigue Level",
+        subtitle: "Push beyond superhuman limits for extra actions, power stunts, and rank surges at the cost of fatigue on your next turn.",
+        color: "#0284c7",
+        items: [
+            {
+                title: "Additional Action",
                 subtitle: "Gain an additional standard action",
-                icon: "extra-effort",
+                icon: "extra-action",
                 type: "Extra Effort",
-                requirement: "Can only be used on your turn. Imposes the <strong>Fatigued condition</strong> at the start of your very next turn (unless cleared with a Hero Point).",
+                requirement: "Can only be used on your turn. Imposes the <strong>Fatigued condition</strong> at the start of your next turn (unless cleared with a Hero Point).",
                 reference: "Hero's Handbook, p. 19",
                 bullets: [
-                    "Gain an additional standard action on your turn, allowing two attacks or power activations in one round!",
-                    "You become Fatigued at the start of your next turn (unless cleared with a Hero Point)."
+                    "Gain an extra standard action on your turn, allowing two attacks or power activations in a single round!",
+                    "You become Fatigued at the start of your next turn (leads to Exhausted if already Fatigued)."
                 ]
             },
             {
-                title: "Extra Effort: Power Stunt",
-                subtitle: "Temporarily acquire an alternate effect",
+                title: "Power Stunt",
+                subtitle: "Acquire temporary Alternate Effect",
                 icon: "power-stunt",
                 type: "Extra Effort",
-                requirement: "Temporary Alternate Effect must fit the power's concept and cannot exceed base power point cost. Imposes the <strong>Fatigued condition</strong> at the start of your next turn.",
+                requirement: "Alternate Effect must fit the power's descriptor and cannot exceed base power point cost. Causes <strong>Fatigued</strong> on your next turn.",
                 reference: "Hero's Handbook, p. 19",
                 bullets: [
-                    "Create an Alternate Effect for one of your existing powers for a single encounter.",
-                    "Allows you to use creative stunts (e.g. Flash spinning his arms to make a tornado, or Magneto EMP pulse).",
-                    "Cost: Causes Fatigue at the start of your next turn."
+                    "Create a temporary Alternate Effect for one of your existing powers for the duration of the scene.",
+                    "Allows creative improvisations (e.g. Flash generating a vortex, Magneto creating an EMP pulse, or Superman flash-freezing).",
+                    "Causes the Fatigued condition at the start of your next turn."
                 ]
             },
             {
-                title: "Extra Effort: Surge / Bonus",
-                subtitle: "+1 rank to power or +2 to check",
-                icon: "extra-effort",
+                title: "Power Surge (+1 Rank)",
+                subtitle: "Increase power rank by +1 for 1 round",
+                icon: "power-surge",
                 type: "Extra Effort",
-                requirement: "Imposes the <strong>Fatigued condition</strong> at the start of your next turn (leads to Exhausted if already Fatigued).",
+                requirement: "Imposes the <strong>Fatigued condition</strong> at the start of your next turn.",
                 reference: "Hero's Handbook, p. 20",
                 bullets: [
-                    "Temporarily increase a power effect rank by +1 rank, or gain a +2 bonus to any check.",
-                    "Or improve a resistance check result by +1 degree.",
-                    "Causes Fatigue at the start of your next turn."
+                    "Temporarily increase the effect rank of any power by +1 for one round.",
+                    "For continuous or sustained powers, the +1 rank bonus lasts until the start of your next turn.",
+                    "Causes the Fatigued condition at the start of your next turn."
+                ]
+            },
+            {
+                title: "Check Bonus (+2 Bonus)",
+                subtitle: "Gain +2 circumstance bonus to check",
+                icon: "check-bonus",
+                type: "Extra Effort",
+                requirement: "Must be declared before rolling the check. Imposes the <strong>Fatigued condition</strong> at the start of your next turn.",
+                reference: "Hero's Handbook, p. 20",
+                bullets: [
+                    "Gain a +2 circumstance bonus on any single check (attack roll, skill check, or trait check).",
+                    "Does not exceed power level limits.",
+                    "Causes the Fatigued condition at the start of your next turn."
+                ]
+            },
+            {
+                title: "Resistance Degree (+1 Degree)",
+                subtitle: "Improve resistance result by +1 degree",
+                icon: "resistance-degree",
+                type: "Extra Effort",
+                requirement: "Imposes the <strong>Fatigued condition</strong> at the start of your next turn.",
+                reference: "Hero's Handbook, p. 20",
+                bullets: [
+                    "Improve the outcome of a resistance check by one degree of success (turning a failure by 1 degree into a success).",
+                    "Crucial for resisting save-or-die afflictions or devastating lethal damage.",
+                    "Causes the Fatigued condition at the start of your next turn."
+                ]
+            },
+            {
+                title: "Speed Surge (+1 Rank)",
+                subtitle: "Increase Speed rank by +1 for 1 round",
+                icon: "speed-surge",
+                type: "Extra Effort",
+                requirement: "Imposes the <strong>Fatigued condition</strong> at the start of your next turn.",
+                reference: "Hero's Handbook, p. 20",
+                bullets: [
+                    "Temporarily increase your movement Speed rank by +1 for a single round of movement.",
+                    "Doubles your effective movement distance for that round.",
+                    "Causes the Fatigued condition at the start of your next turn."
+                ]
+            },
+            {
+                title: "Retry Action",
+                subtitle: "Retry check that normally forbids it",
+                icon: "retry",
+                type: "Extra Effort",
+                requirement: "Imposes the <strong>Fatigued condition</strong> at the start of your next turn.",
+                reference: "Hero's Handbook, p. 20",
+                bullets: [
+                    "Attempt a check that normally cannot be retried or requires extended downtime to attempt again.",
+                    "Allows a second immediate chance at picking an impenetrable lock, deciphering a code, or disarming a bomb.",
+                    "Causes the Fatigued condition at the start of your next turn."
                 ]
             }
         ]
