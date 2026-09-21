@@ -71,6 +71,8 @@ html[data-theme="dark"] {
     --cat-extra-effort-text: #38bdf8;
     --cat-hazards: #f97316;
     --cat-hazards-text: #fb923c;
+    --cat-equipment: #6366f1;
+    --cat-equipment-text: #a5b4fc;
     --cat-ranks: #006fb8;
     --cat-ranks-text: #60a5fa;
 }
@@ -117,6 +119,8 @@ html[data-theme="light"] {
     --cat-extra-effort-text: #0369a1;
     --cat-hazards: #ea580c;
     --cat-hazards-text: #c2410c;
+    --cat-equipment: #4f46e5;
+    --cat-equipment-text: #3730a3;
     --cat-ranks: #006fb8;
     --cat-ranks-text: #005a96;
 }

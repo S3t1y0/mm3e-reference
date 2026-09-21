@@ -117,7 +117,15 @@ window.ICONS = {
     "suffocation": `<i class="fa-solid fa-wind"></i>`,
     "falling": `<i class="fa-solid fa-person-falling-burst"></i>`,
     "extreme-temp": `<i class="fa-solid fa-temperature-high"></i>`,
-    "material-toughness": `<i class="fa-solid fa-cubes"></i>`,
+    // Equipment & Gear
+    "equipment": `<i class="fa-solid fa-screwdriver-wrench"></i>`,
+    "ranged-range": `<i class="fa-solid fa-arrows-left-right-to-line"></i>`,
+    "throwing-range": `<i class="fa-solid fa-hand-holding-hand"></i>`,
+    "device-vs-equip": `<i class="fa-solid fa-scale-balanced"></i>`,
+    "equip-points": `<i class="fa-solid fa-coins"></i>`,
+    "damage-equip": `<i class="fa-solid fa-wrench"></i>`,
+    "weapon-qualities": `<i class="fa-solid fa-gun"></i>`,
+    "vehicles-hq": `<i class="fa-solid fa-warehouse"></i>`,
 
     // Fallback
     "default": `<i class="fa-solid fa-circle-question"></i>`

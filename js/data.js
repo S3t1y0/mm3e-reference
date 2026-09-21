@@ -1298,6 +1298,121 @@ const SECTIONS_DATA = [
         ]
     },
     {
+        id: "equipment",
+        title: "Equipment & Gear",
+        limit: "1 PP = 5 Equipment Points",
+        subtitle: "Mundane technology, ranged weapon distances, throwing calculations, weapon qualities, and maintenance.",
+        color: "#6366f1", // Indigo Accent
+        items: [
+            {
+                title: "Equipment vs. Devices",
+                subtitle: "Mundane technology vs. Removable powers",
+                icon: "device-vs-equip",
+                type: "Rule",
+                reference: "Hero's Handbook, p. 206",
+                bullets: [
+                    "Equipment covers mundane technology commonly available in the setting (phones, body armor, handguns, sports cars). Purchased with the Equipment advantage at 1 PP = 5 Equipment Points (EP).",
+                    "Devices are superhero-grade powers with the Removable or Easily Removable flaw. Purchased with regular Character Points and considered integral traits of the character.",
+                    "Key difference: Equipment can be lost, confiscated, destroyed, or run out of ammo with no Victory Point award (treated as ordinary narrative complications). Lost devices can always be replaced or grant Victory Points when temporarily taken."
+                ]
+            },
+            {
+                title: "Ranged Attack Ranges",
+                subtitle: "Short (Rank x 25 ft) / Medium (-2) / Long (-5)",
+                icon: "ranged-range",
+                type: "Formula",
+                reference: "Hero's Handbook, p. 240",
+                bullets: [
+                    "Short Range: Up to Effect Rank x 25 feet (Imperial) or Rank x 7.5 meters (Metric). No circumstance penalty on attack checks.",
+                    "Medium Range: Up to Effect Rank x 50 feet (Imperial) or Rank x 15 meters (Metric). Imposes a -2 circumstance penalty on attack checks.",
+                    "Long Range: Up to Effect Rank x 100 feet (Imperial) or Rank x 30 meters (Metric). Imposes a -5 circumstance penalty on attack checks.",
+                    "Beyond Long Range: Target is out of range and cannot be attacked. Extended Range doubles these bands per rank; Diminished Range reduces them."
+                ]
+            },
+            {
+                title: "Throwing Distance",
+                subtitle: "Distance Rank = Strength Rank - Mass Rank",
+                icon: "throwing-range",
+                type: "Formula",
+                reference: "Hero's Handbook, p. 192, 240",
+                bullets: [
+                    "Formula: Throwing Distance Rank = Strength Rank - Mass Rank of object or weapon.",
+                    "Example: A hero with Strength 3 throwing a javelin or grenade (Mass -2) achieves Distance Rank 5 (900 ft / 250 m).",
+                    "Thrown weapons are Strength-based, adding wielder Strength rank to Damage rank.",
+                    "Thrown weapons use the calculated Distance Rank as maximum range: Short Range is up to Distance Rank - 2, Medium Range is up to Distance Rank - 1 (-2 penalty), Long Range is up to Distance Rank (-5 penalty)."
+                ]
+            },
+            {
+                title: "Strength-Based Damage",
+                subtitle: "Add Strength rank to weapon Damage rank",
+                icon: "equipment",
+                type: "Rule",
+                reference: "Hero's Handbook, p. 209",
+                bullets: [
+                    "Melee weapons and thrown weapons inflict Strength-based Damage, adding the wielder's Strength rank to the weapon's base Damage rank.",
+                    "Cost rule for modified weapons: If a Strength-based weapon has modifiers making cost > 1 pt/rank (such as Penetrating or Area), divide wielder Strength by the cost per rank (round down) before adding.",
+                    "Flat modifiers (such as Dangerous, Subtle, or Reach) apply their normal ranks to the total weapon attack without dividing Strength.",
+                    "Damage bonus remains strictly subject to the campaign Power Level limit (Attack bonus + Damage rank cannot exceed PL x 2)."
+                ]
+            },
+            {
+                title: "Equipment Points (EP)",
+                subtitle: "1 Power Point = 5 Equipment Points",
+                icon: "equip-points",
+                type: "Economy",
+                reference: "Hero's Handbook, p. 206",
+                bullets: [
+                    "Each rank in the Equipment advantage grants 5 Equipment Points (EP) to purchase adventuring gear, weapons, armor, tools, vehicles, or headquarters.",
+                    "Alternate Equipment: You can create equipment arrays (like a utility belt or weapon locker). The most expensive piece costs full EP, and each alternate item costs only 1 EP (usable one at a time).",
+                    "Characters do not pay EP for everyday non-adventuring personal items like ordinary clothes, personal phones, or home appliances unless they provide mechanical adventuring advantages."
+                ]
+            },
+            {
+                title: "Damaging & Repairing Gear",
+                subtitle: "Toughness checks and Technology repairs",
+                icon: "damage-equip",
+                type: "Rule",
+                reference: "Hero's Handbook, p. 208",
+                bullets: [
+                    "Equipment has Toughness based on its materials and construction. It can be targeted and attacked directly with the Smash maneuver.",
+                    "When equipment fails a Toughness check, it loses 1 Feature or suffers a -1 circumstance penalty on checks involving it per degree of failure.",
+                    "Repairing damaged equipment requires a Technology skill check (DC 10 + item point cost) and access to tools or workshop.",
+                    "Jury-rigged emergency repairs temporarily restore equipment to working condition in the field as a routine check, but with a -5 penalty if rushed."
+                ]
+            },
+            {
+                title: "Weapon Qualities",
+                subtitle: "Accurate, Dangerous, Reach, Penetrating, etc.",
+                icon: "weapon-qualities",
+                type: "Traits",
+                reference: "Hero's Handbook, p. 210",
+                bullets: [
+                    "Accurate: +2 bonus to attack checks with the weapon per rank (costs 1 EP/rank, counts toward PL limits).",
+                    "Dangerous: Expands critical threat range by 1 per rank (rank 1 = 19-20, rank 2 = 18-20, maximum 4 ranks = 16-20).",
+                    "Reach: Extends melee reach distance by +5 feet (+1.5 meters) per rank (costs 1 EP/rank).",
+                    "Penetrating: Allows weapon damage to overcome Impervious Toughness of equivalent rank.",
+                    "Concealable: Grants +10 circumstance bonus to Sleight of Hand checks to hide the weapon on your person.",
+                    "Double: Weapon has two striking ends, allowing damage to be split between two adjacent targets (Split modifier).",
+                    "Smashing: Suffer no attack check penalty when using this weapon to make a smash attack against held objects.",
+                    "Tripping: Weapon allows trip attacks without check penalties (similar to Improved Trip advantage)."
+                ]
+            },
+            {
+                title: "Vehicles & Headquarters",
+                subtitle: "Purchased with Equipment Points (EP)",
+                icon: "vehicles-hq",
+                type: "Rule",
+                reference: "Hero's Handbook, p. 212-218",
+                bullets: [
+                    "Vehicles cost EP based on Size rank, Strength, Speed rank, Defense, Toughness, and added Features or Powers.",
+                    "Ground vehicles standard speed: Rank 5 to 6 (60-120 mph / 100-200 km/h). Air vehicles: Speed rank 7+ (250+ mph / 400+ km/h).",
+                    "Headquarters cost EP based on Size rank (Diminutive to Colossal: 0-5 EP) and Toughness rank (cost = Toughness - 6 EP, minimum 0).",
+                    "Headquarters Features cost 1 EP each: Communications, Computer, Defense System, Dock, Fire Prevention, Gym, Hangar, Holding Cells, Infirmary, Laboratory, Library, Living Space, Power System, Security System, Workshop."
+                ]
+            }
+        ]
+    },
+    {
         id: "ranks",
         title: "Measurements Table (Ranks)",
         limit: "Doubles each +1 rank",

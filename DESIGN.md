@@ -51,6 +51,7 @@ The palette centers around Demiplane sapphire blue, deep atmospheric midnight, a
 - **Hero Points:** `#eab308` (Dark text: `#fde047`, Light text: `#a16207`) - Finite narrative token reserves.
 - **Extra Effort:** `#0284c7` (Dark text: `#38bdf8`, Light text: `#0369a1`) - Superhuman physical/power strain causing fatigue.
 - **Hazards:** `#f97316` (Dark text: `#fb923c`, Light text: `#c2410c`)
+- **Equipment & Gear:** `#6366f1` (Dark text: `#a5b4fc`, Light text: `#3730a3`) - Mundane gear, ranged weapons, throwing rules, and gadget systems.
 - **Ranks / Tables:** `#006fb8` (Dark text: `#60a5fa`, Light text: `#005a96`)
 
 ## 3. Typography
