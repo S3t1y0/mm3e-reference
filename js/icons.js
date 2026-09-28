@@ -117,6 +117,17 @@ window.ICONS = {
     "suffocation": `<i class="fa-solid fa-wind"></i>`,
     "falling": `<i class="fa-solid fa-person-falling-burst"></i>`,
     "extreme-temp": `<i class="fa-solid fa-temperature-high"></i>`,
+    "fire": `<i class="fa-solid fa-fire-flame-curved"></i>`,
+    "poison": `<i class="fa-solid fa-vial"></i>`,
+    "disease": `<i class="fa-solid fa-virus"></i>`,
+    "radiation": `<i class="fa-solid fa-radiation"></i>`,
+    "vacuum": `<i class="fa-solid fa-shuttle-space"></i>`,
+    "starvation": `<i class="fa-solid fa-utensils"></i>`,
+    "light-darkness": `<i class="fa-solid fa-circle-half-stroke"></i>`,
+    "materials": `<i class="fa-solid fa-cubes"></i>`,
+    "interpose": `<i class="fa-solid fa-person-military-pointing"></i>`,
+    "countering": `<i class="fa-solid fa-wand-magic-sparkles"></i>`,
+
     // Equipment & Gear
     "equipment": `<i class="fa-solid fa-screwdriver-wrench"></i>`,
     "ranged-range": `<i class="fa-solid fa-arrows-left-right-to-line"></i>`,
