@@ -1,137 +1,157 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mutants & Masterminds 3e Quick Reference</title>
-    <meta name="description" content="Fast, information-dense tabletop RPG quick reference rules cheat sheet for Mutants & Masterminds 3rd Edition." />
-    
-    <!-- Fonts: Barlow (Headings/Labels), Roboto (Body/UI), JetBrains Mono (Tables) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <title>Mutants &amp; Masterminds 3e SRD Quick Reference</title>
+    <meta name="description" content="Tabletop quick reference and rank/measure calculator for Mutants &amp; Masterminds 3rd Edition based on the Open Game License SRD." />
 
-    <!-- Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- Fonts: Barlow (Headings & Navigation) and Roboto (Body & Tabular Numerals) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
 
-    <!-- Stylesheet -->
     <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-    <header class="top-nav">
-        <div class="brand-row">
-            <div class="brand-title">
-                <i class="fa-solid fa-dice-d20 brand-icon" aria-hidden="true"></i>
-                <span class="brand-text">Mutants &amp; Masterminds</span>
-                <span class="badge" title="Mutants & Masterminds 3rd Edition">3e Ref</span>
-            </div>
-            <div class="nav-controls">
-                <div class="theme-toggle" id="theme-toggle" role="group" aria-label="Color Theme">
-                    <button type="button" class="theme-btn active" data-theme="dark" title="Switch to Dark Theme" aria-pressed="true">
-                        <i class="fa-solid fa-moon" aria-hidden="true"></i>
-                        <span>Dark</span>
-                    </button>
-                    <button type="button" class="theme-btn" data-theme="light" title="Switch to Light Theme" aria-pressed="false">
-                        <i class="fa-solid fa-sun" aria-hidden="true"></i>
-                        <span>Light</span>
-                    </button>
-                </div>
-                <div class="unit-toggle" id="unit-toggle" role="group" aria-label="Measurement Units">
-                    <button type="button" class="unit-btn active" data-unit="metric" title="Switch to Metric (meters, kg)" aria-pressed="true">
-                        <i class="fa-solid fa-ruler" aria-hidden="true"></i>
-                        <span>Metric</span>
-                    </button>
-                    <button type="button" class="unit-btn" data-unit="imperial" title="Switch to Imperial (feet, lbs)" aria-pressed="false">
-                        <i class="fa-solid fa-ruler-combined" aria-hidden="true"></i>
-                        <span>Imperial</span>
-                    </button>
-                </div>
+    <a href="#main-content" class="skip-link">Skip to rules</a>
+
+    <header class="site-header">
+        <div class="topbar">
+            <div class="topbar-inner">
+                <button type="button" class="brand-lockup" id="brand-home-btn" aria-label="Show all rules">
+                    <svg class="brand-mark" width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                        <rect x="1.5" y="1.5" width="25" height="25" rx="4" stroke="currentColor" stroke-width="2" />
+                        <path d="M7 19V9L11.2 15.2L15.4 9V19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M18.2 10.5H21.5L19.4 13.6C20.8 13.8 21.8 14.8 21.8 16.3C21.8 17.9 20.5 19 18.8 19C18.2 19 17.7 18.9 17.3 18.7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <span class="brand-text-group">
+                        <span class="brand-name">Mutants &amp; Masterminds</span>
+                        <span class="brand-scope">3e SRD Quick Reference</span>
+                    </span>
+                </button>
+
                 <div class="search-box">
-                    <i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
-                    <input type="text" id="search-input" class="search-input" placeholder="Search rules, actions, conditions, DC... (Press '/' to focus)" aria-label="Search rules, actions, conditions, or DC" autocomplete="off" />
-                    <button type="button" id="search-clear" class="search-clear" aria-label="Clear search query">
-                        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                    <svg class="search-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <circle cx="7" cy="7" r="4.75" stroke="currentColor" stroke-width="1.6" />
+                        <path d="M10.5 10.5L13.75 13.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                    </svg>
+                    <input
+                        type="search"
+                        id="search-input"
+                        class="search-input"
+                        placeholder="Search rules... (/)"
+                        aria-label="Search rules, actions, conditions, or DC"
+                        autocomplete="off"
+                    />
+                    <button type="button" id="search-clear" class="search-clear" aria-label="Clear search">
+                        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                            <path d="M3.5 3.5L12.5 12.5M12.5 3.5L3.5 12.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+                        </svg>
                     </button>
+                </div>
+
+                <div class="topbar-controls">
+                    <div class="segmented-control" id="unit-toggle" role="group" aria-label="Measurement Units">
+                        <button type="button" class="seg-btn active" data-unit="imperial" aria-pressed="true">Imperial</button>
+                        <button type="button" class="seg-btn" data-unit="metric" aria-pressed="false">Metric</button>
+                    </div>
+
+                    <div class="segmented-control" id="theme-toggle" role="group" aria-label="Color Theme">
+                        <button type="button" class="seg-btn active" data-theme="light" aria-pressed="true">Light</button>
+                        <button type="button" class="seg-btn" data-theme="dark" aria-pressed="false">Dark</button>
+                    </div>
                 </div>
             </div>
         </div>
-        <nav class="filter-pills" id="filter-pills" role="tablist" aria-label="Rule Categories">
-            <!-- Rendered dynamically by app.js -->
-        </nav>
+
+        <div class="group-tabs-bar">
+            <div class="group-tabs-inner">
+                <nav class="group-tabs" id="group-tabs" role="tablist" aria-label="Rule Groups">
+                    <!-- Populated dynamically by js/app.js -->
+                </nav>
+            </div>
+        </div>
     </header>
 
-    <main class="page-container" id="sections-container" role="main">
-        <div class="loading-state" id="loading-state" aria-live="polite">
-            <i class="fa-solid fa-circle-notch fa-spin" aria-hidden="true"></i>
-            <span>Loading rules reference...</span>
+    <main class="main-canvas" id="main-content" tabindex="-1">
+        <div class="canvas-header">
+            <div class="canvas-title-row">
+                <h1 class="page-title" id="page-title">Rules Quick Reference</h1>
+                <span class="page-meta num" id="page-meta">14 sections</span>
+            </div>
+            <p class="page-subtitle" id="page-subtitle">Core action economy, combat maneuvers, conditions, damage, hazards, equipment, and ranks from the Mutants &amp; Masterminds 3e SRD.</p>
         </div>
-        <!-- Sections rendered dynamically from js/data.js -->
+
+        <nav class="subnav-strip" id="subnav-strip" aria-label="Sections in group" style="display: none;">
+            <!-- Populated dynamically when a specific group tab is active -->
+        </nav>
+
+        <div class="state-panel" id="loading-state" aria-live="polite">
+            <p class="state-title">Loading SRD rules reference...</p>
+            <p class="state-desc">Preparing action economy, condition definitions, and measurements table.</p>
+        </div>
+
+        <div class="state-panel state-error" id="error-state" style="display: none;" role="alert">
+            <h2 class="state-title">Unable to load rules data</h2>
+            <p class="state-desc" id="error-state-desc">The local rules dataset (js/data.js) failed to initialize. Reload the page to try again.</p>
+            <div class="state-actions">
+                <button type="button" class="btn-primary" id="reload-btn">Reload page</button>
+            </div>
+        </div>
+
+        <div class="state-panel" id="empty-state" style="display: none;" role="status">
+            <h2 class="state-title">No matching rules</h2>
+            <p class="state-desc" id="empty-state-desc">No rules matched your current filter.</p>
+            <div class="state-actions">
+                <button type="button" class="btn-primary" id="empty-state-clear-btn">Clear search</button>
+                <button type="button" class="btn-secondary" id="empty-state-all-btn" style="display: none;">Search all rules</button>
+            </div>
+        </div>
+
+        <div class="sections-container" id="sections-container"></div>
+
+        <footer class="page-footer">
+            <p>Open Game Content from the Mutants &amp; Masterminds 3rd Edition SRD (OGL 1.0a). SRD terminology uses Victory Points and Character Points (corresponding to Hero Points and Power Points in the core rulebook).</p>
+        </footer>
     </main>
 
-    <div class="error-state" id="error-state" style="display: none;" role="alert">
-        <div class="error-state-icon">
-            <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
-        </div>
-        <h3 class="error-state-title">Unable to load rules reference</h3>
-        <p class="error-state-desc" id="error-state-desc">There was an unexpected error initializing the rule database. Please reload the page.</p>
-        <button type="button" class="error-state-btn" onclick="window.location.reload()">
-            <i class="fa-solid fa-rotate-right" aria-hidden="true"></i>
-            <span>Reload Page</span>
-        </button>
-    </div>
-
-    <div class="empty-state" id="empty-state" style="display: none;" role="status">
-        <div class="empty-state-icon">
-            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-        </div>
-        <h3 class="empty-state-title">No rules or actions found</h3>
-        <p class="empty-state-desc" id="error-state-desc-search">We could not find any results matching your search.</p>
-        <button type="button" class="empty-state-btn" id="empty-state-clear-btn">
-            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
-            <span>Reset Search</span>
-        </button>
-    </div>
-
-    <!-- Modal Dialog -->
+    <!-- Rule Detail Modal -->
     <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
         <div class="modal-backdrop" id="modal-backdrop"></div>
         <div class="modal-dialog">
             <div class="modal-container" id="modal-container">
-                <div class="modal-header" id="modal-header">
-                    <div class="modal-header-left">
-                        <span class="modal-category-pip" id="modal-category-pip" aria-hidden="true"></span>
-                        <h2 id="modal-title">Rule Title</h2>
+                <div class="modal-header">
+                    <div class="modal-header-main">
+                        <h2 class="modal-title" id="modal-title">Rule Title</h2>
                     </div>
-                    <div class="modal-header-right">
-                        <span id="modal-type" class="section-limit">Type</span>
-                        <button type="button" class="modal-close-btn" id="modal-close-btn" aria-label="Close dialog">
-                            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                    <div class="modal-header-actions">
+                        <span class="type-tag" id="modal-type">Type</span>
+                        <button type="button" class="modal-close-btn" id="modal-close-btn" aria-label="Close rule details">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                <path d="M3.5 3.5L12.5 12.5M12.5 3.5L3.5 12.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+                            </svg>
                         </button>
                     </div>
                 </div>
-                <div class="modal-body">
-                    <div class="modal-subtitle" id="modal-subtitle">Short description / trigger</div>
+                <div class="modal-body" id="modal-body">
+                    <p class="modal-subtitle" id="modal-subtitle"></p>
                     <div class="modal-requirement-box" id="modal-requirement-box" style="display: none;">
-                        <div class="modal-requirement-header">
-                            <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
-                            <span>Requirement</span>
-                        </div>
-                        <div class="modal-requirement-text" id="modal-requirement-text"></div>
+                        <span class="modal-requirement-label">Requirement</span>
+                        <p class="modal-requirement-text" id="modal-requirement-text"></p>
                     </div>
-                    <div class="modal-bullets" id="modal-bullets">
-                        <!-- Rule details dynamically populated -->
-                    </div>
+                    <div class="modal-components" id="modal-components" style="display: none;"></div>
+                    <ul class="modal-bullets" id="modal-bullets"></ul>
+                    <div class="modal-inline-table-wrap" id="modal-inline-table-wrap" style="display: none;"></div>
                     <div class="modal-footer">
-                        <span>Source Citation:</span>
-                        <span class="modal-ref-badge" id="modal-reference">Hero's Handbook 3e</span>
+                        <span class="modal-source-label" id="modal-context-section">Section</span>
+                        <span class="modal-source-value" id="modal-reference">SRD</span>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Scripts -->
-    <script src="js/icons.js"></script>
     <script src="js/data.js"></script>
     <script src="js/app.js"></script>
 </body>

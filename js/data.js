@@ -1,1926 +1,1624 @@
 /**
- * Mutants & Masterminds 3rd Edition Rules Data
- * Authoritative, categorized quick reference based on the official d20 Hero SRD.
- * Structured for tabletop players and Game Masters requiring immediate lookup.
+ * Mutants & Masterminds 3rd Edition SRD Quick Reference Data
+ * Verified against the local Open Game License (OGL 1.0a) MM3e SRD.
+ * Uses {imperial|metric} inline unit tokens for live unit switching.
  */
+
+const SECTION_GROUPS = [
+    { id: "actions", label: "Action Economy" },
+    { id: "combat", label: "Combat & Conditions" },
+    { id: "heroic", label: "Heroic Resources" },
+    { id: "world", label: "World & Measures" }
+];
 
 const SECTIONS_DATA = [
     {
-        "id": "movement",
-        "title": "Movement",
-        "limit": "Limited by Speed rank",
-        "subtitle": "Move up to your speed rank as a move action in any available movement mode. Taking two move actions allows moving your speed rank twice.",
-        "color": "#f59e0b",
-        "items": [
+        id: "movement",
+        group: "actions",
+        layout: "action-list",
+        title: "Move Actions",
+        limit: "1 / turn (or 2 if trading Standard)",
+        subtitle: "Move your speed rank as a move action in an available movement mode, or perform physical positioning and object handling.",
+        items: [
             {
-                "title": "Move",
-                "subtitle": "Distance = Speed rank in distance rank (Speed 0 = 30 ft / 9 m)",
-                "icon": "move",
-                "type": "Move",
-                "reference": "Hero's Handbook, p. 246",
-                "bullets": [
-                    "You can move up to your normal speed rank in any available movement mode as a single move action (Speed 0 = 30 ft / 9 m, Speed 1 = 60 ft / 18 m, Speed 7 = 0.5 mile / 1 km per 6-second round).",
-                    "You can move twice on your turn by taking two move actions, moving your speed rank distance each time.",
-                    "You can make a DC 15 Athletics check as a free action to run faster: one or more degrees of success increases your ground speed rank by +1 for one round.",
-                    "You may split movement before and after your standard action in the same round as long as your total distance does not exceed your speed rank.",
-                    "Moving across difficult terrain halves your effective speed (-1 speed rank) or requires an Acrobatics or Athletics check."
+                title: "Move",
+                type: "Move",
+                mechanicTag: "Speed 0 = {30 ft|9 m}",
+                subtitle: "Move up to your speed rank in an available movement mode",
+                reference: "SRD: Action & Adventure (Move Action)",
+                bullets: [
+                    "As a move action, move up to your speed rank in any available movement mode. Normal human ground speed is Rank 0 ({30 feet|9 meters} per 6-second round).",
+                    "You can exchange your standard action for a second move action, moving your speed rank distance each time.",
+                    "You cannot split movement before and after a standard action unless you have the Move-by Action advantage.",
+                    "As a free action, make a DC 15 Athletics check to run faster: one or more degrees of success increases your ground speed rank by +1 for one round."
                 ]
             },
             {
-                "title": "Acrobatics / Agile Feat",
-                "subtitle": "Balance, cross narrow surfaces, or navigate obstacles",
-                "icon": "acrobatics",
-                "type": "Move",
-                "requirement": "Requires an Acrobatics skill check (DC 10 to 20+ based on surface/hazard). Performing as a Free action requires the <strong>Agile Feat</strong> advantage or Acrobatics skill mastery.",
-                "reference": "Hero's Handbook, p. 110",
-                "bullets": [
-                    "Make an Acrobatics check (DC 10 for basic balance, up to DC 20+ for narrow or slippery surfaces) to navigate hazards, tightropes, or unstable ground.",
-                    "Failure means you spend that turn maintaining balance but cannot move. Failure by two or more degrees (5 or more) causes you to lose balance and fall, becoming Vulnerable.",
-                    "You can move across narrow or treacherous surfaces at full speed instead of half speed by accepting a -5 circumstance penalty on the check.",
-                    "Can be performed as a free action if you possess the Agile Feat advantage or have skill mastery."
+                title: "Acrobatics (Balance & Tumble)",
+                type: "Move or Free",
+                mechanicTag: "Balance DC 5-20 / Tumble DC 5",
+                subtitle: "Cross narrow surfaces at ground speed -1 rank, or lessen falling damage",
+                requirement: "Trained only. You are Vulnerable while balancing unless you accept a +5 increase to the Acrobatics DC.",
+                reference: "SRD: Skills (Acrobatics)",
+                bullets: [
+                    "Move along a precarious surface at ground speed -1 rank with an Acrobatics check: DC 5 for a wide ledge ({1-3 ft|0.3-1 m}), DC 10 for a narrow ledge ({under 1 ft|under 30 cm}), DC 15 for a balance beam, DC 20 for a tightrope.",
+                    "One degree of failure means you spend your move action maintaining balance without moving. Two or more degrees of failure means you lose balance and fall.",
+                    "If you fail a resistance check while balancing, make an immediate Acrobatics check against the original DC to avoid falling.",
+                    "Tumbling: Make a DC 5 Acrobatics check to reduce falling damage by 1 rank per degree of success. A fall reduced to Rank 0 inflicts no damage and lets you roll to your feet as a free action."
                 ]
             },
             {
-                "title": "Crawl",
-                "subtitle": "Move while prone at Speed rank -1 (half speed)",
-                "icon": "crawl",
-                "type": "Move",
-                "requirement": "Character must currently have the <strong>Prone</strong> condition.",
-                "reference": "Hero's Handbook, p. 246",
-                "bullets": [
-                    "You can crawl up to your Speed rank -1 (typically 15 ft / 4.5 m for normal humans with Speed 0).",
-                    "Crawling allows moving under low obstacles, smoke, or waist-high barriers without additional penalties beyond the normal Prone condition.",
-                    "Standing up from prone requires a separate Move action (or a Free action with the Instant Up advantage or a DC 20 Acrobatics check)."
+                title: "Crawl",
+                type: "Move",
+                mechanicTag: "Ground Speed -1 rank",
+                subtitle: "Move while prone at half normal ground speed",
+                requirement: "Character must be Prone. Movement (Slither) lets you crawl at normal ground speed.",
+                reference: "SRD: Action & Adventure (Crawl Action)",
+                bullets: [
+                    "While prone, you can only move by crawling at your normal ground speed rank -1 ({15 feet|4.5 meters} for Speed 0).",
+                    "Characters with the Slither effect of the Movement power crawl at their normal ground speed.",
+                    "Standing up from prone requires a separate Move action (or a Free action with Instant Up or DC 20 Acrobatics)."
                 ]
             },
             {
-                "title": "Escape",
-                "subtitle": "Break free from a grab, pin, or physical restraint",
-                "icon": "escape",
-                "type": "Move",
-                "requirement": "Character must currently be under the <strong>Bound, Grabbed, or Restrained</strong> condition. Opposed by the opponent's routine check result (10 + Strength or grab effect rank).",
-                "reference": "Hero's Handbook, p. 247",
-                "bullets": [
-                    "Make an Athletics, Acrobatics, or Sleight of Hand check against the routine check result (10 + rank) of your opponent's Strength or grab effect rank.",
-                    "Success immediately ends the grab, removes the condition, and allows you to move away up to your normal ground speed minus one rank.",
-                    "If you fail, you remain grabbed or restrained.",
-                    "Escaping ropes, handcuffs, or mechanical restraints uses Sleight of Hand or Athletics against the device DC or binder's Sleight of Hand check result."
+                title: "Escape",
+                type: "Move",
+                mechanicTag: "Athletics or Acrobatics vs. 10 + Rank",
+                subtitle: "Break free from a grab or physical hold",
+                requirement: "Target must currently be grabbed, Restrained, or Bound.",
+                reference: "SRD: Action & Adventure (Escape Action) & Gadgets & Gear",
+                bullets: [
+                    "To escape a grab, make an Athletics or Acrobatics check against the routine check result (10 + rank) of your opponent's Strength or grab effect.",
+                    "Success immediately ends the grab and lets you move away from your opponent up to your normal ground speed -1 rank.",
+                    "If the check fails, you remain grabbed.",
+                    "Escaping mundane handcuffs or plastic restraints outside a grab uses Sleight of Hand (DC 20), or Technology (DC 20) to pick steel handcuff locks."
                 ]
             },
             {
-                "title": "Manipulate Object",
-                "subtitle": "Draw, holster, retrieve, stow, or interact with gear",
-                "icon": "manipulate",
-                "type": "Move",
-                "reference": "Hero's Handbook, p. 247",
-                "bullets": [
-                    "Draw or holster a weapon, retrieve a stowed item from a pouch, open a closed door, throw a switch, or load a firearm as a Move action.",
-                    "Minor interactions such as dropping an item, pushing an accessible elevator button, or speaking a command word are Free actions.",
-                    "Operating complex machinery, picking mechanical locks, or hacking security terminals requires a Standard action or longer with an appropriate Technology or Sleight of Hand check."
+                title: "Handle Object / Draw Weapon",
+                type: "Move",
+                mechanicTag: "Draw, stow, pick up, stand",
+                subtitle: "Draw or stow gear, pick up an item, or open a door",
+                reference: "SRD: Action & Adventure (Action Types)",
+                bullets: [
+                    "Move actions include drawing or stowing a weapon or other object, picking up an unattended object, or similar brief interactions.",
+                    "Minor actions such as dropping a held item, dropping prone, or speaking a sentence or two are Free actions.",
+                    "Complex tasks like picking a lock, setting a detonator, or operating an unfamiliar device require a Standard action or longer with an appropriate Technology or Sleight of Hand check."
                 ]
             },
             {
-                "title": "Stand Up",
-                "subtitle": "Rise from prone to standing position",
-                "icon": "stand",
-                "type": "Move",
-                "requirement": "Character must currently have the <strong>Prone</strong> condition.",
-                "reference": "Hero's Handbook, p. 248",
-                "bullets": [
-                    "Spend 1 Move action to stand up from prone or lying down, removing the Prone condition.",
-                    "Characters with the <strong>Instant Up</strong> advantage can stand as a Free action with no check required.",
-                    "Without the advantage, you can attempt an Acrobatics check (DC 20) as a Free action to spring to your feet. Failure means you remain prone and must spend a Move action to stand."
+                title: "Stand Up",
+                type: "Move",
+                mechanicTag: "Move (Free: DC 20 Acrobatics)",
+                subtitle: "Rise from a prone position",
+                requirement: "Character must be Prone.",
+                reference: "SRD: Action & Adventure (Stand Action)",
+                bullets: [
+                    "Standing up from a prone position requires a Move action.",
+                    "You can stand as a Free action by succeeding on a DC 20 Acrobatics check (failure means you remain prone).",
+                    "Characters with the Instant Up advantage can stand from prone as a Free action with no skill check."
                 ]
             },
             {
-                "title": "Command",
-                "subtitle": "Direct minions, thralls, sidekicks, or summoned creatures",
-                "icon": "command",
-                "type": "Move",
-                "requirement": "Target must be a minion, sidekick, thrall, or summoned creature under your direct mechanical control.",
-                "reference": "Hero's Handbook, p. 246",
-                "bullets": [
-                    "Issue a direct tactical command to a character under your control (a minion, thrall, sidekick, or summoned minion) as a Move action.",
-                    "Issuing different commands to different characters or distinct squads requires a separate move action for each.",
-                    "You can issue up to two commands per round by exchanging your standard action for a second move action."
+                title: "Command",
+                type: "Move",
+                mechanicTag: "1 group or minion / Move",
+                subtitle: "Issue a command to a minion or thrall under your control",
+                requirement: "Target must be a minion or thrall under your control.",
+                reference: "SRD: Action & Adventure (Command Action)",
+                bullets: [
+                    "Issuing a command to a character under your control (a minion or thrall) requires a Move action.",
+                    "Issuing different commands to different characters or separate groups requires a separate Move action for each.",
+                    "You can issue up to two commands in one round by trading your Standard action for a second Move action."
                 ]
             }
         ]
     },
     {
-        "id": "standard",
-        "title": "Standard Action",
-        "limit": "1 / turn",
-        "subtitle": "Main combat actions, attacks, or activating standard-duration powers and effects.",
-        "color": "#ef4444",
-        "items": [
+        id: "standard",
+        group: "actions",
+        layout: "action-list",
+        title: "Standard Actions",
+        limit: "1 / turn",
+        subtitle: "Main combat attacks, tactical setups, defensive stances, and active power or skill uses.",
+        items: [
             {
-                "title": "Attack (Close)",
-                "subtitle": "d20 + Close Combat vs. target Parry (10 + Parry)",
-                "icon": "attack-close",
-                "type": "Standard",
-                "reference": "Hero's Handbook, p. 246",
-                "bullets": [
-                    "Roll d20 + Close Combat bonus against the target's Parry defense (Defense Class = 10 + Parry rank).",
-                    "On a hit, the target makes a resistance check (typically Toughness vs. DC 15 + Damage rank).",
-                    "A natural 20 is a Critical Hit (+5 to resistance DC, or adds an alternate affliction/effect).",
-                    "Unarmed close damage equals your Strength rank; melee weapons add Strength to weapon damage rank up to series power level limits."
+                title: "Attack (Close)",
+                type: "Standard",
+                mechanicTag: "d20 + Close vs. 10 + Parry",
+                subtitle: "Close attack check against target Parry DC",
+                reference: "SRD: Action & Adventure (Attacks) & The Basics",
+                bullets: [
+                    "Roll d20 + Close attack bonus against the target's Parry Defense Class (10 + Parry rank).",
+                    "Natural 20 always hits and scores a threat; it is a Critical Hit if the total check equals or exceeds the target's Defense Class. Natural 1 always misses.",
+                    "Unarmed close damage equals Strength rank. Strength-based melee weapons add Strength to weapon Damage (limited by series Power Level; mundane weapons break if exerted Strength exceeds weapon Toughness)."
                 ]
             },
             {
-                "title": "Attack (Ranged)",
-                "subtitle": "d20 + Ranged Combat vs. target Dodge (10 + Dodge)",
-                "icon": "attack-ranged",
-                "type": "Standard",
-                "reference": "Hero's Handbook, p. 246",
-                "bullets": [
-                    "Roll d20 + Ranged Combat bonus against the target's Dodge defense (Defense Class = 10 + Dodge rank).",
-                    "Distance categories: Short (up to rank x 25 ft, no penalty), Medium (up to rank x 50 ft, -2 penalty), Long (up to rank x 100 ft, -5 penalty).",
-                    "Attacking a target engaged in close combat imposes a -4 circumstance penalty unless you have the Precise Attack advantage.",
-                    "Targets behind cover gain +2 (partial cover) or +5 (substantial cover) to Dodge defense."
+                title: "Attack (Ranged)",
+                type: "Standard",
+                mechanicTag: "d20 + Ranged vs. 10 + Dodge",
+                subtitle: "Ranged attack check against target Dodge DC across range bands",
+                reference: "SRD: Action & Adventure (Range & Attacks)",
+                bullets: [
+                    "Roll d20 + Ranged attack bonus against the target's Dodge Defense Class (10 + Dodge rank).",
+                    "Range bands: Short (up to Rank x {25 feet|7.5 meters}, no penalty), Medium (up to Rank x {50 feet|15 meters}, -2 circumstance), Long (up to Rank x {100 feet|30 meters}, -5 circumstance). Targets beyond Long range cannot be attacked.",
+                    "No special penalty applies simply for shooting into close combat, though cover from intervening characters may apply.",
+                    "The Precise Attack advantage ignores attack check penalties for either cover or concealment (per rank), except total cover."
                 ]
             },
             {
-                "title": "Aid",
-                "subtitle": "Assist an engaged ally (+2 or +5 circumstance bonus)",
-                "icon": "aid",
-                "type": "Standard",
-                "requirement": "You must be in position to attack the opponent and engaged in melee or range with that opponent.",
-                "reference": "Hero's Handbook, p. 246",
-                "bullets": [
-                    "Make an attack check against DC 10 as a standard action.",
-                    "You do not deal damage, but success grants your ally a +2 circumstance bonus on their attack check OR defense against that opponent (your choice) until the end of your ally's next turn.",
-                    "Three or more degrees of success (result 20+) grant a +5 circumstance bonus.",
-                    "Unlike standard team checks, failure does not penalize your ally; the attempt simply provides no bonus."
+                title: "Aid",
+                type: "Standard",
+                mechanicTag: "Attack vs. DC 10 -> +2 / +5",
+                subtitle: "Grant an engaged ally a +2 or +5 circumstance bonus",
+                requirement: "You must be in position to attack the opponent your ally is engaged in melee with.",
+                reference: "SRD: Action & Adventure (Aid Action)",
+                bullets: [
+                    "Make an attack check against DC 10 as a Standard action. You do not hit or affect the opponent directly.",
+                    "Success grants your ally a +2 circumstance bonus on an attack check against that opponent OR +2 to Defense against that opponent (your choice) until the end of your ally's next turn.",
+                    "Three or more degrees of success (result 20+) grant a +5 circumstance bonus instead.",
+                    "Unlike standard team checks, failing an Aid check does not penalize your ally."
                 ]
             },
             {
-                "title": "Charge",
-                "subtitle": "Move full speed in straight line and close attack (-2 attack penalty)",
-                "icon": "charge",
-                "type": "Standard",
-                "requirement": "Must move in a relatively straight line toward target in an available movement mode with no impassable obstacles.",
-                "reference": "Hero's Handbook, p. 246",
-                "bullets": [
-                    "Move your speed rank in a relatively straight line towards your target, then perform a close attack at the end of the movement.",
-                    "You suffer a -2 circumstance penalty to the attack check from the momentum of the charge.",
-                    "You can combine a charge with a move action, allowing you to move up to twice your speed (move action plus charge movement).",
-                    "If you want to turn your movement speed into crushing damage, use the Slam Attack maneuver."
+                title: "Aim",
+                type: "Standard",
+                mechanicTag: "+5 close / +2 distant",
+                subtitle: "Line up an attack for a circumstance bonus on your next action",
+                requirement: "You are Vulnerable while aiming. Maintaining aim requires a Free action, and your immediate next action must be the attack.",
+                reference: "SRD: Action & Adventure (Aim Action)",
+                bullets: [
+                    "Spend a Standard action to line up an attack. You are Vulnerable (active defenses halved) while aiming.",
+                    "Grants a +5 circumstance bonus on your attack check for a close attack or a ranged attack at close range.",
+                    "Grants a +2 circumstance bonus on your attack check for a ranged attack from greater distance.",
+                    "Maintaining aim before attacking requires a Free action; taking any action other than the attack spoils your aim and loses the bonus."
                 ]
             },
             {
-                "title": "Defend",
-                "subtitle": "Focus entirely on defense (opposed check, minimum roll 11)",
-                "icon": "defend",
-                "type": "Standard",
-                "reference": "Hero's Handbook, p. 247",
-                "bullets": [
-                    "Rather than attacking, you focus on defense. Make an opposed check of your active defense (Dodge or Parry) versus any attack made against you until the start of your next turn.",
-                    "Add 10 to any roll of 10 or less on these checks, ensuring a minimum roll of 11 (just like spending a victory point).",
+                title: "Charge",
+                type: "Standard",
+                mechanicTag: "Move Speed + Close Attack (-2)",
+                subtitle: "Rush in a straight line and make a close attack at -2",
+                requirement: "Must move in a relatively straight line toward the target using an available movement mode.",
+                reference: "SRD: Action & Adventure (Charge Action)",
+                bullets: [
+                    "Move up to your speed rank in a relatively straight line toward your target, then perform a close attack at the end of the movement with a -2 circumstance penalty.",
+                    "You can combine a Charge with a Move action on the same turn to move up to twice your speed rank before attacking.",
+                    "To convert movement speed into damage, declare a Slam Attack maneuver as part of the Charge."
+                ]
+            },
+            {
+                title: "Defend",
+                type: "Standard",
+                mechanicTag: "Opposed Defense (min roll 11)",
+                subtitle: "Roll active defenses actively with a minimum die result of 11",
+                reference: "SRD: Action & Adventure (Defend Action)",
+                bullets: [
+                    "Instead of attacking, make an opposed check of your appropriate active defense (Dodge or Parry) against every attack made on you until the start of your next turn.",
+                    "Add 10 to any die roll of 10 or less on these checks (ensuring a minimum die result of 11, identical to spending a Victory Point).",
                     "The attacker must equal or exceed your opposed check result in order to hit you.",
-                    "Defend is a premier tactical option when outnumbered, under heavy fire, or holding a defensive position."
+                    "The Improved Defense advantage grants an additional +2 circumstance bonus to active defense checks when taking the Defend action."
                 ]
             },
             {
-                "title": "Disarm",
-                "subtitle": "Knock weapon or item out of opponent's grasp",
-                "icon": "disarm",
-                "type": "Standard",
-                "requirement": "Target must be holding an item or weapon. Attack check at -2 penalty (-5 if ranged). Penalties and counter-disarms are negated by the <strong>Improved Disarm advantage</strong>.",
-                "reference": "Hero's Handbook, p. 247",
-                "bullets": [
-                    "Make an attack check against the defender with a -2 penalty (-5 penalty for ranged disarm).",
-                    "If the attack succeeds, make an opposed check of your attack's damage rank against the defender's Strength rank.",
-                    "If you win, the defender drops the held item. If you made the disarm unarmed, you can grab the dropped item as a free action.",
-                    "If you attempt a disarm with a melee weapon and lose the opposed check, the defender may immediately attempt a counter-disarm against you as a free reaction."
+                title: "Disarm",
+                type: "Standard",
+                mechanicTag: "Attack -2 (-5 Ranged) -> Opposed Str",
+                subtitle: "Knock a held weapon or device out of an opponent's grasp",
+                requirement: "Target must be holding an item. Improved Disarm removes the attack penalty and prevents counter-disarms.",
+                reference: "SRD: Action & Adventure (Disarm Action)",
+                bullets: [
+                    "Make an attack check against the defender at a -2 penalty (-5 penalty for a ranged disarm).",
+                    "If the attack hits, make an opposed check of your attack's Damage rank against the defender's Strength rank.",
+                    "If you win, the defender drops the held item. If you disarmed unarmed, you can grab the dropped item as a Free action.",
+                    "If you attempt a disarm with a melee weapon and lose the opposed check, the defender immediately gets a Reaction attempt to disarm you (another Damage vs. Strength check)."
                 ]
             },
             {
-                "title": "Grab",
-                "subtitle": "Pin opponent into Restrained or Bound condition",
-                "icon": "grab",
-                "type": "Standard",
-                "requirement": "Requires at least one free hand. Close attack check vs. target's Dodge or Parry. You are Hindered and Vulnerable while holding an opponent (negated by the <strong>Improved Grab advantage</strong>).",
-                "reference": "Hero's Handbook, p. 247",
-                "bullets": [
-                    "Make an unarmed close attack check against the target's Dodge or Parry defense.",
-                    "If the attack hits, the target makes a resistance check using the better of Strength or Dodge against your Strength rank (or grab power rank).",
-                    "One degree of success: Target is <strong>Restrained</strong> (immobile and vulnerable).",
-                    "Two or more degrees of success: Target is <strong>Bound</strong> (defenseless, immobile, and impaired).",
-                    "Maintaining a grab is a <strong>Free action</strong> each turn. On subsequent turns, you can use your Standard action to inflict your Strength damage on the grabbed target or attempt to improve your hold.",
-                    "You can drag a restrained or bound target when you move by winning an opposed Strength check; if the target resists, you are immobilized for that turn unless you release them."
+                title: "Grab",
+                type: "Standard",
+                mechanicTag: "Close Hit -> Resist Str or Dodge",
+                subtitle: "Restrain or bind an opponent in melee",
+                requirement: "Requires at least one free limb unless you have Improved Grab (which also avoids the Vulnerable condition while grabbing).",
+                reference: "SRD: Action & Adventure (Grab Action) & Advantages",
+                bullets: [
+                    "Make a close attack check against the target. On a hit, the target makes a resistance check using the better of Strength or Dodge against your Strength (or grab effect rank).",
+                    "One degree of success leaves the target Restrained (hindered and vulnerable, or immobile if held by you). Two or more degrees leave the target Bound (defenseless, immobile, and impaired).",
+                    "You are Hindered and Vulnerable while holding an opponent. Maintaining a grab is a Free action each turn, leaving your Standard action free to inflict Strength damage or attempt another Grab to improve the hold (degrees are cumulative, but losing lets the target escape).",
+                    "To drag a restrained or bound target when moving, the target gets a Strength resistance check against your Strength; if it succeeds, you are immobilized that turn unless you release the hold."
                 ]
             },
             {
-                "title": "Smash",
-                "subtitle": "Strike to break or damage an object or gear",
-                "icon": "smash",
-                "type": "Standard",
-                "requirement": "Target must be an inanimate object. If held or carried by an opponent, make an attack check at a <strong>-5 circumstance penalty</strong> against the wielder's defense.",
-                "reference": "Hero's Handbook, p. 247",
-                "bullets": [
-                    "Attack an inanimate object to bend, puncture, or shatter it. Unattended objects in melee are hit automatically; ranged or moving objects have defense 10 + size modifier.",
-                    "Attacking an object held or worn by another character requires an attack check against their defense with a -5 penalty for held objects.",
-                    "The object makes a Toughness resistance check vs. DC 15 + Damage rank.",
-                    "Two degrees of failure: Object is <strong>Broken</strong> (punctured, disabled, or compromised).",
-                    "Three or more degrees of failure: Object is <strong>Destroyed</strong> (shattered or smashed to pieces)."
+                title: "Ready",
+                type: "Standard",
+                mechanicTag: "Prepare 1 action + trigger",
+                subtitle: "Prepare a standard, move, or free action to trigger as a reaction",
+                reference: "SRD: Action & Adventure (Ready Action)",
+                bullets: [
+                    "Specify a single standard, move, or free action and the exact trigger circumstances. You can still take your Move action normally.",
+                    "When the stated condition occurs before your next turn, execute the readied action as a Reaction. Your initiative shifts permanently to that point in the order.",
+                    "If the trigger does not occur before your next turn starts, the readied action is lost."
                 ]
             },
             {
-                "title": "Trip",
-                "subtitle": "Knock opponent prone with an opposed skill check",
-                "icon": "trip",
-                "type": "Standard",
-                "requirement": "Close attack check vs. Parry at a <strong>-2 circumstance penalty</strong>. Penalty and counter-trip negated by the <strong>Improved Trip advantage</strong>.",
-                "reference": "Hero's Handbook, p. 248",
-                "bullets": [
-                    "Make a close attack check against the opponent's Parry defense with a -2 circumstance penalty.",
-                    "If the attack hits, make an opposed check of your Acrobatics or Athletics against the opponent's Acrobatics or Athletics (each using their better bonus).",
-                    "If you win, the defender is knocked <strong>Prone</strong> in an adjacent space of your choice.",
-                    "If you lose, the defender immediately gets an opposed check to trip you in return. If it fails, the trip attempt ends."
-                ]
-            },
-            {
-                "title": "Ready",
-                "subtitle": "Prepare an action to trigger on a specified condition",
-                "icon": "ready",
-                "type": "Standard",
-                "requirement": "Consumes a Standard action. You must declare both a specific trigger and your intended reaction.",
-                "reference": "Hero's Handbook, p. 247",
-                "bullets": [
-                    "Declare a trigger condition and the specific standard action you will take in response (e.g. 'I shoot the enemy when he steps out of cover').",
-                    "When the trigger occurs, you execute your prepared action as an immediate reaction before the triggering action resolves.",
-                    "If the trigger does not occur before the start of your next turn, the readied action is lost."
-                ]
-            },
-            {
-                "title": "Aim",
-                "subtitle": "Line up an attack for +5 close or +2 ranged bonus",
-                "icon": "aim",
-                "type": "Standard",
-                "requirement": "You become <strong>Vulnerable</strong> (active defenses halved) while aiming. Maintaining aim requires a free action each turn. Your immediate next action must be the attack.",
-                "reference": "Hero's Handbook, p. 246",
-                "bullets": [
-                    "Take a standard action to carefully aim and line up an attack.",
-                    "Grants a +5 circumstance bonus on attack checks for close attacks or ranged attacks at short range.",
-                    "Grants a +2 circumstance bonus on attack checks for ranged attacks at medium or long range.",
-                    "You are Vulnerable while aiming. Your immediate next action must be the attack; taking any other action spoils your aim and cancels the bonus."
-                ]
-            },
-            {
-                "title": "Recover",
-                "subtitle": "Catch breath (+2 active defenses, removes damage/fatigue)",
-                "icon": "recover",
-                "type": "Standard",
-                "requirement": "Takes your entire turn. Can only be used <strong>once per conflict</strong>.",
-                "reference": "Hero's Handbook, p. 247",
-                "bullets": [
-                    "Spend your entire turn recovering to remove your highest level of damage (Incapacitated, Staggered, Dazed, or one -1 Toughness penalty) or fatigue.",
-                    "Alternatively, make an immediate additional resistance check against an ongoing effect instead of removing damage.",
+                title: "Recover",
+                type: "Standard (Full Turn)",
+                mechanicTag: "1 / conflict (+2 Defense)",
+                subtitle: "Spend your entire turn to remove worst damage/fatigue or retry a save",
+                requirement: "Takes your entire turn (cannot also take a Move action). Usable only once per conflict.",
+                reference: "SRD: Action & Adventure (Recover Action)",
+                bullets: [
+                    "Remove your highest level of damage or fatigue, OR make an immediate resistance check against an ongoing effect (in addition to your normal end-of-turn check).",
                     "You gain a +2 bonus to your active defenses (Dodge and Parry) until the start of your next turn.",
-                    "You can only recover once per encounter. Subsequent healing requires rest, recovery powers, or outside medical aid."
+                    "Usable only once per conflict. Further recovery requires rest, Healing/Regeneration, or outside aid."
+                ]
+            },
+            {
+                title: "Smash",
+                type: "Standard",
+                mechanicTag: "Held object: -5 Attack",
+                subtitle: "Attack an object held or worn by another character",
+                requirement: "Improved Smash removes the -5 circumstance penalty when attacking held objects.",
+                reference: "SRD: Action & Adventure (Smash Action & Damaging Objects)",
+                bullets: [
+                    "Make an attack check against the defense of the character holding or wearing the object, at a -5 circumstance penalty if attacking a held object.",
+                    "If the attack hits, inflict Damage on the object rather than the character (see Damaging Objects under Damage & Toughness).",
+                    "Unattended inanimate objects are Defenseless (base DC 10) and subject to routine checks or automatic critical hits on a normal roll."
+                ]
+            },
+            {
+                title: "Trip",
+                type: "Standard",
+                mechanicTag: "Close -2 -> Acro/Ath vs. Acro/Ath",
+                subtitle: "Knock an opponent prone with an opposed Acrobatics or Athletics check",
+                requirement: "Improved Trip removes the -2 attack penalty and prevents counter-trips.",
+                reference: "SRD: Action & Adventure (Trip Action)",
+                bullets: [
+                    "Make a close attack check against the opponent's Parry with a -2 circumstance penalty.",
+                    "If the attack hits, make an opposed check of your Acrobatics or Athletics against the opponent's Acrobatics or Athletics (each uses their higher bonus).",
+                    "If you win, the defender is knocked Prone in an adjacent space of your choice.",
+                    "If you lose, the defender immediately gets an opposed check to trip you in return."
                 ]
             }
         ]
     },
     {
-        "id": "free",
-        "title": "Free Action",
-        "limit": "Unlimited (GM discretion)",
-        "subtitle": "Minor activities that require negligible time and effort. Can perform as many as GM reasonably permits.",
-        "color": "#10b981",
-        "items": [
+        id: "free",
+        group: "actions",
+        layout: "action-list",
+        title: "Free Actions",
+        limit: "As many as GM allows",
+        subtitle: "Negligible-time actions performed freely during your turn alongside other actions.",
+        items: [
             {
-                "title": "Drop an Item",
-                "subtitle": "Release a held weapon, tool, or object",
-                "icon": "drop",
-                "type": "Free",
-                "reference": "Hero's Handbook, p. 247",
-                "bullets": [
-                    "Dropping a held item is a free action during your turn.",
-                    "Dropping or throwing an item with intent to hit a target or deal damage is a Standard attack action."
+                title: "Drop an Item",
+                type: "Free",
+                mechanicTag: "Release held gear",
+                subtitle: "Drop a held object or weapon on your turn",
+                reference: "SRD: Action & Adventure (Drop An Item)",
+                bullets: [
+                    "Dropping a held object requires no significant time and counts as a Free action.",
+                    "Dropping or throwing an object with the intent to hit a target or deal damage is a Standard attack action."
                 ]
             },
             {
-                "title": "Drop Prone",
-                "subtitle": "Drop flat to the ground for cover against ranged attacks",
-                "icon": "prone",
-                "type": "Free",
-                "reference": "Hero's Handbook, p. 247",
-                "bullets": [
-                    "Voluntarily drop to the prone position as a free action.",
-                    "Grants +5 defense against ranged attacks (-5 penalty to ranged attackers), but imposes -5 to your close attacks and grants adjacent melee attackers +5 to hit you.",
-                    "Standing back up requires a Move action (or Free action with Instant Up advantage or DC 20 Acrobatics)."
+                title: "Drop Prone",
+                type: "Free",
+                mechanicTag: "Drop flat (+5 vs. Ranged)",
+                subtitle: "Drop to the ground for cover against ranged attacks",
+                reference: "SRD: Action & Adventure (Drop Prone) & Conditions",
+                bullets: [
+                    "Dropping to a prone position is a Free action.",
+                    "While prone, ranged attackers suffer a -5 penalty against you (effective total cover against ranged), but close attackers gain +5 to hit you, your close attacks suffer -5, and you are Hindered.",
+                    "Getting back up requires a Move action (or a Free action with Instant Up or DC 20 Acrobatics)."
                 ]
             },
             {
-                "title": "Speak / Communication",
-                "subtitle": "Brief tactical coordination or roleplay banter",
-                "icon": "speak",
-                "type": "Free",
-                "reference": "Hero's Handbook, p. 248",
-                "bullets": [
-                    "Speak a brief sentence, call out enemy positions, or give a quick tactical cue as a free action on your turn or another character's turn.",
-                    "Lengthy speeches, negotiating, or complex tactical planning requires GM discretion or an interaction skill check as a standard action."
+                title: "Speak",
+                type: "Free",
+                mechanicTag: "1-2 sentences",
+                subtitle: "Speak a brief sentence or two during action rounds",
+                reference: "SRD: The Basics & Action & Adventure",
+                bullets: [
+                    "Speaking a sentence or two during your turn is a Free action.",
+                    "Using Interaction skills (Deception, Intimidation, Persuasion) to influence targets in combat normally requires a Standard action."
                 ]
             },
             {
-                "title": "Toggle Power / Stance",
-                "subtitle": "Activate or shut off sustained/continuous powers",
-                "icon": "cease",
-                "type": "Free",
-                "reference": "Hero's Handbook, p. 248",
-                "bullets": [
-                    "Turn sustained or continuous power effects on or off as a free action.",
-                    "Switch points between alternate effects in a dynamic array as a free action on your turn."
+                title: "Toggle or Maintain Power",
+                type: "Free",
+                mechanicTag: "Free on your turn",
+                subtitle: "Activate sustained powers, switch array slots, or cease concentration",
+                reference: "SRD: The Basics & Powers",
+                bullets: [
+                    "Activating or maintaining a Sustained effect, or ending concentration on a power, is a Free action.",
+                    "Switching between Alternate Effects in an array is a Free action once per turn."
                 ]
             }
         ]
     },
     {
-        "id": "reaction",
-        "title": "Reaction",
-        "limit": "Triggered only",
-        "subtitle": "Actions triggered instantly by an external event or condition. Do not consume actions on your turn.",
-        "color": "#06b6d4",
-        "items": [
+        id: "reaction",
+        group: "actions",
+        layout: "action-list",
+        title: "Reactions & No Action",
+        limit: "When triggered",
+        subtitle: "Responses triggered outside your normal action allotment, plus non-action turn timing rules.",
+        items: [
             {
-                "title": "Opportunity / Triggered Action",
-                "subtitle": "Instant response to a specific condition or event",
-                "icon": "triggered",
-                "type": "Reaction",
-                "reference": "Hero's Handbook, p. 248",
-                "bullets": [
-                    "A reaction takes no time and happens automatically whenever its specific trigger occurs, even on another character's turn.",
-                    "Does not reduce your actions on your upcoming turn.",
-                    "Examples include readied actions, reaction-type powers, or defensive countermeasures."
+                title: "Reaction Powers & Triggers",
+                type: "Reaction",
+                mechanicTag: "Triggers off-turn",
+                subtitle: "Automatic response to a specified trigger, even on another turn",
+                reference: "SRD: Action & Adventure (Action Types) & Modifiers",
+                bullets: [
+                    "A Reaction happens in response to an external event, even when it is not your turn, and does not reduce your actions on your turn.",
+                    "Examples include powers with the Reaction extra, readied actions resolving on their trigger, and defender counter-disarm or counter-trip attempts.",
+                    "You can react as often as triggering circumstances dictate, subject to any once-per-round trait limits."
                 ]
             },
             {
-                "title": "Interpose",
-                "subtitle": "Jump into line of fire to shield an ally",
-                "icon": "interpose",
-                "type": "Reaction",
-                "requirement": "Requires the <strong>Interpose advantage</strong>. Ally must be within your normal movement range.",
-                "reference": "Hero's Handbook, p. 138",
-                "bullets": [
-                    "When an attack targets an ally within your movement range, move to intercept the attack as an immediate reaction.",
-                    "You become the new target of the attack; the attacker compares their existing attack roll to your active defenses.",
-                    "If the attack hits, you suffer all normal damage and effects instead of your ally."
+                title: "Interpose",
+                type: "Reaction",
+                mechanicTag: "1 / round (auto-hit on you)",
+                subtitle: "Intercept an attack hitting an adjacent or reachable ally",
+                requirement: "Requires the Interpose advantage. Ally must be within range of your normal movement, and the attack must require an attack check.",
+                reference: "SRD: Advantages (Interpose)",
+                bullets: [
+                    "Once per round, when an ally within range of your normal movement is hit by an attack, place yourself between the attacker and your ally as a Reaction.",
+                    "You become the target of the attack instead: the attack hits you rather than your ally, and you suffer its effects normally.",
+                    "You cannot use Interpose against Area effects or Perception-range attacks, only attacks that require an attack check."
                 ]
             },
             {
-                "title": "Countering Effects",
-                "subtitle": "Use an opposing power to nullify an incoming effect",
-                "icon": "countering",
-                "type": "Reaction",
-                "requirement": "Requires a readied counter action, an appropriate nullifying power, or spending a Hero Point to counter as an immediate reaction.",
-                "reference": "Hero's Handbook, p. 224",
-                "bullets": [
-                    "Attempt to counter an incoming power using a power with an opposing descriptor (e.g. fire vs. cold, water vs. electricity, light vs. darkness).",
-                    "Make an opposed power check: d20 + your power rank vs. d20 + the incoming power's rank.",
-                    "If you win, both powers cancel each other out with no effect. Spending a Hero Point allows countering without having a readied action."
+                title: "Countering Effects",
+                type: "Reaction or Ready",
+                mechanicTag: "Opposed d20 + Rank check",
+                subtitle: "Negate an incoming or ongoing power with an opposing or matching descriptor",
+                requirement: "Requires a Readied standard action, a Reaction-capable power, or spending 1 Victory Point for an Instant Counter.",
+                reference: "SRD: Power Effects (Countering Effects) & Victory Points",
+                bullets: [
+                    "Two effects with opposed descriptors (fire vs. cold, light vs. darkness) or matching descriptors in fields like magic or mental powers can counter each other at GM discretion; Nullify can counter any effect of its chosen descriptor.",
+                    "When an opponent uses a power you can counter, use your readied (or Reaction) effect and make an opposed check: d20 + your rank vs. d20 + opponent's rank. If you win, both powers cancel with no effect.",
+                    "You can also counter ongoing effects or lingering results (such as ignited flames) as a normal action using an opposed rank check.",
+                    "Spending 1 Victory Point lets you attempt to counter an effect used against you as an immediate Reaction without readying."
+                ]
+            },
+            {
+                title: "Delay",
+                type: "No Action",
+                mechanicTag: "Shift initiative later",
+                subtitle: "Postpone your entire turn until later in the round",
+                requirement: "You cannot delay if you have already taken an action on your turn or are unable to act.",
+                reference: "SRD: Action & Adventure (Delay No Action)",
+                bullets: [
+                    "Delay your entire turn and act at any point after another character has acted. Your initiative moves permanently to that new slot.",
+                    "If you do not act before your original initiative arrives on the next round, your delayed turn is lost and your initiative remains unchanged.",
+                    "Beneficial effects lasting until the end of your turn end immediately when you delay; harmful effects and resistance checks wait until after you actually take your turn."
                 ]
             }
         ]
     },
     {
-        "id": "maneuvers",
-        "title": "Combat Maneuvers",
-        "limit": "1 / attack",
-        "subtitle": "Tactical attack variations that adjust bonuses, defenses, and effects. Must be declared before rolling.",
-        "color": "#8b5cf6",
-        "items": [
+        id: "maneuvers",
+        group: "combat",
+        layout: "maneuver-table",
+        title: "Combat Maneuvers",
+        limit: "Declared before rolling",
+        subtitle: "Optional combat trade-offs and tactical maneuvers. Trade-off maneuvers adjust modifiers up to +/-2 by default, or +/-5 with the matching Advantage.",
+        items: [
             {
-                "title": "Accurate Attack",
-                "subtitle": "Trade up to -2 effect rank for up to +2 attack bonus",
-                "icon": "accurate",
-                "type": "Maneuver",
-                "reference": "Hero's Handbook, p. 249",
-                "bullets": [
-                    "Take a penalty of up to -2 on your effect rank (damage or DC) to gain an equal bonus (up to +2) on your attack check.",
-                    "With the <strong>Accurate Attack advantage</strong>, you can trade up to -5 on effect rank for up to +5 on attack check.",
-                    "Effect modifier cannot be reduced below +0, and attack bonus cannot more than double. Declared before rolling; lasts until your next turn."
+                title: "Accurate Attack",
+                type: "Trade-off",
+                mechanicTag: "-2 Effect -> +2 Attack",
+                upgrade: "+/-5 with Accurate Attack advantage",
+                subtitle: "Trade effect modifier for attack bonus until start of next turn",
+                reference: "SRD: Action & Adventure (Accurate Attack)",
+                bullets: [
+                    "Take a penalty of up to -2 on your attack's effect modifier to add the same number (up to +2) to your attack bonus.",
+                    "Effect modifier cannot be reduced below +0, and attack bonus cannot more than double.",
+                    "Declared before making the attack check; lasts until the start of your next turn.",
+                    "With the Accurate Attack advantage, you can trade up to -5 effect for +5 attack."
                 ]
             },
             {
-                "title": "All-Out Attack",
-                "subtitle": "Trade up to -2 active defenses for up to +2 attack bonus",
-                "icon": "all-out",
-                "type": "Maneuver",
-                "reference": "Hero's Handbook, p. 249",
-                "bullets": [
-                    "Take a penalty of up to -2 on active defenses (Dodge and Parry) to gain an equal bonus (up to +2) on your attack check.",
-                    "With the <strong>All-Out Attack advantage</strong>, you can trade up to -5 on active defenses for up to +5 on attack check.",
-                    "Defense bonuses cannot be reduced below +0, and attack bonus cannot more than double. Lasts until your next turn."
+                title: "All-Out Attack",
+                type: "Trade-off",
+                mechanicTag: "-2 Defenses -> +2 Attack",
+                upgrade: "+/-5 with All-Out Attack advantage",
+                subtitle: "Trade Dodge and Parry for attack bonus until start of next turn",
+                reference: "SRD: Action & Adventure (All-Out Attack)",
+                bullets: [
+                    "Take a penalty of up to -2 on your active defenses (Dodge and Parry) to add the same number (up to +2) to your attack bonus.",
+                    "Defense bonuses cannot be reduced below +0, and attack bonus cannot more than double.",
+                    "Declared before rolling; lasts until the start of your next turn.",
+                    "With the All-Out Attack advantage, you can trade up to -5 active defenses for +5 attack."
                 ]
             },
             {
-                "title": "Defensive Attack",
-                "subtitle": "Trade up to -2 attack bonus for up to +2 active defenses",
-                "icon": "defensive",
-                "type": "Maneuver",
-                "reference": "Hero's Handbook, p. 249",
-                "bullets": [
-                    "Take a penalty of up to -2 on your attack check to gain an equal bonus (up to +2) on your active defenses (Dodge and Parry).",
-                    "With the <strong>Defensive Attack advantage</strong>, you can trade up to -5 on attack check for up to +5 on active defenses.",
-                    "Attack bonus cannot be reduced below +0, and defenses cannot more than double. Lasts until your next turn."
+                title: "Defensive Attack",
+                type: "Trade-off",
+                mechanicTag: "-2 Attack -> +2 Defenses",
+                upgrade: "+/-5 with Defensive Attack advantage",
+                subtitle: "Trade attack bonus for Dodge and Parry until start of next turn",
+                reference: "SRD: Action & Adventure (Defensive Attack)",
+                bullets: [
+                    "Take a penalty of up to -2 on your attack bonus to add the same number (up to +2) to your active defenses (Dodge and Parry).",
+                    "Attack bonus cannot be reduced below +0, and defense bonuses cannot more than double. Lasts until the start of your next turn.",
+                    "Does not apply to effects requiring no attack check or allowing no resistance check.",
+                    "With the Defensive Attack advantage, you can trade up to -5 attack for +5 active defenses."
                 ]
             },
             {
-                "title": "Power Attack",
-                "subtitle": "Trade up to -2 attack bonus for up to +2 effect rank",
-                "icon": "power-attack",
-                "type": "Maneuver",
-                "reference": "Hero's Handbook, p. 250",
-                "bullets": [
-                    "Take a penalty of up to -2 on your attack check to gain an equal bonus (up to +2) to your attack's effect rank (Damage or affliction DC).",
-                    "With the <strong>Power Attack advantage</strong>, you can trade up to -5 on attack check for up to +5 on effect rank.",
-                    "Attack bonus cannot drop below +0, and effect rank cannot more than double. Does not apply to effects without attack checks."
+                title: "Power Attack",
+                type: "Trade-off",
+                mechanicTag: "-2 Attack -> +2 Effect",
+                upgrade: "+/-5 with Power Attack advantage",
+                subtitle: "Trade attack bonus for effect bonus until start of next turn",
+                reference: "SRD: Action & Adventure (Power Attack)",
+                bullets: [
+                    "Take a penalty of up to -2 on your attack bonus to add the same number (up to +2) to your attack's effect bonus.",
+                    "Attack bonus cannot be reduced below +0, and effect bonus cannot more than double. Lasts until the start of your next turn.",
+                    "Does not apply to effects requiring no attack check or allowing no resistance check.",
+                    "With the Power Attack advantage, you can trade up to -5 attack for +5 effect."
                 ]
             },
             {
-                "title": "Demoralize",
-                "subtitle": "Intimidation check to make target Impaired (-2) or Disabled (-5)",
-                "icon": "demoralize",
-                "type": "Maneuver",
-                "requirement": "Standard action. Intimidation check vs. target's higher of Insight or Will defense.",
-                "reference": "Hero's Handbook, p. 249",
-                "bullets": [
-                    "Make an Intimidation check as a standard action opposed by the better of your target's Insight or Will defense.",
-                    "Success makes the target <strong>Impaired</strong> (-2 circumstance penalty on checks) until the end of your next round.",
-                    "Four or more degrees of success (beating target by 15+) makes the target <strong>Disabled</strong> (-5 penalty) until the end of your next round.",
-                    "The <strong>Startle advantage</strong> allows demoralizing as a Move action instead of Standard."
+                title: "Demoralize",
+                type: "Standard (Skill)",
+                mechanicTag: "Intimidation vs. Insight/Will",
+                upgrade: "1+ deg: Impaired / 4+ deg: Disabled",
+                subtitle: "Intimidate a foe into Impaired (-2) or Disabled (-5) until end of next round",
+                reference: "SRD: Action & Adventure (Demoralize) & Skills (Intimidation)",
+                bullets: [
+                    "Make an Intimidation check as a Standard action opposed by the better of your target's Insight or Will defense.",
+                    "Success makes the target Impaired (-2 circumstance penalty on checks) until the end of your next round.",
+                    "Four or more degrees of success make the target Disabled (-5 circumstance penalty on checks) until the end of your next round.",
+                    "You can intimidate a group of minions who can see and hear you with a single check against one GM resistance roll for the group."
                 ]
             },
             {
-                "title": "Feint",
-                "subtitle": "Deception check to make target Vulnerable against your next strike",
-                "icon": "feint",
-                "type": "Maneuver",
-                "requirement": "Standard action. Deception check vs. target's higher of Deception or Insight.",
-                "reference": "Hero's Handbook, p. 249",
-                "bullets": [
-                    "Make a Deception check as a standard action opposed by the better of your target's Deception or Insight.",
-                    "Success makes the target <strong>Vulnerable</strong> (halves active defenses) against your next attack until the end of your next round.",
-                    "The <strong>Agile Feint advantage</strong> allows using Acrobatics instead of Deception; Skill Mastery ensures reliable setup."
+                title: "Feint",
+                type: "Standard (Skill)",
+                mechanicTag: "Deception vs. Deception/Insight",
+                upgrade: "Agile Feint (Acrobatics) / Startle (Intimidation)",
+                subtitle: "Make target Vulnerable against your next attack until end of next round",
+                reference: "SRD: Action & Adventure (Feint) & Advantages",
+                bullets: [
+                    "Make a Deception check as a Standard action opposed by the better of your target's Deception or Insight.",
+                    "Success renders the target Vulnerable (active defenses halved) against your next attack until the end of your next round.",
+                    "The Agile Feint advantage lets you feint using Acrobatics instead of Deception.",
+                    "The Startle advantage lets you feint using Intimidation instead of Deception (target resists with Insight or Will)."
                 ]
             },
             {
-                "title": "Finishing Attack",
-                "subtitle": "Automatic critical or lethal execution against defenseless target",
-                "icon": "finishing-attack",
-                "type": "Maneuver",
-                "requirement": "Target must currently be <strong>Defenseless</strong> at close range.",
-                "reference": "Hero's Handbook, p. 250",
-                "bullets": [
-                    "When attacking a defenseless foe at close range, you can choose to make the attack as a routine check (automatic hit).",
-                    "If you roll normally (against DC 10), any hit is automatically treated as a <strong>Critical Hit</strong> (+5 circumstance bonus to effect resistance DC).",
-                    "If you hit with a damaging attack with intent to kill, and the target fails their Toughness check by three or more degrees (11+), the target dies immediately."
+                title: "Finishing Attack",
+                type: "Close vs. Defenseless",
+                mechanicTag: "Routine hit OR Crit at DC 10",
+                upgrade: "3+ deg Damage fail (lethal) = Dead",
+                subtitle: "Routine hit or automatic critical hit against a Defenseless foe",
+                requirement: "Target must be Defenseless at close range.",
+                reference: "SRD: Action & Adventure (Finishing Attack)",
+                bullets: [
+                    "Attacking a defenseless target at close range may be made as a routine check (automatic hit when total meets DC 10).",
+                    "If you roll normally against DC 10 instead, any hit is automatically a Critical Hit (+5 circumstance bonus to effect resistance DC).",
+                    "If you hit with a damaging attack with intent to kill and the target fails Toughness by three or more degrees, the target dies immediately."
                 ]
             },
             {
-                "title": "Slam Attack",
-                "subtitle": "Charge into target using momentum for increased damage",
-                "icon": "slam",
-                "type": "Maneuver",
-                "requirement": "Must be performed as part of a <strong>Charge</strong> action.",
-                "reference": "Hero's Handbook, p. 250",
-                "bullets": [
-                    "Damage equals your movement speed rank or your normal damage rank + 1, whichever is higher.",
-                    "If you moved your full speed before the charge to build momentum, add an additional +1 circumstance bonus to the damage rank.",
-                    "Impact recoil: You must make a Toughness resistance check against half the damage rank of your attack (rounded down).",
-                    "Immunity to slam recoil damage is a 2-point Immunity effect; immunity to all slam damage is a 5-point Immunity effect."
+                title: "Slam Attack",
+                type: "Part of Charge",
+                mechanicTag: "Dmg = Speed or Dmg + 1",
+                upgrade: "+1 extra if moved full speed before Charge",
+                subtitle: "Convert charge velocity into impact damage with half-rank recoil",
+                requirement: "Must be performed as part of a Charge action.",
+                reference: "SRD: Action & Adventure (Slam Attack)",
+                bullets: [
+                    "Damage rank equals your movement speed rank, or your normal damage rank with a +1 circumstance bonus, whichever is higher (GM may cap base slam damage at series PL).",
+                    "If you moved your full speed before charging (using a Move action to build momentum), gain an additional +1 circumstance bonus to damage.",
+                    "Impact recoil: Make a Toughness check against half the slam attack's damage rank (rounded down).",
+                    "Immunity to your own slam recoil costs 2 ranks; Immunity to all slam damage costs 5 ranks."
                 ]
             },
             {
-                "title": "Surprise Attack",
-                "subtitle": "Ambush or attack target caught off-guard (Vulnerable)",
-                "icon": "surprise",
-                "type": "Maneuver",
-                "requirement": "Target must be surprised (during a surprise round, via stealth, total concealment, or unexpected angles).",
-                "reference": "Hero's Handbook, p. 250",
-                "bullets": [
-                    "When your attack catches a target by surprise, the target is <strong>Vulnerable</strong> against your attacks (active defenses halved).",
-                    "Occurs during a surprise round, when striking from stealth, or through unexpected attack vectors like the Indirect power modifier.",
-                    "Can combine with Power Attack or team attacks for devastating initial alpha strikes."
+                title: "Surprise Attack",
+                type: "Situational",
+                mechanicTag: "Target is Vulnerable",
+                upgrade: "Surprise round / Stealth / Indirect",
+                subtitle: "Catch an unaware target off-guard so their active defenses are halved",
+                requirement: "Target must be caught off-guard (surprise round, stealth, concealment, or unexpected Indirect angle).",
+                reference: "SRD: Action & Adventure (Surprise Attack)",
+                bullets: [
+                    "When an attack catches a target by surprise, the target is Vulnerable (active defenses halved, round up) against your attacks.",
+                    "Occurs during a surprise round, from stealth or concealment, or via unexpected attack vectors like the Indirect modifier at GM discretion."
                 ]
             },
             {
-                "title": "Team Attack",
-                "subtitle": "Combine multiple attacks to overwhelm target resistance",
-                "icon": "team",
-                "type": "Maneuver",
-                "requirement": "All attacks must have the same effect and resistance, be within 5 ranks of each other, and delay to slowest attacker's turn.",
-                "reference": "Hero's Handbook, p. 250",
-                "bullets": [
-                    "Multiple attackers coordinate attacks against a single target. All participants delay initiative to the slowest attacker's count.",
-                    "Each attacker makes their attack check normally against target defense. Take the highest effect rank among hits as the primary attack.",
-                    "Combine the degrees of success of the other hits: 1 combined degree grants a +2 circumstance bonus to the primary attack's rank; 3 or more combined degrees grant a +5 circumstance bonus.",
-                    "Missed attacks simply miss and do not penalize the team check."
+                title: "Team Attack",
+                type: "Coordinated",
+                mechanicTag: "Delay to slowest -> +2 / +5 Rank",
+                upgrade: "1+ deg (+2) / 3+ deg (+5) to highest rank",
+                subtitle: "Combine multiple compatible attacks to boost primary effect rank",
+                requirement: "All attacks must share the same effect and resistance, be within 5 ranks of each other, and delay to the slowest attacker.",
+                reference: "SRD: Action & Adventure (Team Attack)",
+                bullets: [
+                    "All participating attackers delay to the slowest attacker's initiative count. Each makes an attack check (effects with no attack check count as 1 degree of success if not the primary attack).",
+                    "Take the highest effect rank among hits as the primary attack, then sum the degrees of success from the other hits.",
+                    "1 or 2 combined degrees from other hits add +2 circumstance bonus to the primary effect rank; 3 or more combined degrees add +5 circumstance bonus.",
+                    "Missed attacks have no effect and do not penalize the team attack."
                 ]
             }
         ]
     },
     {
-        "id": "tactics",
-        "title": "Tactical Modifiers",
-        "limit": "Situational",
-        "subtitle": "Cover, concealment, minion rules, and combat parameters governing superhero encounters.",
-        "color": "#14b8a6",
-        "items": [
+        id: "tactics",
+        group: "combat",
+        layout: "modifier-list",
+        title: "Tactical Modifiers",
+        limit: "Situational rules",
+        subtitle: "Core +/-2 and +/-5 circumstance rules, cover, concealment, range bands, and minion handling.",
+        items: [
             {
-                "title": "Cover (Partial & Total)",
-                "subtitle": "-2 to -5 attack penalty; +5 Dodge bonus vs. Area effects",
-                "icon": "cover",
-                "type": "Modifier",
-                "reference": "Hero's Handbook, p. 251",
-                "bullets": [
-                    "Partial Cover (low wall, railing, corner): Grants +2 bonus to Dodge and Parry defenses (-2 penalty to incoming attacks).",
-                    "Substantial Cover (dense bunker, arrow slits, large vehicle): Grants +5 bonus to Dodge and Parry defenses (-5 penalty to incoming attacks).",
-                    "Total Cover (solid wall, impenetrable barrier): Target cannot be attacked directly, though area attacks may wrap around corners.",
-                    "Cover provides a +5 circumstance bonus to Dodge resistance checks against Area attacks originating from the opposite side of the cover."
+                title: "Circumstance Modifiers (+/-2, +/-5)",
+                type: "Core Rule",
+                mechanicTag: "+/-2 Minor / +/-5 Major",
+                subtitle: "Universal modifier scale for favorable or unfavorable conditions",
+                reference: "SRD: The Basics & Action & Adventure",
+                bullets: [
+                    "Minor advantage or disadvantage applies a +2 or -2 circumstance modifier to the check.",
+                    "Major advantage or disadvantage applies a +5 or -5 circumstance modifier to the check.",
+                    "Attempting a tool-requiring skill without tools imposes -5 (reduced to -2 with makeshift tools)."
                 ]
             },
             {
-                "title": "Concealment (Partial & Total)",
-                "subtitle": "-2 or -5 penalty to attack checks based on sensory obscuration",
-                "icon": "concealment",
-                "type": "Modifier",
-                "reference": "Hero's Handbook, p. 251",
-                "bullets": [
-                    "Partial Concealment (dim light, light fog, thin foliage): Imposes a -2 circumstance penalty to attack checks targeting you.",
-                    "Total Concealment (pitch darkness, dense smoke, invisibility): Imposes a -5 circumstance penalty to attack checks targeting you.",
-                    "Attackers who cannot perceive you visually must make a DC 10 Perception check just to target the correct space, and you are treated as having total cover against attacks from foes who cannot perceive you at all."
+                title: "Cover (Partial & Total)",
+                type: "Modifier",
+                mechanicTag: "-2 / -5 Attack; +2 / +5 Area Dodge",
+                subtitle: "Physical obstructions blocking incoming attacks and area effects",
+                reference: "SRD: Action & Adventure (Cover)",
+                bullets: [
+                    "Partial Cover (roughly half behind a low wall, pillar, or corner): -2 circumstance penalty to incoming attack checks, and +2 circumstance bonus to Dodge checks against Area effects from the far side.",
+                    "Total Cover (three-quarters or more behind a narrow window or wall): -5 circumstance penalty to incoming attack checks, and +5 circumstance bonus to Dodge checks against Area effects.",
+                    "Targets completely behind a solid obstruction cannot be targeted directly (though attackers may attack the cover itself)."
                 ]
             },
             {
-                "title": "Minion Rules",
-                "subtitle": "Routine attacks, no criticals, worst degree on failed checks",
-                "icon": "minions",
-                "type": "Modifier",
-                "requirement": "Target must be designated as a Minion by the GM.",
-                "reference": "Hero's Handbook, p. 252",
-                "bullets": [
+                title: "Concealment (Partial & Total)",
+                type: "Modifier",
+                mechanicTag: "-2 Partial / -5 Total Attack",
+                subtitle: "Visual or sensory obscuration from darkness, smoke, fog, or invisibility",
+                reference: "SRD: Action & Adventure (Concealment)",
+                bullets: [
+                    "Partial Concealment (dim lighting, light fog, foliage, heavy rain): -2 circumstance penalty to attack checks.",
+                    "Total Concealment (total darkness, heavy smoke, invisibility): -5 circumstance penalty to attack checks, assuming the attacker knows or guesses the right area to target.",
+                    "Characters with appropriate Senses (such as Counters Concealment) ignore concealment penalties."
+                ]
+            },
+            {
+                title: "Range Bands & Perception",
+                type: "Modifier",
+                mechanicTag: "Short 0 / Med -2 / Long -5",
+                subtitle: "Distance penalties for ranged attacks and auto-hit Perception rules",
+                reference: "SRD: Action & Adventure (Range & Perception/Area)",
+                bullets: [
+                    "Close: Target must be within physical reach (touch or melee weapon).",
+                    "Ranged: Short (up to Rank x {25 feet|7.5 meters}, no penalty), Medium (up to Rank x {50 feet|15 meters}, -2 penalty), Long (up to Rank x {100 feet|30 meters}, -5 penalty). Targets beyond Long range are out of range.",
+                    "Perception & Area Effects: Require no attack check and hit automatically if accurately perceived (or within the area). They cannot score critical hits or misses and cannot use attack maneuvers."
+                ]
+            },
+            {
+                title: "Minion Rules",
+                type: "Special Rule",
+                mechanicTag: "Routine hits / Worst degree on fail",
+                subtitle: "Streamlined combat rules for minor NPC foes",
+                requirement: "Target must be designated as a Minion by the GM.",
+                reference: "SRD: Action & Adventure (Minions) & Advantages (Takedown)",
+                bullets: [
                     "Non-minions can make attack checks against minions as routine checks (automatic roll of 10 + attack bonus).",
-                    "Minions cannot score critical hits against non-minions under any circumstances.",
-                    "If a minion fails a resistance check, it immediately suffers the <strong>worst possible degree</strong> of the effect (e.g. failing a Toughness check immediately results in Incapacitated).",
-                    "The <strong>Takedown advantage</strong> allows free extra attacks against adjacent minions after defeating one."
-                ]
-            },
-            {
-                "title": "Range Bands & Penalties",
-                "subtitle": "Short (no penalty) / Medium (-2) / Long (-5)",
-                "icon": "range-bands",
-                "type": "Modifier",
-                "reference": "Hero's Handbook, p. 251",
-                "bullets": [
-                    "Short Range: Up to power rank x 25 feet. Attack checks suffer no distance penalty.",
-                    "Medium Range: Up to power rank x 50 feet. Attack checks suffer a -2 circumstance penalty.",
-                    "Long Range: Up to power rank x 100 feet. Attack checks suffer a -5 circumstance penalty.",
-                    "Maximum Range: Targets beyond Long Range cannot be attacked. Perception range effects have no distance penalties as long as you accurately perceive the target."
-                ]
-            },
-            {
-                "title": "Delay Turn",
-                "subtitle": "Postpone your action in the initiative order",
-                "icon": "delay",
-                "type": "Modifier",
-                "requirement": "You must choose to take no actions on your current initiative count.",
-                "reference": "Hero's Handbook, p. 248",
-                "bullets": [
-                    "Choose to take no actions on your turn; you can then act at any point later in the initiative order before your next turn comes around.",
-                    "When you act, your initiative count permanently shifts to that new position for the remainder of the conflict.",
-                    "If you have not acted by the time your original turn comes around again in the next round, your delayed action is lost."
+                    "Minions cannot score critical hits against non-minions.",
+                    "If a minion fails any resistance check, it immediately suffers the worst degree of the effect (for example, failing a Toughness check makes a minion Incapacitated).",
+                    "Takedown (Rank 1) grants a free immediate extra attack against an adjacent minion in range after incapacitating one (Rank 2 extends this to any minion within movement distance + attack range)."
                 ]
             }
         ]
     },
     {
-        "id": "basic-conditions",
-        "title": "Basic Conditions",
-        "limit": "Single modifier",
-        "subtitle": "Single-modifier game conditions that serve as fundamental building blocks for powers and afflictions.",
-        "color": "#f43f5e",
-        "items": [
+        id: "basic-conditions",
+        group: "combat",
+        layout: "condition-index",
+        title: "Basic Conditions",
+        limit: "16 single-modifier conditions",
+        subtitle: "Fundamental single-modifier conditions used by powers, damage, and hazards. Stronger conditions supersede lesser ones as noted.",
+        items: [
             {
-                "title": "Compelled",
-                "subtitle": "Limited to free and 1 standard or move action chosen by controller",
-                "icon": "compelled",
-                "type": "Basic",
-                "reference": "Hero's Handbook, p. 278",
-                "bullets": [
-                    "A compelled character is limited to free actions and a single standard or move action per turn.",
-                    "The specific action taken is chosen by the controlling character.",
+                title: "Compelled",
+                type: "Basic",
+                mechanicTag: "1 action chosen by controller",
+                subtitle: "Limited to free actions and 1 standard action chosen by controller",
+                reference: "SRD: Conditions (Basic Conditions)",
+                bullets: [
+                    "Directed by an outside force while struggling against it: limited to free actions and a single standard action per turn (which may be traded for a move or free action), chosen by the controlling character.",
                     "Controlled supersedes compelled."
                 ]
             },
             {
-                "title": "Controlled",
-                "subtitle": "No free will; all actions dictated by controller",
-                "icon": "controlled",
-                "type": "Basic",
-                "reference": "Hero's Handbook, p. 278",
-                "bullets": [
-                    "A controlled character has no free will; the character's actions each turn are dictated by another, controlling character.",
-                    "The controller dictates all standard, move, and free actions.",
+                title: "Controlled",
+                type: "Basic",
+                mechanicTag: "Controller dictates all actions",
+                subtitle: "No free will; all actions each turn dictated by controller",
+                reference: "SRD: Conditions (Basic Conditions)",
+                bullets: [
+                    "A controlled character has no free will; their actions each turn are completely dictated by another, controlling character.",
                     "Controlled supersedes compelled."
                 ]
             },
             {
-                "title": "Dazed",
-                "subtitle": "Limited to free actions and a single standard or move action",
-                "icon": "dazed",
-                "type": "Basic",
-                "reference": "Hero's Handbook, p. 278",
-                "bullets": [
-                    "A dazed character is limited to free actions and a single standard action per turn (which can be traded for a move action).",
-                    "Cannot take both a move action and a standard action in the same round.",
+                title: "Dazed",
+                type: "Basic",
+                mechanicTag: "1 standard action + free actions",
+                subtitle: "Limited to free actions and a single standard action per turn",
+                reference: "SRD: Conditions (Basic Conditions)",
+                bullets: [
+                    "Limited to free actions and a single standard action per turn (which can be used to perform a move action instead).",
                     "Stunned supersedes dazed."
                 ]
             },
             {
-                "title": "Debilitated",
-                "subtitle": "One or more ability ranks reduced below -5",
-                "icon": "debilitated",
-                "type": "Basic",
-                "reference": "Hero's Handbook, p. 278",
-                "bullets": [
-                    "Debilitated Strength or Agility: Immobile and paralyzed, unable to move physically.",
-                    "Debilitated Fighting: Defenseless, active defenses are 0.",
-                    "Debilitated Stamina: Dying condition, near death.",
-                    "Debilitated Dexterity: Impaired for all manual tasks, cannot make ranged attacks.",
-                    "Debilitated Intellect or Awareness: Incapacitated or completely unaware of surroundings.",
-                    "Debilitated Presence: Completely catatonic or unresponsive to interaction."
+                title: "Debilitated",
+                type: "Basic",
+                mechanicTag: "Ability lowered below -5",
+                subtitle: "One or more abilities reduced below -5, imposing severe collapse or loss",
+                reference: "SRD: Conditions & Abilities (Debilitated Abilities)",
+                bullets: [
+                    "Debilitated Strength, Agility, or Dexterity: Character collapses (defenseless, immobilized, and stunned, though still conscious and aware).",
+                    "Debilitated Stamina: Character is Dying and suffers a -5 modifier on Fortitude checks to avoid death.",
+                    "Debilitated Fighting: Character is dazed and defenseless, and cannot make close attacks.",
+                    "Debilitated Intellect, Awareness, or Presence: Character is Unaware until restored to at least -5 rank in the ability.",
+                    "Debilitated supersedes disabled and weakened for the same trait. Ability ranks cannot drop below debilitated."
                 ]
             },
             {
-                "title": "Defenseless",
-                "subtitle": "Active defenses = 0; routine checks or automatic critical hits",
-                "icon": "defenseless",
-                "type": "Basic",
-                "reference": "Hero's Handbook, p. 278",
-                "bullets": [
-                    "A defenseless character has active defense bonuses (Dodge and Parry) of 0.",
-                    "Attackers can make attacks on defenseless opponents as routine checks (automatic hit for typical DCs).",
-                    "If the attacker chooses to forgo the routine check and roll normally, any successful hit is treated as a Critical Hit (+5 to resistance DC).",
-                    "Defenseless characters are often prone, providing melee opponents with an additional +5 bonus to hit."
+                title: "Defenseless",
+                type: "Basic",
+                mechanicTag: "Active defenses = 0",
+                subtitle: "Active defense bonuses = 0; routine hits or auto-criticals on normal rolls",
+                reference: "SRD: Conditions (Basic Conditions)",
+                bullets: [
+                    "Active defense bonuses (Dodge and Parry) are reduced to 0 (Defense Class = 10).",
+                    "Attackers can make attacks against defenseless opponents as routine checks, or roll normally where any hit is treated as a Critical Hit (+5 to resistance DC).",
+                    "Defenseless supersedes vulnerable."
                 ]
             },
             {
-                "title": "Disabled",
-                "subtitle": "-5 circumstance penalty on checks",
-                "icon": "disabled",
-                "type": "Basic",
-                "reference": "Hero's Handbook, p. 278",
-                "bullets": [
-                    "A disabled character is at a -5 circumstance penalty on all checks.",
-                    "If the penalty applies to specific checks, they are named accordingly (e.g. Attack Disabled, Perception Disabled).",
-                    "Debilitated, if it applies to the same trait, supersedes disabled."
+                title: "Disabled",
+                type: "Basic",
+                mechanicTag: "-5 circumstance on checks",
+                subtitle: "-5 circumstance penalty on affected checks",
+                reference: "SRD: Conditions (Basic Conditions)",
+                bullets: [
+                    "Character suffers a -5 circumstance penalty on checks (or on specific named checks, such as Attack Disabled or Perception Disabled).",
+                    "Disabled supersedes impaired; Debilitated supersedes disabled for the same trait."
                 ]
             },
             {
-                "title": "Fatigued",
-                "subtitle": "Hindered (-1 speed rank); recovers after 1 hour of rest",
-                "icon": "fatigued",
-                "type": "Basic",
-                "reference": "Hero's Handbook, p. 278",
-                "bullets": [
-                    "Fatigued characters are Hindered (movement speed is halved, -1 speed rank).",
-                    "Characters recover from a fatigued condition after 1 hour of rest.",
+                title: "Fatigued",
+                type: "Basic",
+                mechanicTag: "Hindered (1 hr rest recovers)",
+                subtitle: "Hindered (half speed); recovers after 1 hour of rest",
+                reference: "SRD: Conditions (Basic Conditions) & The Basics",
+                bullets: [
+                    "Fatigued characters are Hindered (movement speed halved, -1 speed rank).",
+                    "Recovers after an hour of rest (or immediately by spending 1 Victory Point).",
                     "Using Extra Effort while fatigued advances the condition to Exhausted."
                 ]
             },
             {
-                "title": "Hindered",
-                "subtitle": "Movement speed halved (-1 speed rank)",
-                "icon": "hindered",
-                "type": "Basic",
-                "reference": "Hero's Handbook, p. 278",
-                "bullets": [
-                    "A hindered character moves at half normal speed (reduces effective speed rank by -1).",
-                    "Hindered characters can still take standard and move actions normally.",
+                title: "Hindered",
+                type: "Basic",
+                mechanicTag: "Half speed (-1 speed rank)",
+                subtitle: "Movement speed halved (-1 speed rank)",
+                reference: "SRD: Conditions (Basic Conditions)",
+                bullets: [
+                    "Moves at half normal speed (-1 speed rank).",
+                    "Can still take standard, move, and free actions unless prevented by another condition.",
                     "Immobile supersedes hindered."
                 ]
             },
             {
-                "title": "Immobile",
-                "subtitle": "Speed rank 0; cannot move from current spot",
-                "icon": "immobile",
-                "type": "Basic",
-                "reference": "Hero's Handbook, p. 278",
-                "bullets": [
-                    "Immobile characters have no movement speed and cannot move from the spot they occupy.",
-                    "They are still capable of taking standard and free actions unless prohibited by another condition.",
+                title: "Immobile",
+                type: "Basic",
+                mechanicTag: "Cannot move from spot",
+                subtitle: "No movement speed; cannot move from occupied spot",
+                reference: "SRD: Conditions (Basic Conditions)",
+                bullets: [
+                    "Has no movement speed and cannot move from the spot occupied.",
+                    "Remains capable of taking actions unless prohibited by another condition.",
                     "Immobile supersedes hindered."
                 ]
             },
             {
-                "title": "Impaired",
-                "subtitle": "-2 circumstance penalty on checks",
-                "icon": "impaired",
-                "type": "Basic",
-                "reference": "Hero's Handbook, p. 278",
-                "bullets": [
-                    "An impaired character is at a -2 circumstance penalty on checks.",
-                    "If the impairment applies to specific traits, they are named accordingly (e.g. Fighting Impaired, Perception Impaired).",
-                    "Disabled supersedes impaired."
+                title: "Impaired",
+                type: "Basic",
+                mechanicTag: "-2 circumstance on checks",
+                subtitle: "-2 circumstance penalty on affected checks",
+                reference: "SRD: Conditions (Basic Conditions)",
+                bullets: [
+                    "Character suffers a -2 circumstance penalty on checks (or on specific named checks, such as Fighting Impaired or Perception Impaired).",
+                    "Disabled supersedes impaired for the same trait."
                 ]
             },
             {
-                "title": "Normal",
-                "subtitle": "Unharmed and unaffected by adverse conditions",
-                "icon": "default",
-                "type": "Basic",
-                "reference": "Hero's Handbook, p. 278",
-                "bullets": [
-                    "The character is unharmed and unaffected by other conditions, acting normally with full baseline traits."
+                title: "Normal",
+                type: "Basic",
+                mechanicTag: "No adverse modifiers",
+                subtitle: "Unharmed and unaffected by other conditions",
+                reference: "SRD: Conditions (Basic Conditions)",
+                bullets: [
+                    "The character is unharmed and unaffected by adverse conditions, acting normally."
                 ]
             },
             {
-                "title": "Stunned",
-                "subtitle": "Cannot take any actions, including free actions",
-                "icon": "stunned",
-                "type": "Basic",
-                "reference": "Hero's Handbook, p. 278",
-                "bullets": [
-                    "Stunned characters cannot take any actions, including free actions.",
-                    "Stunned characters can still defend themselves unless also made Defenseless or Vulnerable.",
+                title: "Stunned",
+                type: "Basic",
+                mechanicTag: "No actions (even free)",
+                subtitle: "Cannot take any actions, including free actions",
+                reference: "SRD: Conditions (Basic Conditions)",
+                bullets: [
+                    "Stunned characters cannot take any actions at all, including free actions.",
+                    "Can still defend normally unless also Defenseless or Vulnerable.",
                     "Stunned supersedes dazed."
                 ]
             },
             {
-                "title": "Transformed",
-                "subtitle": "Traits, powers, or physical form altered by outside agency",
-                "icon": "transformed",
-                "type": "Basic",
-                "reference": "Hero's Handbook, p. 278",
-                "bullets": [
-                    "Transformed characters have some or all of their traits altered by an outside power or agency.",
-                    "The primary limit is that the character's total character points cannot increase, though it can decrease for the duration of the effect (such as being turned into a frog or inanimate statue)."
+                title: "Transformed",
+                type: "Basic",
+                mechanicTag: "Altered traits / form",
+                subtitle: "Appearance, traits, or powers altered without increasing Character Point total",
+                reference: "SRD: Conditions (Basic Conditions)",
+                bullets: [
+                    "Some or all traits are altered by an outside agency, from appearance changes to completely swapped trait ranks.",
+                    "Primary limit: total Character Points cannot increase during the transformation, though they may decrease (such as turning into a mouse or frog)."
                 ]
             },
             {
-                "title": "Unaware",
-                "subtitle": "Cannot perceive surroundings; opponents have full concealment",
-                "icon": "unaware",
-                "type": "Basic",
-                "reference": "Hero's Handbook, p. 278",
-                "bullets": [
-                    "The character is completely unaware of their surroundings, unable to make interaction or Perception checks or perform actions based on them.",
-                    "If limited to specific senses (e.g. visually unaware, auditory unaware), the restriction applies only to those senses.",
-                    "All subjects have full concealment from the character's unaware senses."
+                title: "Unaware",
+                type: "Basic",
+                mechanicTag: "No Perception / Interaction",
+                subtitle: "Cannot perceive surroundings or make Perception/interaction checks",
+                reference: "SRD: Conditions (Basic Conditions)",
+                bullets: [
+                    "Completely unaware of surroundings, unable to make interaction or Perception checks or act on them.",
+                    "If restricted to a single sense (such as visually unaware), applies only to that sense. Subjects have total concealment from all unaware senses."
                 ]
             },
             {
-                "title": "Vulnerable",
-                "subtitle": "Active defenses (Dodge and Parry) are halved",
-                "icon": "vulnerable",
-                "type": "Basic",
-                "reference": "Hero's Handbook, p. 278",
-                "bullets": [
-                    "Vulnerable characters are limited in their ability to defend themselves, halving their active defenses (Dodge and Parry, round up).",
+                title: "Vulnerable",
+                type: "Basic",
+                mechanicTag: "Active defenses halved",
+                subtitle: "Active defenses (Dodge and Parry) are halved, rounded up",
+                reference: "SRD: Conditions (Basic Conditions)",
+                bullets: [
+                    "Halves active defense ranks (Dodge and Parry, round fractions up).",
                     "Toughness, Fortitude, and Will are unaffected.",
                     "Defenseless supersedes vulnerable."
                 ]
             },
             {
-                "title": "Weakened",
-                "subtitle": "Temporarily lost character points or ranks in a trait",
-                "icon": "weakened",
-                "type": "Basic",
-                "reference": "Hero's Handbook, p. 278",
-                "bullets": [
-                    "The character has temporarily lost power points or ranks in a trait due to a Weaken effect.",
-                    "Points typically recover at a rate of 1 point per turn until restored to normal.",
-                    "Debilitated supersedes weakened."
+                title: "Weakened",
+                type: "Basic",
+                mechanicTag: "Temporary trait point loss",
+                subtitle: "Temporarily lost character points in a trait",
+                reference: "SRD: Conditions & Power Effects (Weaken)",
+                bullets: [
+                    "Character has temporarily lost character points in a targeted trait due to a Weaken effect.",
+                    "Lost points normally recover at 1 point per round at the end of each turn.",
+                    "Debilitated supersedes weakened if the ability drops below -5."
                 ]
             }
         ]
     },
     {
-        "id": "combined-conditions",
-        "title": "Combined Conditions",
-        "limit": "Multi-condition bundle",
-        "subtitle": "Sets of basic conditions bundled under a common descriptor. Resolving or superseding one part affects only that component.",
-        "color": "#e11d48",
-        "items": [
+        id: "combined-conditions",
+        group: "combat",
+        layout: "condition-index",
+        title: "Combined Conditions",
+        limit: "13 bundled conditions",
+        subtitle: "Shorthand bundles of basic conditions. Individual components can be removed or superseded separately without clearing the rest.",
+        items: [
             {
-                "title": "Asleep",
-                "subtitle": "Defenseless, Stunned, and Unaware",
-                "icon": "asleep",
-                "type": "Combined",
-                "reference": "Hero's Handbook, p. 279",
-                "bullets": [
+                title: "Asleep",
+                type: "Combined",
+                components: ["Defenseless", "Stunned", "Unaware"],
+                mechanicTag: "Defenseless + Stunned + Unaware",
+                subtitle: "Defenseless, Stunned, and Unaware; wakes on noise or shake",
+                reference: "SRD: Conditions (Combined Conditions)",
+                bullets: [
                     "While asleep, a character is Defenseless, Stunned, and Unaware.",
-                    "A hearing Perception check with three or more degrees of success (result 20+) wakes the character and immediately clears all conditions.",
-                    "Any sudden movement (such as being shaken vigorously) or any effect triggering a resistance check immediately wakes the sleeping character."
+                    "A hearing Perception check with three or more degrees of success wakes the character and removes all three conditions.",
+                    "Any sudden movement (such as being shaken) or any effect allowing a resistance check wakes the character."
                 ]
             },
             {
-                "title": "Blind",
-                "subtitle": "Hindered, Visually Unaware, Vulnerable",
-                "icon": "blind",
-                "type": "Combined",
-                "reference": "Hero's Handbook, p. 279",
-                "bullets": [
-                    "The character cannot see. Everything effectively has full visual concealment from them.",
-                    "The character is Hindered, Visually Unaware, and Vulnerable (active defenses halved).",
-                    "May be Impaired or Disabled for actions and skill checks where vision is a factor."
+                title: "Blind",
+                type: "Combined",
+                components: ["Hindered", "Unaware", "Vulnerable"],
+                mechanicTag: "Hindered + Visually Unaware + Vulnerable",
+                subtitle: "Cannot see; Hindered, Visually Unaware, and Vulnerable",
+                reference: "SRD: Conditions (Combined Conditions)",
+                bullets: [
+                    "Everything has total visual concealment from the character.",
+                    "Character is Hindered, Visually Unaware, and Vulnerable, and may be Impaired or Disabled for activities relying on sight."
                 ]
             },
             {
-                "title": "Bound",
-                "subtitle": "Defenseless, Immobile, and Impaired",
-                "icon": "bound",
-                "type": "Combined",
-                "requirement": "Caused by 2+ degrees of failure on Grab resistance checks, or physical restraints like ropes, chains, or energy bands.",
-                "reference": "Hero's Handbook, p. 279",
-                "bullets": [
-                    "A bound character is Defenseless (active defenses = 0), Immobile (cannot move from spot), and Impaired (-2 on checks).",
-                    "Attackers can make routine checks against the bound character or roll normally for automatic critical hits.",
-                    "Escape requires an Athletics, Acrobatics, or Sleight of Hand check against the binder's routine check result (10 + Strength or device DC)."
+                title: "Bound",
+                type: "Combined",
+                components: ["Defenseless", "Immobile", "Impaired"],
+                mechanicTag: "Defenseless + Immobile + Impaired",
+                subtitle: "Defenseless, Immobile, and Impaired",
+                requirement: "Typically caused by 2+ degrees of success on a Grab or physical restraints.",
+                reference: "SRD: Conditions (Combined Conditions)",
+                bullets: [
+                    "A bound character is Defenseless (active defenses 0), Immobile (cannot move), and Impaired (-2 on checks).",
+                    "Escaping requires an Escape Move action (Athletics or Acrobatics vs. grabber routine check, or Sleight of Hand DC 20 for cuffs)."
                 ]
             },
             {
-                "title": "Deaf",
-                "subtitle": "Auditory Unaware; total auditory concealment",
-                "icon": "deaf",
-                "type": "Combined",
-                "reference": "Hero's Handbook, p. 279",
-                "bullets": [
-                    "The character cannot hear, giving everything total auditory concealment from them.",
-                    "Attackers may launch surprise attacks against the deafened character if unseen.",
-                    "Interaction with other characters is limited to visual gestures, sign language, and lip-reading."
+                title: "Deaf",
+                type: "Combined",
+                components: ["Unaware"],
+                mechanicTag: "Auditory Unaware",
+                subtitle: "Cannot hear; everything has total auditory concealment",
+                reference: "SRD: Conditions (Combined Conditions)",
+                bullets: [
+                    "Character is Auditory Unaware; everything has total auditory concealment, enabling surprise attacks from unseen foes.",
+                    "Communication is limited to visual gestures, sign language, or lip-reading."
                 ]
             },
             {
-                "title": "Dying",
-                "subtitle": "Incapacitated & near death (Fortitude DC 15 check each round)",
-                "icon": "dying",
-                "type": "Combined",
-                "requirement": "Caused by failing a Damage resistance check while already Incapacitated, or suffering 3+ degrees of failure on lethal attacks.",
-                "reference": "Hero's Handbook, p. 279",
-                "bullets": [
+                title: "Dying",
+                type: "Combined",
+                components: ["Defenseless", "Stunned", "Unaware"],
+                mechanicTag: "Fort DC 15/rd (3 fail deg = Dead)",
+                subtitle: "Incapacitated and near death; Fortitude DC 15 each round",
+                requirement: "Occurs when an Incapacitated target fails a Damage check, Stamina is Debilitated, or Suffocation advances.",
+                reference: "SRD: Conditions (Combined Conditions)",
+                bullets: [
                     "A dying character is Incapacitated (Defenseless, Stunned, and Unaware) and near death.",
-                    "When gaining this condition, immediately make a Fortitude check (DC 15). Success: Character remains dying. Two degrees of success (roll 20+): Character stabilizes.",
-                    "Failure: Character remains dying. Three total degrees of failure (either across multiple checks or in a single roll) means the character dies.",
-                    "A dying character makes a Fortitude check each round until stabilized or dead. Another character can stabilize them with a Treatment check (DC 15) or Healing effect."
+                    "Immediately upon gaining Dying, and each round thereafter, make a Fortitude check (DC 15). Success keeps the character dying; two degrees of success stabilizes them (removing Dying).",
+                    "Three total degrees of failure (across one or multiple checks) causes death.",
+                    "An ally can stabilize a dying character with a Treatment check (DC 15) or a Healing effect."
                 ]
             },
             {
-                "title": "Entranced",
-                "subtitle": "Stunned, fascinated by an effect",
-                "icon": "entranced",
-                "type": "Combined",
-                "reference": "Hero's Handbook, p. 279",
-                "bullets": [
+                title: "Entranced",
+                type: "Combined",
+                components: ["Stunned"],
+                mechanicTag: "Stunned (breaks on threat)",
+                subtitle: "Stunned, paying attention only to the entrancing effect",
+                reference: "SRD: Conditions (Combined Conditions)",
+                bullets: [
                     "An entranced character is Stunned, taking no actions other than paying attention to the entrancing effect.",
-                    "Any obvious threat or attack immediately breaks the trance and clears the condition.",
-                    "An ally can shake the character free of the condition with an interaction skill check (DC 10 + effect rank)."
+                    "Any obvious threat automatically breaks the trance.",
+                    "An ally can shake the character free with an interaction skill check (DC 10 + effect rank)."
                 ]
             },
             {
-                "title": "Exhausted",
-                "subtitle": "Hindered and Impaired (-2 all checks, half speed)",
-                "icon": "exhausted",
-                "type": "Combined",
-                "reference": "Hero's Handbook, p. 279",
-                "bullets": [
-                    "Exhausted characters are near total physical collapse. They are both Hindered (half speed) and Impaired (-2 on all checks).",
-                    "Characters recover from an exhausted condition to fatigued after 1 hour of rest in comfortable surroundings.",
+                title: "Exhausted",
+                type: "Combined",
+                components: ["Impaired", "Hindered"],
+                mechanicTag: "Impaired + Hindered",
+                subtitle: "Impaired (-2 checks) and Hindered (half speed)",
+                reference: "SRD: Conditions (Combined Conditions) & The Basics",
+                bullets: [
+                    "Character is Impaired (-2 circumstance on checks) and Hindered (half speed).",
+                    "Recovers after an hour of rest in comfortable surroundings (a Victory Point converts Exhausted to Fatigued).",
                     "Using Extra Effort while exhausted immediately renders the character Incapacitated."
                 ]
             },
             {
-                "title": "Incapacitated",
-                "subtitle": "Defenseless, Stunned, and Unaware (Prone)",
-                "icon": "incapacitated",
-                "type": "Combined",
-                "reference": "Hero's Handbook, p. 279",
-                "bullets": [
-                    "An incapacitated character is Defenseless, Stunned, and Unaware.",
-                    "Incapacitated characters generally fall Prone, unless an external barrier, seat, or ally keeps them standing.",
-                    "If an incapacitated character fails another Damage resistance check, their condition advances to Dying."
+                title: "Incapacitated",
+                type: "Combined",
+                components: ["Defenseless", "Stunned", "Unaware"],
+                mechanicTag: "Defenseless + Stunned + Unaware",
+                subtitle: "Defenseless, Stunned, and Unaware (generally falls Prone)",
+                reference: "SRD: Conditions (Combined Conditions)",
+                bullets: [
+                    "An incapacitated character is Defenseless, Stunned, and Unaware, and generally falls Prone unless supported.",
+                    "If an incapacitated character fails another Damage resistance check, their condition shifts to Dying."
                 ]
             },
             {
-                "title": "Paralyzed",
-                "subtitle": "Defenseless, Immobile, physically Stunned (mental actions allowed)",
-                "icon": "paralyzed",
-                "type": "Combined",
-                "reference": "Hero's Handbook, p. 279",
-                "bullets": [
-                    "A paralyzed character is Defenseless, Immobile, and physically Stunned, frozen completely in place.",
-                    "The character remains fully aware of their surroundings and can take purely mental actions involving no physical movement whatsoever (such as telepathy or subtle mental powers)."
+                title: "Paralyzed",
+                type: "Combined",
+                components: ["Defenseless", "Immobile", "Stunned"],
+                mechanicTag: "Defenseless + Immobile + Physical Stun",
+                subtitle: "Frozen in place, but aware and able to take purely mental actions",
+                reference: "SRD: Conditions (Combined Conditions)",
+                bullets: [
+                    "Character is Defenseless, Immobile, and physically Stunned, unable to move physically.",
+                    "Remains aware of surroundings and can take purely mental actions involving no physical movement."
                 ]
             },
             {
-                "title": "Prone",
-                "subtitle": "Lying flat; +5 defense vs. ranged, -5 to close attacks",
-                "icon": "prone",
-                "type": "Combined",
-                "reference": "Hero's Handbook, p. 279",
-                "bullets": [
-                    "A prone character is lying on the ground, receiving a -5 circumstance penalty on close attack checks.",
-                    "Opponents receive a +5 circumstance bonus on close attack checks against the prone character, but suffer a -5 circumstance penalty on ranged attack checks.",
-                    "Prone characters are Hindered (half movement speed).",
-                    "Standing up from prone requires a Move action (or Free action with Instant Up or DC 20 Acrobatics)."
+                title: "Prone",
+                type: "Combined",
+                components: ["Hindered"],
+                mechanicTag: "-5 Close Atk / -5 vs. Ranged / +5 vs. Close",
+                subtitle: "Lying flat; Hindered, +5 close vs. you, -5 ranged vs. you",
+                reference: "SRD: Conditions (Combined Conditions)",
+                bullets: [
+                    "Lying on the ground: you take a -5 circumstance penalty on close attack checks and are Hindered (crawl at speed -1 rank).",
+                    "Opponents gain a +5 circumstance bonus on close attack checks against you, but suffer a -5 penalty on ranged attack checks (effective total cover against ranged).",
+                    "Standing up requires a Move action (or Free action with Instant Up or DC 20 Acrobatics)."
                 ]
             },
             {
-                "title": "Restrained",
-                "subtitle": "Hindered and Vulnerable (or Immobile)",
-                "icon": "restrained",
-                "type": "Combined",
-                "requirement": "Caused by 1 degree of success on a Grab action, or being entangled by nets, bands, or glue.",
-                "reference": "Hero's Handbook, p. 279",
-                "bullets": [
+                title: "Restrained",
+                type: "Combined",
+                components: ["Hindered", "Vulnerable", "Immobile"],
+                mechanicTag: "Hindered + Vulnerable (or Immobile)",
+                subtitle: "Hindered and Vulnerable (or Immobile if anchored or held)",
+                requirement: "Typically caused by 1 degree of success on a Grab or entangling effects.",
+                reference: "SRD: Conditions (Combined Conditions)",
+                bullets: [
                     "A restrained character is Hindered (half speed) and Vulnerable (active defenses halved).",
-                    "If the restraints are anchored to an immobile object or held by an opponent, the character is Immobile rather than hindered.",
-                    "If restrained by another character, the restrained character is immobile but may be moved along with the restraining character."
+                    "If the restraints are anchored to an immobile object or held by another character, the restrained character is Immobile instead of Hindered (though a restraining character can drag them)."
                 ]
             },
             {
-                "title": "Staggered",
-                "subtitle": "Dazed and Hindered (1 standard/move action, half speed)",
-                "icon": "staggered",
-                "type": "Combined",
-                "reference": "Hero's Handbook, p. 279",
-                "bullets": [
-                    "A staggered character is Dazed (limited to free actions and a single standard or move action) and Hindered (half speed).",
-                    "If a character who is already staggered suffers three degrees of failure on another Damage resistance check, the fourth degree applies and they become Incapacitated.",
-                    "The staggered condition remains until the character recovers with rest or healing powers."
+                title: "Staggered",
+                type: "Combined",
+                components: ["Dazed", "Hindered"],
+                mechanicTag: "Dazed + Hindered",
+                subtitle: "Dazed (1 standard action) and Hindered (half speed)",
+                reference: "SRD: Conditions (Combined Conditions)",
+                bullets: [
+                    "A staggered character is Dazed (free actions + 1 standard or move action) and Hindered (half speed).",
+                    "If an already staggered character suffers three degrees of failure on a Damage resistance check again, the fourth degree applies (Incapacitated)."
                 ]
             },
             {
-                "title": "Surprised",
-                "subtitle": "Stunned and Vulnerable (Surprise Round)",
-                "icon": "surprised",
-                "type": "Combined",
-                "reference": "Hero's Handbook, p. 279",
-                "bullets": [
-                    "A surprised character is Stunned (cannot take any actions) and Vulnerable (active defenses halved).",
-                    "Occurs when caught off-guard during the surprise round of a conflict or ambushed from stealth.",
-                    "Once the character takes their first turn in normal initiative, the surprised condition ends."
+                title: "Surprised",
+                type: "Combined",
+                components: ["Stunned", "Vulnerable"],
+                mechanicTag: "Stunned + Vulnerable",
+                subtitle: "Stunned and Vulnerable during a surprise round",
+                reference: "SRD: Conditions (Combined Conditions) & Action & Adventure",
+                bullets: [
+                    "A surprised character is Stunned (cannot act) and Vulnerable (active defenses halved).",
+                    "Applies during the surprise round until the normal round begins."
                 ]
             }
         ]
     },
     {
-        "id": "damage",
-        "title": "Damage & Toughness Checks",
-        "limit": "Resistance system",
-        "subtitle": "Mutants & Masterminds 3e uses a resistance-based damage system without hit points.",
-        "color": "#d946ef",
-        "items": [
+        id: "damage",
+        group: "combat",
+        layout: "damage-ladder",
+        title: "Damage & Toughness",
+        limit: "DC = 15 + Damage Rank",
+        subtitle: "Resistance-based damage system without hit points. Roll d20 + Toughness against DC 15 + Damage rank.",
+        items: [
             {
-                "title": "Toughness Check",
-                "subtitle": "d20 + Toughness vs. DC 15 + Damage rank",
-                "icon": "toughness",
-                "type": "Resistance",
-                "reference": "Hero's Handbook, p. 244",
-                "bullets": [
+                title: "Toughness Check",
+                ladder: true,
+                degree: "Success",
+                type: "Resistance",
+                mechanicTag: "Total >= 15 + Damage",
+                subtitle: "No effect; damage shrugged off",
+                reference: "SRD: Action & Adventure (Damage)",
+                bullets: [
                     "Roll d20 + Toughness bonus against DC 15 + Damage rank.",
-                    "Success (meeting or beating DC): The damage has no effect.",
-                    "Circumstance penalties from failed checks are cumulative and apply to all future Toughness checks against damage."
+                    "If your result equals or exceeds the DC, the attack inflicts no damage effect."
                 ]
             },
             {
-                "title": "1st Degree: Bruised",
-                "subtitle": "Failure by 1-5: -1 to subsequent Toughness checks",
-                "icon": "bruised",
-                "type": "Damage",
-                "reference": "Hero's Handbook, p. 244",
-                "bullets": [
-                    "Failure by 1 to 5 points imposes a cumulative -1 circumstance penalty to all future resistance checks against damage.",
-                    "For example, three 1st degree failures total a -3 penalty on subsequent Toughness checks."
+                title: "1st Degree Failure",
+                ladder: true,
+                degree: "Fail by 1-5",
+                type: "Damage",
+                mechanicTag: "-1 Toughness (cumulative)",
+                subtitle: "Cumulative -1 circumstance penalty to further Damage checks",
+                reference: "SRD: Action & Adventure (Damage)",
+                bullets: [
+                    "Failure by 1 to 5 points imposes a cumulative -1 circumstance penalty to all further resistance checks against Damage.",
+                    "Example: three separate 1st-degree failures stack to a -3 penalty on subsequent Toughness checks."
                 ]
             },
             {
-                "title": "2nd Degree: Dazed & Bruised",
-                "subtitle": "Failure by 6-10: Dazed 1 round + -1 penalty",
-                "icon": "dazed",
-                "type": "Damage",
-                "reference": "Hero's Handbook, p. 244",
-                "bullets": [
-                    "The target is Dazed until the end of their next turn (limited to free actions and one standard or move action).",
-                    "The target also suffers a cumulative -1 circumstance penalty to further damage resistance checks."
+                title: "2nd Degree Failure",
+                ladder: true,
+                degree: "Fail by 6-10",
+                type: "Damage",
+                mechanicTag: "Dazed 1 round + -1 Toughness",
+                subtitle: "Dazed until end of next turn plus cumulative -1 penalty",
+                reference: "SRD: Action & Adventure (Damage)",
+                bullets: [
+                    "Target is Dazed until the end of their next turn (limited to free actions and 1 standard or move action).",
+                    "Target also takes a cumulative -1 circumstance penalty to further Damage checks."
                 ]
             },
             {
-                "title": "3rd Degree: Staggered & Bruised",
-                "subtitle": "Failure by 11-15: Staggered + -1 penalty",
-                "icon": "staggered",
-                "type": "Damage",
-                "reference": "Hero's Handbook, p. 244",
-                "bullets": [
-                    "The target is Staggered (Dazed and Hindered: half speed, 1 action per turn) and gains a cumulative -1 penalty to Toughness checks.",
-                    "The staggered condition remains until the target recovers with rest or healing.",
-                    "If a target who is already staggered fails a Damage resistance check by 3 degrees again, the fourth degree applies and they become Incapacitated."
+                title: "3rd Degree Failure",
+                ladder: true,
+                degree: "Fail by 11-15",
+                type: "Damage",
+                mechanicTag: "Staggered + -1 Toughness",
+                subtitle: "Staggered (Dazed + Hindered) plus -1; repeat causes Incapacitated",
+                reference: "SRD: Action & Adventure (Damage)",
+                bullets: [
+                    "Target is Staggered (Dazed and Hindered) and takes a cumulative -1 circumstance penalty to further Damage checks.",
+                    "Staggered persists until removed via rest, Recover, or Healing/Regeneration.",
+                    "If a target who is already Staggered suffers three degrees of failure on a Damage check again, apply the 4th degree (Incapacitated)."
                 ]
             },
             {
-                "title": "4th Degree: Incapacitated",
-                "subtitle": "Failure by 16+: Knocked out or incapacitated",
-                "icon": "incapacitated",
-                "type": "Damage",
-                "reference": "Hero's Handbook, p. 245",
-                "bullets": [
-                    "The target is Incapacitated (Defenseless, Stunned, and Unaware, typically falling prone).",
-                    "If an incapacitated target fails another Damage resistance check, their condition shifts to Dying.",
-                    "A dying target who fails another Damage resistance check dies immediately."
+                title: "4th Degree Failure",
+                ladder: true,
+                degree: "Fail by 16+",
+                type: "Damage",
+                mechanicTag: "Incapacitated (-> Dying -> Dead)",
+                subtitle: "Knocked out; another failed Damage check shifts to Dying, then Dead",
+                reference: "SRD: Action & Adventure (Damage)",
+                bullets: [
+                    "Target is Incapacitated (Defenseless, Stunned, Unaware, generally falling Prone).",
+                    "If an Incapacitated target fails a resistance check against Damage, their condition shifts to Dying.",
+                    "If a Dying target fails a resistance check against Damage, the target dies immediately."
                 ]
             },
             {
-                "title": "Critical Hit Options",
-                "subtitle": "Natural 20: +5 DC, Added Effect, or Alternate Effect",
-                "icon": "damage",
-                "type": "Damage",
-                "requirement": "Scoring a natural 20 on an attack check, or hitting a defenseless target with a normal attack check against DC 10.",
-                "reference": "Hero's Handbook, p. 245",
-                "bullets": [
-                    "Increased Effect: Add a +5 circumstance bonus to the attack's resistance check DC.",
-                    "Added Effect: Gain an immediate secondary effect equal to the attack's rank (such as Affliction or Dazzle).",
-                    "Alternate Effect: Swap the attack's normal effect for an alternate effect (e.g. converting Damage into Affliction or Weaken)."
+                title: "Critical Hit Options",
+                type: "Rule",
+                mechanicTag: "+5 DC / Rank 0 Added / Alternate",
+                subtitle: "Choose Increased Effect, Added Effect (Rank 0), or Alternate Effect",
+                requirement: "Threat (natural 20, or Improved Critical range) that ALSO equals or exceeds target Defense Class (natural 20 always hits, even if total is below DC).",
+                reference: "SRD: Action & Adventure (Critical Hits)",
+                bullets: [
+                    "Increased Effect: +5 circumstance bonus to the resistance DC. Against a Minion, bypasses the resistance check and inflicts the worst degree automatically.",
+                    "Added Effect: Adds a secondary effect (such as Affliction, Dazzle, or Weaken) at effective Rank 0 (base DC 10, or DC 15 for Damage), resisted separately.",
+                    "Alternate Effect: Converts the attack into an Alternate Effect (like a Power Stunt), without suffering fatigue."
                 ]
             },
             {
-                "title": "Damaging Objects & Structures",
-                "subtitle": "2 degrees = Broken, 3+ degrees = Destroyed",
-                "icon": "smash",
-                "type": "Damage",
-                "requirement": "Target must be an inanimate object. Objects lack Stamina and are defenseless by definition.",
-                "reference": "Hero's Handbook, p. 245",
-                "bullets": [
-                    "Objects are defenseless: attackers can use routine checks or roll normally for an automatic critical hit (+5 effect DC).",
-                    "Dazed and staggered conditions have no effect on inanimate objects, since they do not take actions (constructs are affected normally).",
-                    "Two degrees of failure on Toughness check: Object is Broken (punctured, holed, or cracked).",
-                    "Three or more degrees of failure: Object is Destroyed (shattered, demolished, or smashed to pieces).",
-                    "Thickness modifier: Listed material toughness is for 1 inch thickness. Each doubling adds +1 Toughness; each halving subtracts -1."
+                title: "Damaging Objects",
+                type: "Rule",
+                mechanicTag: "2 deg Broken / 3+ deg Destroyed",
+                subtitle: "Defenseless targets; thickness adds +1 Toughness per doubling",
+                requirement: "Inanimate objects lack Stamina and are Defenseless; Dazed and Staggered do not affect them (Constructs take conditions normally).",
+                reference: "SRD: Action & Adventure (Damaging Objects)",
+                bullets: [
+                    "Attackers can use routine checks against unattended objects or roll normally for an automatic Critical Hit (+5 effect DC).",
+                    "Two degrees of failure on Toughness: Broken (punctured, disabled). Three or more degrees: Destroyed (shattered).",
+                    "Listed Material Toughness assumes ~{1 inch|2.5 cm} thickness: add +1 Toughness per doubling of thickness, or -1 per halving.",
+                    "Devices have base Toughness equal to total Character Points in the device divided by 5 (round down, minimum 1)."
                 ]
             },
             {
-                "title": "Recovery from Damage",
-                "subtitle": "Living targets recover 1 damage condition per minute of rest",
-                "icon": "recover",
-                "type": "Damage",
-                "reference": "Hero's Handbook, p. 245",
-                "bullets": [
-                    "Living targets remove one damage condition per minute of rest, working backwards from their worst condition.",
-                    "A damaged character recovers from Incapacitated, then Staggered, then Dazed, and finally removes one -1 Toughness penalty per minute until fully healed.",
-                    "Healing and Regeneration effects accelerate this timeline significantly.",
-                    "Objects do not recover automatically and must be repaired using the Technology skill."
+                title: "Recovery from Damage",
+                type: "Rule",
+                mechanicTag: "1 condition / minute of rest",
+                subtitle: "Living targets clear 1 damage condition per minute, worst first",
+                reference: "SRD: Action & Adventure (Recovery)",
+                bullets: [
+                    "Living characters remove one damage condition per minute of rest, starting from the worst condition (Incapacitated, then Staggered, then Dazed, then one -1 Toughness penalty per minute).",
+                    "Healing and Regeneration effects accelerate recovery.",
+                    "Inanimate objects do not heal naturally and must be repaired with the Technology skill."
                 ]
             }
         ]
     },
     {
-        "id": "heropoints",
-        "title": "Hero Points",
-        "limit": "Finite reserve",
-        "subtitle": "Spend Hero Points earned from Complications for guaranteed rerolls, scene edits, and inspiration without physical strain.",
-        "color": "#eab308",
-        "items": [
+        id: "victory-points",
+        group: "heroic",
+        layout: "metacurrency-pair",
+        title: "Victory Points",
+        limit: "Start with 1 / session",
+        subtitle: "Finite narrative reserve earned from Complications and heroic play. Unspent points reset each adventure. Spending a Victory Point is a Reaction taking no time.",
+        items: [
             {
-                "title": "Improve Roll / Reroll",
-                "subtitle": "Reroll d20 (add +10 if result is 1-10)",
-                "icon": "reroll",
-                "type": "Hero Point",
-                "requirement": "Reaction, takes no time. Must be spent before the GM announces the outcome of the roll.",
-                "reference": "Hero's Handbook, p. 24",
-                "bullets": [
-                    "Reroll any d20 check you make and take the better of the two rolls.",
-                    "If the second roll is 1 through 10, add +10 to the die result, ensuring a final roll between 11 and 20.",
-                    "Cannot be spent on rolls made by the GM or other players without the Luck Control power."
+                title: "Edit Scene",
+                type: "Reaction (GM approval)",
+                mechanicTag: "Add or adjust scene detail",
+                subtitle: "Introduce a helpful environmental or narrative detail",
+                requirement: "Cannot undo events that already happened or erase existing damage or power effects.",
+                reference: "SRD: Victory Points (Edit Scene)",
+                bullets: [
+                    "Add a plausible detail to the scene (such as nearby lab chemicals, an accessible power conduit, or a fire hydrant) with GM approval."
                 ]
             },
             {
-                "title": "Edit Scene",
-                "subtitle": "Add convenient narrative details or environmental elements",
-                "icon": "edit-scene",
-                "type": "Hero Point",
-                "requirement": "Reaction, requires GM approval. Cannot undo past events or wipe out damage.",
-                "reference": "Hero's Handbook, p. 24",
-                "bullets": [
-                    "Introduce a helpful detail into the narrative (e.g. finding a convenient fire extinguisher, discovering a loose access grate, or recalling a key villain contact).",
-                    "The GM has final approval over scene edits to ensure balance and story integrity."
+                title: "Heroic Feat",
+                type: "Reaction",
+                mechanicTag: "1 rank of Advantage (1 round)",
+                subtitle: "Temporarily gain 1 rank of an Advantage until end of next turn",
+                requirement: "Must meet all prerequisites; cannot select Fortune advantages (such as Luck).",
+                reference: "SRD: Victory Points (Heroic Feat)",
+                bullets: [
+                    "Gain the benefit of 1 rank of any non-Fortune advantage you do not already possess until the end of your next turn."
                 ]
             },
             {
-                "title": "Counter Fatigue / Recover",
-                "subtitle": "Instantly clear Dazed, Fatigued, or Stunned conditions",
-                "icon": "counter-fatigue",
-                "type": "Hero Point",
-                "requirement": "Reaction, takes no time.",
-                "reference": "Hero's Handbook, p. 25",
-                "bullets": [
-                    "Immediately remove a Dazed, Fatigued, or Stunned condition without taking an action.",
-                    "Allows you to use Extra Effort without suffering any fatigue when spent at the start of your following turn.",
-                    "Can convert an Exhausted condition into a Fatigued condition."
+                title: "Improve Roll",
+                type: "Reaction",
+                mechanicTag: "Reroll (1-10 adds +10)",
+                subtitle: "Reroll any die you roll; minimum effective die result is 11",
+                requirement: "Must be spent before the GM announces the outcome. Cannot apply to GM or other players' rolls without Luck Control.",
+                reference: "SRD: Victory Points (Improve Roll)",
+                bullets: [
+                    "Reroll any d20 check you make and keep the better of the two rolls.",
+                    "If the second die shows 1 through 10, add +10 to the die (guaranteeing a die result between 11 and 20)."
                 ]
             },
             {
-                "title": "Instant Counter",
-                "subtitle": "Attempt to counter an incoming power as an immediate reaction",
-                "icon": "countering",
-                "type": "Hero Point",
-                "requirement": "Reaction, requires an appropriate opposing power.",
-                "reference": "Hero's Handbook, p. 25",
-                "bullets": [
-                    "Spend 1 Hero Point to attempt to counter an effect used against you as an immediate reaction, without needing a readied action.",
-                    "Make an opposed power check against the incoming effect rank; success nullifies the attack completely."
+                title: "Inspiration",
+                type: "Reaction",
+                mechanicTag: "Hint or clue from GM",
+                subtitle: "Receive a significant hint, clue, or tactical deduction from the GM",
+                reference: "SRD: Victory Points (Inspiration)",
+                bullets: [
+                    "Gain a helpful clue to solve a mystery, escape a deathtrap, or uncover a villain's weakness."
                 ]
             },
             {
-                "title": "Heroic Feat",
-                "subtitle": "Gain temporary Advantage for 1 round",
-                "icon": "heroic-feat",
-                "type": "Hero Point",
-                "requirement": "Reaction. You must meet all prerequisites for the chosen Advantage (cannot choose Fortune advantages).",
-                "reference": "Hero's Handbook, p. 24",
-                "bullets": [
-                    "Gain the full benefits of 1 rank of any Advantage you do not already possess until the end of your next turn.",
-                    "Must meet all prerequisites of the advantage. Fortune advantages (such as Luck) cannot be chosen."
+                title: "Instant Counter",
+                type: "Reaction",
+                mechanicTag: "Counter without Ready",
+                subtitle: "Attempt to counter an effect used against you immediately",
+                requirement: "Requires an effect capable of countering the incoming power.",
+                reference: "SRD: Victory Points (Instant Counter)",
+                bullets: [
+                    "Spend 1 Victory Point to attempt an immediate Countering Effects opposed check as a Reaction, without needing a Readied action."
                 ]
             },
             {
-                "title": "Inspiration",
-                "subtitle": "Receive an actionable clue or flash of insight from GM",
-                "icon": "inspiration",
-                "type": "Hero Point",
-                "requirement": "Reaction, takes no time.",
-                "reference": "Hero's Handbook, p. 25",
-                "bullets": [
-                    "Get sudden inspiration in the form of a hint, deduction, or tactical tip from the GM.",
-                    "Provides vital clues to escape deathtraps, solve mysteries, or expose villain weaknesses."
-                ]
-            },
-            {
-                "title": "Avoid Death",
-                "subtitle": "Automatically stabilize when dying",
-                "icon": "avoid-death",
-                "type": "Hero Point",
-                "requirement": "Reaction when reduced to the Dying condition.",
-                "reference": "Hero's Handbook, p. 25",
-                "bullets": [
-                    "Spend 1 Hero Point when dying to immediately stabilize without rolling a Fortitude check.",
-                    "The character remains Incapacitated but is no longer in danger of immediate death."
+                title: "Recover (Victory Point)",
+                type: "Reaction",
+                mechanicTag: "Clear Dazed/Fatigued/Stunned",
+                subtitle: "Remove Dazed, Fatigued, or Stunned immediately (or Exhausted -> Fatigued)",
+                reference: "SRD: Victory Points (Recover) & Extra Effort",
+                bullets: [
+                    "Immediately remove Dazed, Fatigued, or Stunned without spending an action, or downgrade Exhausted to Fatigued.",
+                    "Spending 1 Victory Point at the start of the turn after using Extra Effort prevents suffering Fatigue."
                 ]
             }
         ]
     },
     {
-        "id": "extra-effort",
-        "title": "Extra Effort",
-        "limit": "1 / turn (Causes fatigue)",
-        "subtitle": "Push beyond superhuman limits for extra actions, power stunts, and rank surges at the cost of fatigue on your next turn.",
-        "color": "#0284c7",
-        "items": [
+        id: "extra-effort",
+        group: "heroic",
+        layout: "metacurrency-pair",
+        title: "Extra Effort",
+        limit: "1 / turn (Causes Fatigue)",
+        subtitle: "Free action on your turn that bypasses Power Level limits. Causes Fatigued at start of next turn (Fatigued -> Exhausted -> Incapacitated) unless cleared with a Victory Point.",
+        items: [
             {
-                "title": "Additional Action",
-                "subtitle": "Gain an additional standard action on your turn",
-                "icon": "extra-action",
-                "type": "Extra Effort",
-                "requirement": "Free action on your turn, limited to once per turn. Causes Fatigue at start of next turn.",
-                "reference": "Hero's Handbook, p. 20",
-                "bullets": [
-                    "Gain an additional standard action during your turn, which can be exchanged for a move or free action as usual.",
-                    "Enables executing two full attacks or two major power activations in a single round."
+                title: "Action",
+                type: "Free (1/turn)",
+                mechanicTag: "+1 Standard Action",
+                subtitle: "Gain an additional standard action on your turn",
+                reference: "SRD: The Basics (Extra Effort)",
+                bullets: [
+                    "Gain an extra Standard action on your current turn (which can be exchanged for a Move or Free action as normal)."
                 ]
             },
             {
-                "title": "Power Stunt",
-                "subtitle": "Acquire a temporary Alternate Effect until end of scene",
-                "icon": "power-stunt",
-                "type": "Extra Effort",
-                "requirement": "Free action. Temporary Alternate Effect cannot exceed base power's point cost.",
-                "reference": "Hero's Handbook, p. 20",
-                "bullets": [
-                    "Temporarily acquire an Alternate Effect power stunt matching your power descriptor until the end of the scene.",
-                    "Allows improvising creative power uses (e.g. creating ice ramps with Cold Control or magnetic shields with Magnetism)."
+                title: "Bonus",
+                type: "Free (1/turn)",
+                mechanicTag: "+2 / +5 or negate -2 / -5",
+                subtitle: "Gain +2 bonus, upgrade +2 to +5, or reduce a -2/-5 penalty",
+                reference: "SRD: The Basics (Extra Effort)",
+                bullets: [
+                    "Perform one check with a +2 circumstance bonus, or improve an existing +2 bonus to a +5 major bonus.",
+                    "Can also negate a -2 circumstance penalty completely, or reduce a -5 major penalty to -2."
                 ]
             },
             {
-                "title": "Power Surge (+1 Rank)",
-                "subtitle": "Increase power rank by +1 for 1 round",
-                "icon": "power-surge",
-                "type": "Extra Effort",
-                "requirement": "Free action. Does not apply to permanent powers.",
-                "reference": "Hero's Handbook, p. 20",
-                "bullets": [
-                    "Increase one of your hero's power ranks by +1 until the start of your next turn.",
-                    "Bypasses standard power level caps for that round due to extraordinary effort."
+                title: "Power",
+                type: "Free (1/turn)",
+                mechanicTag: "+1 Power Rank (1 round)",
+                subtitle: "Increase one power effect by +1 rank until start of next turn",
+                requirement: "Cannot be used to increase Permanent power effects.",
+                reference: "SRD: The Basics (Extra Effort)",
+                bullets: [
+                    "Increases one non-permanent power effect by +1 rank until the start of your next turn, bypassing normal PL limits."
                 ]
             },
             {
-                "title": "Check Bonus (+2 or +5)",
-                "subtitle": "Gain +2 circumstance bonus or improve bonus to +5",
-                "icon": "check-bonus",
-                "type": "Extra Effort",
-                "requirement": "Free action on your turn.",
-                "reference": "Hero's Handbook, p. 20",
-                "bullets": [
-                    "Perform one check with a +2 circumstance bonus, or improve an existing +2 bonus to a major +5 circumstance bonus."
+                title: "Power Stunt",
+                type: "Free (1/turn)",
+                mechanicTag: "Temporary Alternate Effect",
+                subtitle: "Gain a temporary Alternate Effect for the scene or duration",
+                requirement: "Cannot be based on Permanent effects. Cost cannot exceed base power's Character Point cost.",
+                reference: "SRD: The Basics (Extra Effort)",
+                bullets: [
+                    "Temporarily gain and use an Alternate Effect of an existing non-permanent power until the end of the scene or until its duration expires."
                 ]
             },
             {
-                "title": "Resistance Check",
-                "subtitle": "Gain an immediate extra resistance check against ongoing effect",
-                "icon": "resistance-degree",
-                "type": "Extra Effort",
-                "requirement": "Free action. If compelled or controlled, fatigue does not apply until free.",
-                "reference": "Hero's Handbook, p. 20",
-                "bullets": [
-                    "Make an immediate additional resistance check against an ongoing effect (like Affliction or Weaken) in addition to your normal end-of-turn check.",
-                    "If you are currently compelled or controlled, fatigue from extra effort does not affect you until you are free of the effect."
+                title: "Resistance",
+                type: "Free (1/turn)",
+                mechanicTag: "Immediate extra save",
+                subtitle: "Make an immediate additional resistance check against an ongoing effect",
+                reference: "SRD: The Basics (Extra Effort)",
+                bullets: [
+                    "Gain an immediate extra resistance check against an ongoing effect.",
+                    "If you are Compelled or Controlled, Fatigue from Extra Effort does not take effect until you are free of the effect."
                 ]
             },
             {
-                "title": "Speed Surge (+1 Rank)",
-                "subtitle": "Increase Speed rank by +1 for 1 round",
-                "icon": "speed-surge",
-                "type": "Extra Effort",
-                "requirement": "Free action on your turn.",
-                "reference": "Hero's Handbook, p. 20",
-                "bullets": [
-                    "Increase your hero's movement speed rank by +1 until the start of your next turn.",
-                    "Doubles your movement distance for that round."
+                title: "Retry",
+                type: "Free (1/turn)",
+                mechanicTag: "Bypass retry ban",
+                subtitle: "Permit another attempt on an effect that normally forbids retries",
+                reference: "SRD: The Basics (Extra Effort)",
+                bullets: [
+                    "Permits another attempt at an effect that normally disallows retries after a degree of failure; grants no bonus to the check itself."
                 ]
             },
             {
-                "title": "Strength Surge (+1 Rank)",
-                "subtitle": "Increase Strength rank by +1 for 1 round",
-                "icon": "power-attack",
-                "type": "Extra Effort",
-                "requirement": "Free action on your turn.",
-                "reference": "Hero's Handbook, p. 20",
-                "bullets": [
-                    "Increase your hero's Strength rank by +1 until the start of your next turn.",
-                    "Doubles lifting capacity and adds +1 to Strength-based damage."
+                title: "Speed",
+                type: "Free (1/turn)",
+                mechanicTag: "+1 Speed Rank (1 round)",
+                subtitle: "Increase movement speed rank by +1 until start of next turn",
+                reference: "SRD: The Basics (Extra Effort)",
+                bullets: [
+                    "Increases your speed rank by +1 (doubling movement distance) until the start of your next turn."
                 ]
             },
             {
-                "title": "Retry Action",
-                "subtitle": "Retry a check or power that normally forbids retries",
-                "icon": "retry",
-                "type": "Extra Effort",
-                "requirement": "Free action.",
-                "reference": "Hero's Handbook, p. 20",
-                "bullets": [
-                    "Permits another attempt at an action or power check that normally forbids retries upon failure.",
-                    "Merely permits the attempt; grants no additional bonus to the check itself."
+                title: "Strength",
+                type: "Free (1/turn)",
+                mechanicTag: "+1 Strength Rank (1 round)",
+                subtitle: "Increase Strength rank by +1 until start of next turn",
+                reference: "SRD: The Basics (Extra Effort)",
+                bullets: [
+                    "Increases your Strength rank by +1 (doubling lifting capacity and adding +1 to Strength damage) until the start of your next turn."
                 ]
             }
         ]
     },
     {
-        "id": "hazards",
-        "title": "Hazards & Environment",
-        "limit": "Environmental",
-        "subtitle": "Natural dangers, suffocation, extreme temperatures, falling, fires, toxins, and material toughness.",
-        "color": "#f97316",
-        "items": [
+        id: "hazards",
+        group: "world",
+        layout: "hazard-list",
+        title: "Hazards & Environment",
+        limit: "Environmental rules",
+        subtitle: "Natural hazards, temperature exposure, starvation, suffocation, falling, toxins, and material Toughness ranks.",
+        items: [
             {
-                "title": "Suffocation & Drowning",
-                "subtitle": "Hold breath: 10 rounds + 2x Stamina, then Fortitude DC 10 (+1/round)",
-                "icon": "suffocation",
-                "type": "Hazard",
-                "requirement": "Occurs when deprived of breathable air (underwater, gas, vacuum).",
-                "reference": "Hero's Handbook, p. 237",
-                "bullets": [
-                    "A character can hold their breath for 10 rounds (1 minute) plus 2 rounds per rank of Stamina (minimum 1 round).",
-                    "Once breath runs out, make a Fortitude check (DC 10) each round. The DC increases by +1 per previous check.",
-                    "1st failure: Character becomes Exhausted (Hindered and Impaired).",
-                    "2nd failure: Character becomes Incapacitated (Defenseless, Stunned, Unaware).",
-                    "3rd failure: Character becomes Dying and cannot stabilize until air is restored."
+                title: "Heat & Cold",
+                type: "Hazard",
+                mechanicTag: "Fort DC 10 (+1/prev) -> Fatigue",
+                subtitle: "Progressive Fortitude checks at 1 hour, 10 minutes, or 1 minute intervals",
+                reference: "SRD: Action & Adventure (Heat And Cold)",
+                bullets: [
+                    "Checks are made at the end of each exposure interval against Fortitude DC 10 (+1 per previous check): Fatigued -> Exhausted -> Incapacitated -> Dying.",
+                    "Truly intense direct heat or cold (blast furnace, liquid nitrogen) inflicts direct Damage like an attack.",
+                    "Immunity to Environmental Heat or Cold removes the need for these checks."
+                ],
+                inlineTable: {
+                    caption: "Exposure Check Intervals",
+                    headers: ["Severity", "Check Interval", "Examples"],
+                    rows: [
+                        ["Uncomfortable", "Once per hour", "Hot summer day, cold winter day"],
+                        ["Intense", "Once per 10 minutes", "Blazing desert, arctic conditions"],
+                        ["Extreme", "Once per minute", "Volcano edge, arctic winter storm"]
+                    ]
+                }
+            },
+            {
+                title: "Starvation & Thirst",
+                type: "Hazard",
+                mechanicTag: "Water: 1 day / Food: 3 days",
+                subtitle: "Fatigue checks after 1 day without water or 3 days without food",
+                reference: "SRD: Action & Adventure (Starvation And Thirst)",
+                bullets: [
+                    "Without water: After 1 day, make a Fortitude check (DC 10, +1 per previous check) each hour to avoid a level of fatigue.",
+                    "Without food: After 3 days, make a Fortitude check (DC 10, +1 per previous check) each day to avoid fatigue.",
+                    "A character cannot recover from starvation or thirst fatigue until they receive water or food. Immunity to Starvation negates both."
                 ]
             },
             {
-                "title": "Falling Damage",
-                "subtitle": "Damage rank = 4 + 2x distance rank (or feet / 10), max Damage 16",
-                "icon": "falling",
-                "type": "Hazard",
-                "reference": "Hero's Handbook, p. 238",
-                "bullets": [
-                    "Falling characters take Damage rank equal to 4 + twice the distance rank fallen (or distance in feet divided by 10).",
-                    "Terminal velocity caps falling damage at Damage 16 (achieved after falling roughly 200 feet / distance rank 4).",
-                    "Acrobatics DC 15 check reduces effective distance fallen by one rank; each 5 points over DC 15 reduces it by an additional rank.",
-                    "Falling onto a yielding or soft surface reduces damage by 1 to 3 ranks at GM discretion."
+                title: "Suffocation",
+                type: "Hazard",
+                mechanicTag: "10 + 2xSta rds -> Fort DC 10",
+                subtitle: "Hold breath, then Fortitude DC 10 (+1 per prior success); 1st fail = Incapacitated",
+                reference: "SRD: Action & Adventure (Suffocation)",
+                bullets: [
+                    "Hold breath for 10 rounds (1 minute) + 2 rounds per Stamina rank.",
+                    "After that, make a Fortitude check (DC 10) each round; the DC increases by +1 for each previous success.",
+                    "On a failed check, the character becomes Incapacitated immediately. On the following round, the character becomes Dying and cannot stabilize until able to breathe again.",
+                    "Immunity to Suffocation removes the need for air."
                 ]
             },
             {
-                "title": "Extreme Heat & Cold",
-                "subtitle": "Fortitude DC 10 (+1/check) vs. progressive Fatigue",
-                "icon": "extreme-temp",
-                "type": "Hazard",
-                "requirement": "Exposure to severe freezing temperatures or blistering desert heat without environmental protection.",
-                "reference": "Hero's Handbook, p. 238",
-                "bullets": [
-                    "Intense Heat or Cold: Make a Fortitude check (DC 10, +1 per previous check) each hour.",
-                    "Extreme Heat or Cold: Make a Fortitude check (DC 10, +1 per previous check) every 10 minutes.",
-                    "1st failed check: Character becomes Fatigued.",
-                    "2nd failed check: Character becomes Exhausted.",
-                    "3rd failed check: Character becomes Incapacitated; continued exposure causes Dying.",
-                    "Immunity (Environmental Cold/Heat) completely negates temperature hazards."
+                title: "Falling",
+                type: "Hazard",
+                mechanicTag: "Dmg = 4 + 2xDist Rank (max 16)",
+                subtitle: "Damage caps at Rank 16 (Rank 6 / {1,800 ft|550 m}); Acrobatics DC 5 tumbles",
+                reference: "SRD: Action & Adventure (Falling) & Skills (Acrobatics)",
+                bullets: [
+                    "Falling inflicts Damage rank 4 + twice the distance rank fallen, up to a maximum of Damage 16 (at distance Rank 6, {1,800 feet|550 meters}). Falls inflicting Damage 0 or less ({6 feet|1.8 meters} or less) deal no damage. You land Prone.",
+                    "Tumbling: An Acrobatics check (DC 5) reduces falling damage by 1 rank per degree of success; if reduced to 0, you take no damage and roll to your feet as a Free action.",
+                    "Catching a falling person or object: Requires a Dexterity check (DC 5). Subtract your Strength (or Flight/Move Object rank at GM option) from the falling damage rank; both catcher and target resist any remaining damage."
                 ]
             },
             {
-                "title": "Fire & Burns",
-                "subtitle": "Damage 1 to 15 based on heat; Dodge DC 10 to avoid catching fire",
-                "icon": "fire",
-                "type": "Hazard",
-                "reference": "Hero's Handbook, p. 238",
-                "bullets": [
-                    "Exposure damage ranks: Torch / small campfire = Damage 3; Bonfire / flamethrower = Damage 6; Inferno / molten lava = Damage 9 to 15.",
-                    "Catching fire: Targets exposed to flame must make a Dodge check (DC 10) or catch fire.",
-                    "Characters on fire take Damage equal to the fire's rank at the start of each turn. The DC to put out the fire increases by +1 each round.",
-                    "Extinguishing fire: Spend a Move action to roll on the ground (granting a +2 bonus to a DC 10 Dodge check) or jump into water to extinguish instantly."
+                title: "Fire",
+                type: "Hazard",
+                mechanicTag: "Damage 1 (Torch) to 10+ (Napalm/Powers)",
+                subtitle: "Direct fire exposure damage ranks by heat source",
+                reference: "SRD: Action & Adventure (Fire)",
+                bullets: [
+                    "Fire exposure deals Damage based on the heat source rank below, resisted by Toughness (or Immunity to Fire)."
+                ],
+                inlineTable: {
+                    caption: "Sample Fire Ranks",
+                    headers: ["Rank", "Fire Example"],
+                    rows: [
+                        ["1", "Torch"],
+                        ["2", "Campfire"],
+                        ["4", "Blowtorch"],
+                        ["6", "Flamethrower"],
+                        ["8", "Burning jet fuel, napalm"],
+                        ["10+", "Chemical accelerants and fire powers"]
+                    ]
+                }
+            },
+            {
+                title: "Poison",
+                type: "Hazard",
+                mechanicTag: "Fort DC 10 + Rank",
+                subtitle: "Affliction, Damage, or Weaken effects resisted by Fortitude",
+                reference: "SRD: Action & Adventure (Poison)",
+                bullets: [
+                    "Poisons inflict Affliction (such as impaired/disabled or dazed/stunned/incapacitated), Fortitude-resisted Damage, Weaken (such as Weaken Stamina, fatal below -5), or Linked combinations.",
+                    "Sample ranks: Food poisoning (1), Alcohol (2), Pesticides (3), Chloroform (4), Cobra venom (7), Mustard gas (8), Chlorine gas (11), Cyanide (14), Nerve gas (15).",
+                    "A Treatment skill check can grant a bonus on resistance checks against poison; Immunity to Poison blocks all effects."
                 ]
             },
             {
-                "title": "Poison & Toxins",
-                "subtitle": "Fortitude DC 10 + rank vs. Affliction or Weaken traits",
-                "icon": "poison",
-                "type": "Hazard",
-                "reference": "Hero's Handbook, p. 239",
-                "bullets": [
-                    "Methods of exposure: Contact, ingested, inhaled, or injury (delivered via weapon strike).",
-                    "Victims must make an immediate Fortitude check against DC 10 + poison rank.",
-                    "Toxins typically inflict Affliction conditions (Impaired, Disabled, Incapacitated) or Weaken abilities (Stamina or Strength).",
-                    "A Treatment skill check provides a circumstance bonus to the victim's resistance checks."
+                title: "Disease",
+                type: "Hazard",
+                mechanicTag: "Fort DC 10 + Rank",
+                subtitle: "Airborne or contact Affliction / Weaken Stamina resisted by Fortitude",
+                reference: "SRD: Action & Adventure (Disease)",
+                bullets: [
+                    "Exposure requires a Fortitude check against DC 10 + disease rank. Lethal diseases typically link Weaken Stamina (fatal if Stamina drops below -5).",
+                    "Sample ranks: Common colds (1-2), Influenza (3-5), Malaria (4), Typhoid (6), Rabies (7), Smallpox (11), Bubonic plague (12-14), Ebola (15), Super-viruses (16+).",
+                    "Treatment skill checks aid resistance; Immunity to Disease grants complete protection."
                 ]
             },
             {
-                "title": "Disease & Sickness",
-                "subtitle": "Fortitude DC 10 + rank; untreated cases weaken Stamina to death",
-                "icon": "disease",
-                "type": "Hazard",
-                "reference": "Hero's Handbook, p. 239",
-                "bullets": [
-                    "Exposure requires a Fortitude check against DC 10 + disease rank.",
-                    "Infection typically functions as a progressive Affliction linked with Weaken Stamina.",
-                    "If untreated disease reduces Stamina below -5, the character dies.",
-                    "Immunity to Disease provides complete protection; Treatment checks aid patient recovery."
+                title: "Radiation",
+                type: "Hazard",
+                mechanicTag: "Fort DC 10 + Rank (initial + daily)",
+                subtitle: "Weaken Stamina, Fortitude Damage, or narrative Complications",
+                reference: "SRD: Action & Adventure (Radiation)",
+                bullets: [
+                    "Victim makes an initial Fortitude check (DC 10 + radiation rank) and another check each day of exposure. Radiation sickness usually inflicts Weaken Stamina or Fortitude Damage (or temporary power rank loss at GM option).",
+                    "Sample ranks: Lingering irradiation (1), Fallout (2-5), Radioactive materials (4), Deep-space stellar radiation (6), Nuclear reactor (7), Nuclear blast (8).",
+                    "Exotic radiation often serves as a Complication triggering mutations or latent powers."
                 ]
             },
             {
-                "title": "Radiation Exposure",
-                "subtitle": "Fortitude DC 10 + rank daily; Weaken Stamina and mutations",
-                "icon": "radiation",
-                "type": "Hazard",
-                "reference": "Hero's Handbook, p. 239",
-                "bullets": [
-                    "Victims make an initial Fortitude check against DC 10 + radiation rank, and an additional check each day of exposure.",
-                    "Radiation functions as a Weaken Stamina effect or Damage resisted by Fortitude.",
-                    "In superhero stories, exotic radiation frequently triggers mutations, power alterations, or complications."
+                title: "Vacuum of Space",
+                type: "Hazard",
+                mechanicTag: "Fort DC 20 bends / DC 15 breath",
+                subtitle: "Aeroembolism on round 3, lung-damaging breath hold, and stellar radiation",
+                reference: "SRD: Action & Adventure (Vacuum)",
+                bullets: [
+                    "Aeroembolism (the bends): Starting round 3 in vacuum, make a Fortitude check (DC 20) each round. Failure inflicts Stunned until pressurized; 2+ degrees of failure inflicts Incapacitated.",
+                    "Holding breath: Make a Fortitude check (DC 15, +1 per round) every round; even on a success, lose 1 Stamina rank from lung pressure. Failing (or stopping holding breath) causes Incapacitated next round, then Dying the round after (cannot stabilize without air).",
+                    "Deep space also exposes unprotected characters to unfiltered stellar radiation (Rank 6+). Survival requires Immunity to Suffocation, Vacuum, and Radiation."
                 ]
             },
             {
-                "title": "Vacuum of Space",
-                "subtitle": "Fortitude DC 20 (decompression) and DC 15+ (suffocation & lung rupture)",
-                "icon": "vacuum",
-                "type": "Hazard",
-                "reference": "Hero's Handbook, p. 240",
-                "bullets": [
-                    "Aeroembolism: On the 3rd round of vacuum exposure, make a Fortitude check (DC 20) each round. Failure causes excruciating decompression sickness (Stunned; 2+ degrees failure causes Incapacitated).",
-                    "Suffocation: Holding one's breath in vacuum ruptures lungs: make a Fortitude check (DC 15, +1/round); success causes 1 rank loss of Stamina; failure causes Incapacitated next round, then Dying.",
-                    "Unfiltered cosmic radiation bombards characters trapped in deep space without protective suits.",
-                    "Immunity to suffocation, vacuum, and radiation is required for unprotected deep space survival."
+                title: "Light & Darkness",
+                type: "Hazard",
+                mechanicTag: "Concealment (-2 / -5)",
+                subtitle: "Poor lighting grants Partial or Total Concealment",
+                reference: "SRD: Action & Adventure (Light And Darkness)",
+                bullets: [
+                    "Poorly lit areas provide Partial Concealment (-2 attack penalty); pitch darkness provides Total Concealment (-5 attack penalty).",
+                    "Counters Concealment (Darkness) or Darkvision ignores darkness penalties."
                 ]
             },
             {
-                "title": "Light & Darkness",
-                "subtitle": "Total concealment in darkness; darkvision and infravision rules",
-                "icon": "light-darkness",
-                "type": "Hazard",
-                "reference": "Hero's Handbook, p. 237",
-                "bullets": [
-                    "Dim Light: Imposes partial concealment (-2 penalty to attack checks).",
-                    "Total Darkness: Imposes total concealment (-5 penalty to attack checks, foes are visually unaware).",
-                    "Darkvision allows normal sight in total darkness; Infravision perceives thermal patterns in absence of light."
+                title: "Material Toughness",
+                type: "Reference",
+                mechanicTag: "Paper 0 to Super-alloys 20+",
+                subtitle: "Base Toughness for ~{1 inch|2.5 cm} thickness (+1 per doubling, -1 per halving)",
+                reference: "SRD: Action & Adventure (Damaging Objects)",
+                bullets: [
+                    "Listed ranks represent roughly {1 inch|2.5 cm} thickness. Apply +1 Toughness per doubling of thickness, or -1 per halving (for example, {1 foot|30 cm} of stone is Toughness 8)."
+                ],
+                inlineTable: {
+                    caption: "Table: Material Toughness (~{1 inch|2.5 cm})",
+                    headers: ["Material", "Toughness"],
+                    rows: [
+                        ["Paper / Soil", "0"],
+                        ["Glass / Ice / Rope", "1"],
+                        ["Wood", "3"],
+                        ["Stone", "5"],
+                        ["Iron", "7"],
+                        ["Reinforced Concrete", "8"],
+                        ["Steel", "9"],
+                        ["Titanium", "15"],
+                        ["Super-alloys", "20+"]
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        id: "equipment",
+        group: "world",
+        layout: "gear-list",
+        title: "Equipment & Gear",
+        limit: "1 Character Pt = 5 EP",
+        subtitle: "Mundane adventuring gear purchased with Equipment Points (EP), weapon modifiers, repairs, and vehicles/installations.",
+        items: [
+            {
+                title: "Equipment vs. Devices",
+                type: "Core Distinction",
+                mechanicTag: "1 CP = 5 EP (mundane gear)",
+                subtitle: "Mundane real-world gear vs. Removable super-powers",
+                reference: "SRD: Gadgets & Gear (Devices & Equipment)",
+                bullets: [
+                    "Equipment is mundane, real-world gear bought with Equipment Points (1 rank of Equipment advantage = 5 EP). Only adventuring gear needs EP; everyday clothes, phones, or cars are background color.",
+                    "Equipment bonuses do not stack with other bonuses (except Strength-based melee/thrown weapons), and Equipment cannot use Extra Effort for Power Stunts (spend a Victory Point instead).",
+                    "Ammo, fuel, and batteries are assumed unlimited and maintained between scenes unless the GM declares a Complication. Equipment can be lost, taken, or broken with impunity.",
+                    "Devices are powers with the Removable flaw bought with Character Points; if lost or destroyed, they are replaced over time or their points reallocated."
                 ]
             },
             {
-                "title": "Material Toughness",
-                "subtitle": "Paper (0) to Titanium (15) and Super-alloys (20+)",
-                "icon": "materials",
-                "type": "Hazard",
-                "reference": "Hero's Handbook, p. 245",
-                "bullets": [
-                    "Paper / Glass: Toughness 0 to 1.",
-                    "Wood / Ice: Toughness 3.",
-                    "Stone / Brick: Toughness 5.",
-                    "Iron / Steel: Toughness 8 to 10.",
-                    "Titanium / Reinforced Armor: Toughness 12 to 15.",
-                    "Super-heavy alloys / Force fields: Toughness 16 to 20+.",
-                    "Ranks represent roughly 1 inch of material. Each doubling of thickness adds +1 Toughness."
+                title: "Weapon Traits & Modifiers",
+                type: "Traits",
+                mechanicTag: "Improved Critical / Accurate / Reach",
+                subtitle: "Common mechanical modifiers found on weapons and gear",
+                reference: "SRD: Gadgets & Gear (Weapons) & Powers (Modifiers)",
+                bullets: [
+                    "Improved Critical: Expands critical threat range by 1 per rank (e.g., 19-20) at 1 flat point per rank (still only auto-hits on natural 20).",
+                    "Accurate: Grants +2 bonus on attack checks per rank (1 flat point per rank, subject to PL caps).",
+                    "Reach: Extends close combat reach by {5 feet|1.5 meters} per rank (1 flat point per rank).",
+                    "Penetrating: Overcomes Impervious Resistance up to the Penetrating rank (1 flat point per rank).",
+                    "Subtle: Rank 1 requires DC 20 Perception to detect (1 flat pt); Rank 2 is undetectable by normal senses (2 flat pts).",
+                    "Multiattack: Allows hitting multiple targets in an arc or focusing on one target for +2 (2 degrees) or +5 (3+ degrees) effect (+1 cost per rank)."
+                ]
+            },
+            {
+                title: "Strength-Based & Throwing Rules",
+                type: "Formula",
+                mechanicTag: "Dist Rank = Str - Mass",
+                subtitle: "Adding Strength to melee/thrown damage and calculating throw range",
+                reference: "SRD: Ranks and Measures & Gadgets & Gear (Weapons)",
+                bullets: [
+                    "Throwing Distance Rank = Strength Rank - Object Mass Rank. If Strength equals Mass, you can throw the object Distance Rank 0 ({30 feet|9 meters}).",
+                    "Strength-based weapons (melee and thrown weapons except very light items like shuriken) add your Strength rank to the weapon's Damage rank, subject to PL limits.",
+                    "Mundane melee weapons break when wielded if you exert Strength greater than the weapon's Toughness (typically 4 for wooden weapons, 7-8 for metal weapons)."
+                ]
+            },
+            {
+                title: "Damaging, Repairing & Jury-Rigging",
+                type: "Maintenance",
+                mechanicTag: "Repair: Build DC - 5 / Jury-Rig: -10",
+                subtitle: "Damage penalties on gear and Technology skill repair DCs",
+                reference: "SRD: Gadgets & Gear & Skills (Technology)",
+                bullets: [
+                    "Damaged equipment loses 1 Feature or suffers a -1 circumstance penalty on checks involving it each time it is damaged until repaired.",
+                    "Repairing: Technology check at Build DC - 5 and Time Rank - 2 (Simple: DC 10 / 30 min; Moderate: DC 15 / 2 hrs; Complex: DC 20 / 8 hrs; Advanced: DC 25 / 1 day). Take -5 to reduce Time Rank by 1.",
+                    "Jury-Rigging: Temporary repair as a Standard action at Build DC - 10; fixes a single issue until the end of the scene (cannot be jury-rigged again until fully repaired)."
+                ]
+            },
+            {
+                title: "Vehicles & Installations",
+                type: "Shared EP",
+                mechanicTag: "Team can pool EP for HQ",
+                subtitle: "Customizing mobile vehicles and permanent headquarters with EP",
+                reference: "SRD: Gadgets & Gear (Vehicles & Installations)",
+                bullets: [
+                    "Vehicles are purchased with EP based on Size (Medium to Awesome), Strength, Speed, Toughness, Defense, Features, and Powers.",
+                    "Installations (headquarters/lairs) are permanent fixed structures priced by Size (1 EP/category from Small), Toughness (1 EP per +2 over base 6), Features (1 EP each), and Powers.",
+                    "Teams can share an Installation by pooling Equipment ranks from each member. Both vehicles and installations are subject to series Power Level caps."
                 ]
             }
         ]
     },
     {
-        "id": "equipment",
-        "title": "Equipment & Gear",
-        "limit": "EP Budget",
-        "subtitle": "Mundane technology, ranged weapon distances, throwing calculations, weapon qualities, and maintenance.",
-        "color": "#6366f1",
-        "items": [
-            {
-                "title": "Equipment vs. Devices",
-                "subtitle": "Mundane technology vs. Removable powers",
-                "icon": "device-vs-equip",
-                "type": "Rule",
-                "reference": "Hero's Handbook, p. 208",
-                "bullets": [
-                    "Equipment consists of mundane gear purchased with Equipment Points (5 EP per 1 Power Point).",
-                    "Equipment is subject to real-world limitations: limited ammo, breakdown, dead batteries, and GM fiat complications.",
-                    "Devices are superhero powers with the Removable or Easily Removable flaw. Devices cannot be permanently lost or broken without hero point compensation."
-                ]
-            },
-            {
-                "title": "Ranged Attack Ranges",
-                "subtitle": "Short (Rank x 25 ft) / Medium (-2) / Long (-5)",
-                "icon": "ranged-range",
-                "type": "Formula",
-                "reference": "Hero's Handbook, p. 251",
-                "bullets": [
-                    "Short Range: Up to weapon rank x 25 feet (no attack penalty).",
-                    "Medium Range: Up to weapon rank x 50 feet (-2 circumstance penalty to attack checks).",
-                    "Long Range: Up to weapon rank x 100 feet (-5 circumstance penalty to attack checks).",
-                    "Maximum Range: Targets beyond Long Range cannot be targeted with ranged attacks."
-                ]
-            },
-            {
-                "title": "Throwing Distance",
-                "subtitle": "Distance Rank = Strength Rank - Mass Rank",
-                "icon": "throwing-range",
-                "type": "Formula",
-                "reference": "Hero's Handbook, p. 248",
-                "bullets": [
-                    "Calculate throwing distance using the formula: Distance Rank = Strength Rank - Mass Rank of object.",
-                    "If Strength equals Mass, you can throw the object up to distance rank 0 (30 feet / 9 meters).",
-                    "If Strength exceeds Mass, distance increases by +1 rank per point of difference.",
-                    "Throwing an object as a weapon deals damage equal to your Strength rank or the object's Toughness rank, whichever is lower."
-                ]
-            },
-            {
-                "title": "Strength-Based Damage",
-                "subtitle": "Add Strength rank to weapon Damage rank",
-                "icon": "power-attack",
-                "type": "Rule",
-                "reference": "Hero's Handbook, p. 210",
-                "bullets": [
-                    "Melee weapons with the Strength-based modifier add the wielder's Strength rank to the weapon's base Damage rank.",
-                    "Total damage rank cannot exceed the series Power Level attack and damage limits.",
-                    "If an effect is Strength-based, any modifiers applied to the damage apply to your effective Strength damage as well."
-                ]
-            },
-            {
-                "title": "Equipment Points (EP)",
-                "subtitle": "1 Power Point = 5 Equipment Points",
-                "icon": "equip-points",
-                "type": "Economy",
-                "reference": "Hero's Handbook, p. 208",
-                "bullets": [
-                    "Each rank of the Equipment advantage grants 5 Equipment Points (EP).",
-                    "Equipment Points are spent to purchase weapons, protective armor, vehicles, commlinks, and headquarters.",
-                    "Equipment can be reconfigured between adventures with GM approval to reflect mission preparation."
-                ]
-            },
-            {
-                "title": "Damaging & Repairing Gear",
-                "subtitle": "Toughness checks and Technology repairs",
-                "icon": "damage-equip",
-                "type": "Rule",
-                "reference": "Hero's Handbook, p. 245",
-                "bullets": [
-                    "Equipment has Toughness based on its material. Held items can be attacked using the Smash standard action.",
-                    "Two degrees of failure on a Toughness check breaks the gear; three or more degrees destroys it.",
-                    "Damaged equipment can be repaired with a Technology skill check (DC 15 to 25 based on complexity)."
-                ]
-            },
-            {
-                "title": "Weapon Qualities",
-                "subtitle": "Accurate, Dangerous, Reach, Penetrating, Subtle",
-                "icon": "weapon-qualities",
-                "type": "Traits",
-                "reference": "Hero's Handbook, p. 210",
-                "bullets": [
-                    "Accurate: Grants a +2 bonus to attack checks with the weapon per rank.",
-                    "Dangerous: Increases critical threat range by 1 per rank (e.g. Dangerous 1 scores critical hits on 19-20).",
-                    "Reach: Extends close combat reach by 5 feet per rank.",
-                    "Penetrating: Bypasses Impervious defense up to the Penetrating rank.",
-                    "Subtle: Weapon or attack is difficult to notice (DC 20 Perception check or undetectable)."
-                ]
-            },
-            {
-                "title": "Vehicles & Headquarters",
-                "subtitle": "Purchased and customized with Equipment Points (EP)",
-                "icon": "vehicles-hq",
-                "type": "Rule",
-                "reference": "Hero's Handbook, p. 220",
-                "bullets": [
-                    "Vehicles are purchased with EP based on Size, Strength, Speed, Defense, and Toughness.",
-                    "Headquarters are built using EP based on Size, Toughness, and Features (e.g. computer systems, defense turrets, holding cells, medical labs).",
-                    "Teams can pool Equipment Points together to purchase shared headquarters and vehicles."
-                ]
-            }
-        ]
-    },
-    {
-        "id": "ranks",
-        "title": "Measurements Table (Ranks)",
-        "limit": "Universal Benchmark",
-        "subtitle": "The universal benchmark of M&M 3e: Each +1 rank doubles the value. Standard benchmark: Rank 0 = 6 seconds / 9 meters / 25 kg / 120 liters.",
-        "subtitles": {
-            "metric": "The universal benchmark of M&M 3e: Each +1 rank doubles the value. Standard benchmark: Rank 0 = 6 seconds / 9 meters / 25 kg / 120 liters.",
-            "imperial": "The universal benchmark of M&M 3e: Each +1 rank doubles the value. Standard benchmark: Rank 0 = 6 seconds / 30 feet / 50 lbs / 4 cubic feet."
+        id: "ranks",
+        group: "world",
+        layout: "measurements",
+        title: "Ranks & Measures",
+        limit: "Rank -5 to 30",
+        subtitle: "Universal doubling scale: each +1 rank doubles the measure. Rank 0 = {50 lbs|25 kg} / 6 seconds / {30 feet|9 meters} / {1 cft.|28 L}.",
+        subtitles: {
+            imperial: "Official MM3e SRD Imperial table (Rank -5 to 30). Each +1 rank doubles the measure; pick the next highest rank for intermediate values.",
+            metric: "Approximate metric conversion of the official MM3e SRD Imperial table (Rank -5 to 30). Each +1 rank doubles the measure."
         },
-        "color": "#006fb8",
-        "type": "table",
-        "formulas": [
-            {
-                "label": "Distance",
-                "formula": "Distance Rank = Speed Rank + Time Rank"
-            },
-            {
-                "label": "Time",
-                "formula": "Time Rank = Distance Rank - Speed Rank"
-            },
-            {
-                "label": "Throwing",
-                "formula": "Distance Rank = Strength Rank - Mass Rank"
-            }
+        formulas: [
+            { label: "Distance", formula: "Distance Rank = Speed Rank + Time Rank" },
+            { label: "Time", formula: "Time Rank = Distance Rank - Speed Rank" },
+            { label: "Throwing", formula: "Distance Rank = Strength Rank - Mass Rank" }
         ],
-        "tables": {
-            "metric": [
-                {
-                    "rank": "-5",
-                    "time": "1/8 second",
-                    "distance": "15 cm",
-                    "mass": "750 g",
-                    "volume": "4 liters"
-                },
-                {
-                    "rank": "-4",
-                    "time": "1/4 second",
-                    "distance": "30 cm",
-                    "mass": "1.5 kg",
-                    "volume": "8 liters"
-                },
-                {
-                    "rank": "-3",
-                    "time": "1/2 second",
-                    "distance": "60 cm",
-                    "mass": "3 kg",
-                    "volume": "15 liters"
-                },
-                {
-                    "rank": "-2",
-                    "time": "1 second",
-                    "distance": "1.2 m",
-                    "mass": "6 kg",
-                    "volume": "30 liters"
-                },
-                {
-                    "rank": "-1",
-                    "time": "3 seconds",
-                    "distance": "4.5 m",
-                    "mass": "12 kg",
-                    "volume": "60 liters"
-                },
-                {
-                    "rank": "0",
-                    "time": "6 seconds (1 round)",
-                    "distance": "9 meters",
-                    "mass": "25 kg",
-                    "volume": "120 liters"
-                },
-                {
-                    "rank": "1",
-                    "time": "12 seconds",
-                    "distance": "18 meters",
-                    "mass": "50 kg",
-                    "volume": "250 liters"
-                },
-                {
-                    "rank": "2",
-                    "time": "24 seconds",
-                    "distance": "36 meters",
-                    "mass": "100 kg",
-                    "volume": "500 liters"
-                },
-                {
-                    "rank": "3",
-                    "time": "1 minute",
-                    "distance": "75 meters",
-                    "mass": "200 kg",
-                    "volume": "1 m³"
-                },
-                {
-                    "rank": "4",
-                    "time": "2 minutes",
-                    "distance": "150 meters",
-                    "mass": "400 kg",
-                    "volume": "2 m³"
-                },
-                {
-                    "rank": "5",
-                    "time": "4 minutes",
-                    "distance": "300 meters",
-                    "mass": "800 kg",
-                    "volume": "4 m³"
-                },
-                {
-                    "rank": "6",
-                    "time": "8 minutes",
-                    "distance": "600 meters",
-                    "mass": "1.6 tonnes",
-                    "volume": "8 m³"
-                },
-                {
-                    "rank": "7",
-                    "time": "15 minutes",
-                    "distance": "1.2 km",
-                    "mass": "3.2 tonnes",
-                    "volume": "15 m³"
-                },
-                {
-                    "rank": "8",
-                    "time": "30 minutes",
-                    "distance": "2.5 km",
-                    "mass": "6 tonnes",
-                    "volume": "30 m³"
-                },
-                {
-                    "rank": "9",
-                    "time": "1 hour",
-                    "distance": "5 km",
-                    "mass": "12 tonnes",
-                    "volume": "60 m³"
-                },
-                {
-                    "rank": "10",
-                    "time": "2 hours",
-                    "distance": "10 km",
-                    "mass": "25 tonnes",
-                    "volume": "125 m³"
-                },
-                {
-                    "rank": "11",
-                    "time": "4 hours",
-                    "distance": "20 km",
-                    "mass": "50 tonnes",
-                    "volume": "250 m³"
-                },
-                {
-                    "rank": "12",
-                    "time": "8 hours",
-                    "distance": "40 km",
-                    "mass": "100 tonnes",
-                    "volume": "500 m³"
-                },
-                {
-                    "rank": "13",
-                    "time": "16 hours",
-                    "distance": "80 km",
-                    "mass": "200 tonnes",
-                    "volume": "1,000 m³"
-                },
-                {
-                    "rank": "14",
-                    "time": "1 day (24 hours)",
-                    "distance": "160 km",
-                    "mass": "400 tonnes",
-                    "volume": "2,000 m³"
-                },
-                {
-                    "rank": "15",
-                    "time": "2 days",
-                    "distance": "320 km",
-                    "mass": "800 tonnes",
-                    "volume": "4,000 m³"
-                },
-                {
-                    "rank": "16",
-                    "time": "4 days",
-                    "distance": "650 km",
-                    "mass": "1,600 tonnes",
-                    "volume": "8,000 m³"
-                },
-                {
-                    "rank": "17",
-                    "time": "1 week",
-                    "distance": "1,300 km",
-                    "mass": "3,200 tonnes",
-                    "volume": "15,000 m³"
-                },
-                {
-                    "rank": "18",
-                    "time": "2 weeks",
-                    "distance": "2,500 km",
-                    "mass": "6,000 tonnes",
-                    "volume": "30,000 m³"
-                },
-                {
-                    "rank": "19",
-                    "time": "1 month",
-                    "distance": "5,000 km",
-                    "mass": "12,000 tonnes",
-                    "volume": "60,000 m³"
-                },
-                {
-                    "rank": "20",
-                    "time": "2 months",
-                    "distance": "10,000 km",
-                    "mass": "25,000 tonnes",
-                    "volume": "125,000 m³"
-                }
+        tables: {
+            imperial: [
+                { rank: "-5", mass: "1.5 lb.", time: "1/8 second", distance: "6 inches", volume: "1/32 cft." },
+                { rank: "-4", mass: "3 lbs.", time: "1/4 second", distance: "1 foot", volume: "1/16 cft." },
+                { rank: "-3", mass: "6 lbs.", time: "1/2 second", distance: "3 feet", volume: "1/8 cft." },
+                { rank: "-2", mass: "12 lbs.", time: "1 second", distance: "6 feet", volume: "1/4 cft." },
+                { rank: "-1", mass: "25 lbs.", time: "3 seconds", distance: "15 feet", volume: "1/2 cft." },
+                { rank: "0", mass: "50 lbs.", time: "6 seconds", distance: "30 feet", volume: "1 cft." },
+                { rank: "1", mass: "100 lbs.", time: "12 seconds", distance: "60 feet", volume: "2 cft." },
+                { rank: "2", mass: "200 lbs.", time: "30 seconds", distance: "120 feet", volume: "4 cft." },
+                { rank: "3", mass: "400 lbs.", time: "1 minute", distance: "250 feet", volume: "8 cft." },
+                { rank: "4", mass: "800 lbs.", time: "2 minutes", distance: "500 feet", volume: "15 cft." },
+                { rank: "5", mass: "1,600 lbs.", time: "4 minutes", distance: "900 feet", volume: "30 cft." },
+                { rank: "6", mass: "3,200 lbs.", time: "8 minutes", distance: "1,800 feet", volume: "60 cft." },
+                { rank: "7", mass: "3 tons", time: "15 minutes", distance: "1/2 mile", volume: "125 cft." },
+                { rank: "8", mass: "6 tons", time: "30 minutes", distance: "1 mile", volume: "250 cft." },
+                { rank: "9", mass: "12 tons", time: "1 hour", distance: "2 miles", volume: "500 cft." },
+                { rank: "10", mass: "25 tons", time: "2 hours", distance: "4 miles", volume: "1,000 cft." },
+                { rank: "11", mass: "50 tons", time: "4 hours", distance: "8 miles", volume: "2,000 cft." },
+                { rank: "12", mass: "100 tons", time: "8 hours", distance: "16 miles", volume: "4,000 cft." },
+                { rank: "13", mass: "200 tons", time: "16 hours", distance: "30 miles", volume: "8,000 cft." },
+                { rank: "14", mass: "400 tons", time: "1 day", distance: "60 miles", volume: "15,000 cft." },
+                { rank: "15", mass: "800 tons", time: "2 days", distance: "120 miles", volume: "32,000 cft." },
+                { rank: "16", mass: "1,600 tons", time: "4 days", distance: "250 miles", volume: "65,000 cft." },
+                { rank: "17", mass: "3.2 ktons", time: "1 week", distance: "500 miles", volume: "125,000 cft." },
+                { rank: "18", mass: "6 ktons", time: "2 weeks", distance: "1,000 miles", volume: "250,000 cft." },
+                { rank: "19", mass: "12 ktons", time: "1 month", distance: "2,000 miles", volume: "500,000 cft." },
+                { rank: "20", mass: "25 ktons", time: "2 months", distance: "4,000 miles", volume: "1 million cft." },
+                { rank: "21", mass: "50 ktons", time: "4 months", distance: "8,000 miles", volume: "2 million cft." },
+                { rank: "22", mass: "100 ktons", time: "8 months", distance: "16,000 miles", volume: "4 million cft." },
+                { rank: "23", mass: "200 ktons", time: "1.5 years", distance: "32,000 miles", volume: "8 million cft." },
+                { rank: "24", mass: "400 ktons", time: "3 years", distance: "64,000 miles", volume: "15 million cft." },
+                { rank: "25", mass: "800 ktons", time: "6 years", distance: "125,000 miles", volume: "32 million cft." },
+                { rank: "26", mass: "1,600 ktons", time: "12 years", distance: "250,000 miles", volume: "65 million cft." },
+                { rank: "27", mass: "3,200 ktons", time: "25 years", distance: "500,000 miles", volume: "125 million cft." },
+                { rank: "28", mass: "6,400 ktons", time: "50 years", distance: "1 million miles", volume: "250 million cft." },
+                { rank: "29", mass: "12,500 ktons", time: "100 years", distance: "2 million miles", volume: "500 million cft." },
+                { rank: "30", mass: "25,000 ktons", time: "200 years", distance: "4 million miles", volume: "1 billion cft." }
             ],
-            "imperial": [
-                {
-                    "rank": "-5",
-                    "time": "1/8 second",
-                    "distance": "6 inches",
-                    "mass": "1.5 lbs",
-                    "volume": "1/8 cft"
-                },
-                {
-                    "rank": "-4",
-                    "time": "1/4 second",
-                    "distance": "1 foot",
-                    "mass": "3 lbs",
-                    "volume": "1/4 cft"
-                },
-                {
-                    "rank": "-3",
-                    "time": "1/2 second",
-                    "distance": "2 feet",
-                    "mass": "6 lbs",
-                    "volume": "1/2 cft"
-                },
-                {
-                    "rank": "-2",
-                    "time": "1 second",
-                    "distance": "4 feet",
-                    "mass": "12 lbs",
-                    "volume": "1 cft"
-                },
-                {
-                    "rank": "-1",
-                    "time": "3 seconds",
-                    "distance": "8 feet",
-                    "mass": "25 lbs",
-                    "volume": "2 cft"
-                },
-                {
-                    "rank": "0",
-                    "time": "6 seconds (1 round)",
-                    "distance": "30 feet",
-                    "mass": "50 lbs",
-                    "volume": "4 cft"
-                },
-                {
-                    "rank": "1",
-                    "time": "12 seconds",
-                    "distance": "60 feet",
-                    "mass": "100 lbs",
-                    "volume": "8 cft"
-                },
-                {
-                    "rank": "2",
-                    "time": "24 seconds",
-                    "distance": "120 feet",
-                    "mass": "200 lbs",
-                    "volume": "15 cft"
-                },
-                {
-                    "rank": "3",
-                    "time": "1 minute",
-                    "distance": "250 feet",
-                    "mass": "400 lbs",
-                    "volume": "30 cft"
-                },
-                {
-                    "rank": "4",
-                    "time": "2 minutes",
-                    "distance": "500 feet",
-                    "mass": "800 lbs",
-                    "volume": "60 cft"
-                },
-                {
-                    "rank": "5",
-                    "time": "4 minutes",
-                    "distance": "900 feet",
-                    "mass": "1,600 lbs",
-                    "volume": "125 cft"
-                },
-                {
-                    "rank": "6",
-                    "time": "8 minutes",
-                    "distance": "1,800 feet",
-                    "mass": "3,200 lbs",
-                    "volume": "250 cft"
-                },
-                {
-                    "rank": "7",
-                    "time": "15 minutes",
-                    "distance": "0.5 mile",
-                    "mass": "3 tons",
-                    "volume": "500 cft"
-                },
-                {
-                    "rank": "8",
-                    "time": "30 minutes",
-                    "distance": "1 mile",
-                    "mass": "6 tons",
-                    "volume": "1,000 cft"
-                },
-                {
-                    "rank": "9",
-                    "time": "1 hour",
-                    "distance": "2 miles",
-                    "mass": "12 tons",
-                    "volume": "2,000 cft"
-                },
-                {
-                    "rank": "10",
-                    "time": "2 hours",
-                    "distance": "4 miles",
-                    "mass": "25 tons",
-                    "volume": "4,000 cft"
-                },
-                {
-                    "rank": "11",
-                    "time": "4 hours",
-                    "distance": "8 miles",
-                    "mass": "50 tons",
-                    "volume": "8,000 cft"
-                },
-                {
-                    "rank": "12",
-                    "time": "8 hours",
-                    "distance": "16 miles",
-                    "mass": "100 tons",
-                    "volume": "15,000 cft"
-                },
-                {
-                    "rank": "13",
-                    "time": "16 hours",
-                    "distance": "30 miles",
-                    "mass": "200 tons",
-                    "volume": "30,000 cft"
-                },
-                {
-                    "rank": "14",
-                    "time": "1 day (24 hours)",
-                    "distance": "60 miles",
-                    "mass": "400 tons",
-                    "volume": "60,000 cft"
-                },
-                {
-                    "rank": "15",
-                    "time": "2 days",
-                    "distance": "120 miles",
-                    "mass": "800 tons",
-                    "volume": "125,000 cft"
-                },
-                {
-                    "rank": "16",
-                    "time": "4 days",
-                    "distance": "250 miles",
-                    "mass": "1,600 tons",
-                    "volume": "250,000 cft"
-                },
-                {
-                    "rank": "17",
-                    "time": "1 week",
-                    "distance": "500 miles",
-                    "mass": "3,200 tons",
-                    "volume": "500,000 cft"
-                },
-                {
-                    "rank": "18",
-                    "time": "2 weeks",
-                    "distance": "1,000 miles",
-                    "mass": "6,000 tons",
-                    "volume": "1,000,000 cft"
-                },
-                {
-                    "rank": "19",
-                    "time": "1 month",
-                    "distance": "2,000 miles",
-                    "mass": "12,000 tons",
-                    "volume": "2,000,000 cft"
-                },
-                {
-                    "rank": "20",
-                    "time": "2 months",
-                    "distance": "4,000 miles",
-                    "mass": "25,000 tons",
-                    "volume": "4,000,000 cft"
-                }
+            metric: [
+                { rank: "-5", mass: "750 g", time: "1/8 second", distance: "15 cm", volume: "0.9 L" },
+                { rank: "-4", mass: "1.5 kg", time: "1/4 second", distance: "30 cm", volume: "1.8 L" },
+                { rank: "-3", mass: "3 kg", time: "1/2 second", distance: "90 cm", volume: "3.5 L" },
+                { rank: "-2", mass: "6 kg", time: "1 second", distance: "1.8 m", volume: "7 L" },
+                { rank: "-1", mass: "12 kg", time: "3 seconds", distance: "4.5 m", volume: "14 L" },
+                { rank: "0", mass: "25 kg", time: "6 seconds", distance: "9 m", volume: "28 L" },
+                { rank: "1", mass: "50 kg", time: "12 seconds", distance: "18 m", volume: "55 L" },
+                { rank: "2", mass: "100 kg", time: "30 seconds", distance: "36 m", volume: "110 L" },
+                { rank: "3", mass: "200 kg", time: "1 minute", distance: "75 m", volume: "225 L" },
+                { rank: "4", mass: "400 kg", time: "2 minutes", distance: "150 m", volume: "425 L" },
+                { rank: "5", mass: "800 kg", time: "4 minutes", distance: "275 m", volume: "850 L" },
+                { rank: "6", mass: "1.6 tonnes", time: "8 minutes", distance: "550 m", volume: "1.7 m3" },
+                { rank: "7", mass: "3 tonnes", time: "15 minutes", distance: "800 m", volume: "3.5 m3" },
+                { rank: "8", mass: "6 tonnes", time: "30 minutes", distance: "1.6 km", volume: "7 m3" },
+                { rank: "9", mass: "12 tonnes", time: "1 hour", distance: "3.2 km", volume: "14 m3" },
+                { rank: "10", mass: "25 tonnes", time: "2 hours", distance: "6.4 km", volume: "28 m3" },
+                { rank: "11", mass: "50 tonnes", time: "4 hours", distance: "13 km", volume: "56 m3" },
+                { rank: "12", mass: "100 tonnes", time: "8 hours", distance: "25 km", volume: "113 m3" },
+                { rank: "13", mass: "200 tonnes", time: "16 hours", distance: "50 km", volume: "226 m3" },
+                { rank: "14", mass: "400 tonnes", time: "1 day", distance: "100 km", volume: "425 m3" },
+                { rank: "15", mass: "800 tonnes", time: "2 days", distance: "200 km", volume: "900 m3" },
+                { rank: "16", mass: "1,600 tonnes", time: "4 days", distance: "400 km", volume: "1,840 m3" },
+                { rank: "17", mass: "3.2 ktonnes", time: "1 week", distance: "800 km", volume: "3,540 m3" },
+                { rank: "18", mass: "6 ktonnes", time: "2 weeks", distance: "1,600 km", volume: "7,080 m3" },
+                { rank: "19", mass: "12 ktonnes", time: "1 month", distance: "3,200 km", volume: "14,150 m3" },
+                { rank: "20", mass: "25 ktonnes", time: "2 months", distance: "6,400 km", volume: "28,300 m3" },
+                { rank: "21", mass: "50 ktonnes", time: "4 months", distance: "13,000 km", volume: "56,600 m3" },
+                { rank: "22", mass: "100 ktonnes", time: "8 months", distance: "26,000 km", volume: "113,000 m3" },
+                { rank: "23", mass: "200 ktonnes", time: "1.5 years", distance: "51,000 km", volume: "226,000 m3" },
+                { rank: "24", mass: "400 ktonnes", time: "3 years", distance: "103,000 km", volume: "425,000 m3" },
+                { rank: "25", mass: "800 ktonnes", time: "6 years", distance: "200,000 km", volume: "900,000 m3" },
+                { rank: "26", mass: "1,600 ktonnes", time: "12 years", distance: "400,000 km", volume: "1.8 million m3" },
+                { rank: "27", mass: "3,200 ktonnes", time: "25 years", distance: "800,000 km", volume: "3.5 million m3" },
+                { rank: "28", mass: "6,400 ktonnes", time: "50 years", distance: "1.6 million km", volume: "7 million m3" },
+                { rank: "29", mass: "12,500 ktonnes", time: "100 years", distance: "3.2 million km", volume: "14 million m3" },
+                { rank: "30", mass: "25,000 ktonnes", time: "200 years", distance: "6.4 million km", volume: "28 million m3" }
             ]
         }
     }
